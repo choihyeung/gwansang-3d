@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 관상 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 측정 결과지. 숫자는 정직하게, 풀이는 재미로.
+   IDEA: 옛 관상도 옆에 실측 기록지를 붙여 놓은 모습.
+   PICTURE: 돌려 볼 수 있는 점 478개짜리 3D 얼굴, 고른 항목의 측정선이 빨갛게 그려짐.
+   COLOUR and TYPE: 시연 페이지와 같은 먹색·한지색·인주 빨강. 나눔명조 제목, Noto Sans KR 본문.
+   LAYOUT: 위 제목과 결과 고르기, 왼쪽 3D 얼굴, 오른쪽 측정표, 아래 사진 한 장과 비교·풀이. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#141310);--ink:light-dark(#1b1a16,#eee7d8);--mut:light-dark(#6b665c,#a39b8a);
+--line:light-dark(#d8d1c2,#34312a);--panel:light-dark(#fffdf8,#1d1b17);--red:#c8322b;--blue:light-dark(#2d5d7b,#7fb0cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1280px;margin:0 auto}
+h1{font:800 clamp(28px,4vw,42px)/1.1 "Nanum Myeongjo",serif;margin:0 0 6px}
+h2{font:700 22px/1.2 "Nanum Myeongjo",serif;margin:0 0 10px}
+.lead{color:var(--mut);margin:0;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+select,button{font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button{cursor:pointer}
+select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:13px;margin:8px 8px 0 0;border:1px solid var(--line)}
+.badge.warn{background:var(--red);border-color:var(--red);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.stage{position:relative;background:#0d0c0a;border-radius:12px;aspect-ratio:1/1;overflow:hidden;touch-action:none;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .hint{position:absolute;left:12px;bottom:10px;color:#a39b8a;font-size:13px}
+.stage .modes{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.stage .modes button{min-height:36px;font-size:13px;background:#1d1b17;color:#eee7d8;border-color:#34312a}
+.stage .modes button[aria-pressed=true]{background:#eee7d8;color:#1d1b17}
+.stage .methodTag{position:absolute;left:12px;top:12px;color:#a39b8a;font-size:13px;max-width:60%}
+.stage .spin{position:absolute;right:10px;bottom:8px;min-height:36px;font-size:13px;background:#1d1b17;color:#eee7d8;border-color:#34312a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.m{cursor:pointer}
+tr.m:hover,tr.m.on{background:light-dark(#fbf3ef,#251a17)}
+tr.m.on td:first-child{box-shadow:inset 3px 0 var(--red)}
+.d{color:var(--red);font-weight:700}
+td.ok{color:var(--blue);font-size:13px;white-space:nowrap}td.ref{color:var(--mut);font-size:13px;white-space:nowrap}
+.same{color:var(--blue);font-weight:700}
+.read{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cmp{margin-top:8px}
+.verdict{margin:12px 0 0;font-weight:700}
+.fortune{display:grid;gap:10px;margin-top:6px}
+.fortune div{padding:12px 14px;border-left:3px solid var(--red);background:light-dark(#fbf3ef,#251a17)}
+.fortune small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.note{font-size:13px;color:var(--mut)}
+.note.warn{color:var(--red)}
+.fortune small.fix{color:inherit;border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
+.kind{display:inline-block;font-size:12px;padding:0 6px;border:1px solid var(--line);border-radius:4px;margin-right:4px}
+.err{padding:16px;border:1px dashed var(--red);border-radius:10px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{max-height:520px}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>3D로 잰 얼굴과 관상</h1>
+      <p class="lead">영상에서 얼굴 점 478개를 3D로 합치고, 머리를 표준 자세로 바로 세운 뒤 mm로 쟀어요. 찍을 때 고개를 숙이거나 기울여도 같은 기준으로 재져요.</p>
+      <p class="lead"><a id="toProcess" href="process.html" style="color:var(--blue)">과정 보기 →</a> 사진마다 MediaPipe 점, 뺀 이유, 고개 각도, 3D 맞춤을 볼 수 있어요.</p>
+      <div id="badges"></div>
+    </div>
+    <div class="ctl">
+      <label>결과<select id="selA"></select></label>
+      <label>비교할 결과<select id="selB"><option value="">비교 안 함</option></select></label>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <span class="hint">끌어서 돌려 보세요 · 표의 항목을 누르면 측정선이 보여요</span>
+      <button class="spin" id="spin">회전 멈춤</button>
+      <div class="modes">
+        <button id="mSurf" aria-pressed="true">면</button>
+        <button id="mOld" aria-pressed="false" hidden>예전 방식</button>
+      </div>
+      <span class="methodTag" id="methodTag"></span>
+    </div>
+    <div class="read">
+      <h2>측정값</h2>
+      <div id="table"></div>
+      <p class="note">mm 값은 홍채 지름을 11.7mm로 보고 맞춘 값이라 사람마다 조금씩 틀릴 수 있어요. 비율과 각도는 이 영향을 받지 않아요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <h2>사진 한 장 vs 3D</h2>
+  <p class="lead">사진 앱처럼 정면 사진 한 장에서 잰 값과, 3D로 머리를 바로 세워 잰 값을 비교해요. 비교할 결과를 고르면 같은 얼굴을 다른 자세로 찍었을 때 각각 얼마나 바뀌는지 보여요.</p>
+  <div class="cmp" id="cmp"></div>
+</div>
+
+<div class="band">
+  <h2>재미로 보는 풀이</h2>
+  <p class="lead" id="ruleNote"></p>
+  <div class="fortune" id="fortune"></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const LABELS = {
+  face_width_mm:['얼굴 폭','mm'], face_length_mm:['얼굴 길이 (이마 위쪽~턱)','mm'],
+  samjeong_ratio:['삼정 비율 (상정 : 중정 : 하정)',''], samjeong_mm:['삼정 길이','mm'],
+  mouth_corner_lift_mm:['입꼬리 높이 (입 가운데 기준)','mm'], mouth_corner_vs_side_mm:['입꼬리 높이 (얼굴 옆선 기준)','mm'],
+  nose_projection_mm:['코끝이 나온 정도','mm'], nose_bridge_height_mm:['콧대 높이','mm'],
+  cheek_forward_mm:['광대가 앞으로 나온 정도','mm'], brow_ridge_mm:['눈썹뼈 돌출','mm'],
+  forehead_slope_deg:['이마 기울기','°'], eye_gap_ratio:['눈 사이 ÷ 눈 길이','']
+};
+const DEPTH = new Set(['nose_projection_mm','nose_bridge_height_mm','cheek_forward_mm','brow_ridge_mm','forehead_slope_deg']);
+const PTS = {
+  face_width_mm:[[234,454]], face_length_mm:[[10,152]], samjeong_ratio:[[10,168],[168,2],[2,152]], samjeong_mm:[[10,168],[168,2],[2,152]],
+  mouth_corner_lift_mm:[[61,291],[0,17]], mouth_corner_vs_side_mm:[[61,291],[234,454]],
+  nose_projection_mm:[[1,129],[1,358]], nose_bridge_height_mm:[[6,133],[6,362]],
+  cheek_forward_mm:[[116,234],[345,454]], brow_ridge_mm:[[105,159],[334,386]],
+  forehead_slope_deg:[[10,9]], eye_gap_ratio:[[133,362],[33,133],[362,263]]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v, k) => Array.isArray(v) ? v.map(x => k === 'samjeong_ratio' ? (x*100).toFixed(1) : x.toFixed(1)).join(' : ') : v.toFixed(k.endsWith('ratio') ? 3 : 1);
+const diff = (a, b) => Array.isArray(a) ? Math.max(...a.map((x,i) => Math.abs(x - b[i]))) : Math.abs(a - b);
+
+let A = null, B = null, rules = null, pick = 'mouth_corner_vs_side_mm', yaw = 0.5, pitch = -0.15, spin = true;
+
+let MESH = null, surf = true, useOld = false;
+async function load(name){
+  const base = 'scans/' + encodeURIComponent(name) + '/';
+  const [rep, pts, dir] = await Promise.all([fetch(base + 'report.json', {cache: 'no-store'}).then(r => r.json()), fetch(base + 'landmarks_head.json', {cache: 'no-store'}).then(r => r.json()),
+    fetch(base, {cache: 'no-store'}).then(r => r.text()).catch(() => '')]);
+  const old = dir.includes('landmarks_head_perpoint.json') ? await fetch(base + 'landmarks_head_perpoint.json', {cache: 'no-store'}).then(r => r.json()).catch(() => null) : null;
+  return {name, rep, pts, old, sides: {}};
+}
+
+async function listScans(){
+  const html = await fetch('scans/').then(r => r.text());
+  const names = [...html.matchAll(/href="([^"?/][^"]*)\/"/g)].map(m => decodeURIComponent(m[1])).sort();
+  // 같은 사람의 결과끼리 묶음 (report.json 의 person, 없으면 폴더 이름)
+  const people = await Promise.all(names.map(n => fetch('scans/' + encodeURIComponent(n) + '/report.json', {cache: 'no-store'}).then(r => r.json()).then(r => r.sample ? '시험용 가짜 머리' : (r.person || n)).catch(() => n)));
+  return names.map((n, i) => ({name: n, person: people[i]}));
+}
+function options(list){
+  const groups = new Map();
+  for (const s of list){ if (!groups.has(s.person)) groups.set(s.person, []); groups.get(s.person).push(s.name); }
+  return [...groups].map(([p, ns]) => `<optgroup label="${esc(p.length <= 2 ? '인물 ' + p : p)}">${ns.map(n => `<option>${esc(n)}</option>`).join('')}</optgroup>`).join('');
+}
+
+function badges(){
+  const r = A.rep, b = [];
+  if (r.sample) b.push('<span class="badge warn">가짜 머리(시험용) · 실제 영상 아님</span>');
+  b.push(`<span class="badge">머리 회전 ${Math.round(r.head_turn_deg ?? 0)}°</span>`);
+  if (r.reproj_px != null) b.push(`<span class="badge">맞춤 오차 ${r.reproj_px.toFixed(1)}px</span>`);
+  if (r.frames_used != null) b.push(`<span class="badge">사진 ${r.frames_used}장 사용</span>`);
+  if (r.depth_reliable === false) b.push('<span class="badge warn">회전이 작아 깊이 값은 참고만</span>');
+  $('badges').innerHTML = b.join('');
+}
+
+function table(){
+  const m = A.rep.measurements, mb = B?.rep.measurements;
+  const rows = Object.keys(LABELS).filter(k => m[k] != null && k !== 'samjeong_mm').map(k => {
+    const [lab, unit] = LABELS[k];
+    const dep = DEPTH.has(k) && A.rep.depth_reliable === false ? ' *' : '';
+    const st = A.rep.stable?.[k];
+    const src = A.rep.source?.[k]?.startsWith('front') ? ` <small>정면 ${A.rep.source[k].slice(5)}장</small>` : '';
+    const tag = st == null ? '' : st ? `<td class="ok">믿을 수 있음${src}</td>` : `<td class="ref">참고 ±${(A.rep.spread_over_fov[k] / 2 * (k === 'samjeong_ratio' ? 100 : 1)).toFixed(k === 'eye_gap_ratio' ? 2 : 1)}${src}</td>`;
+    return `<tr class="m${k === pick ? ' on' : ''}" data-k="${k}" tabindex="0"><td>${esc(lab)}${dep}</td><td class="n">${fmt(m[k], k)} ${unit}</td>${mb ? `<td class="n">${fmt(mb[k], k)} ${unit}</td>` : ''}${tag}</tr>`;
+  }).join('');
+  $('table').innerHTML = `<table><thead><tr><th>항목</th><th class="n">${esc(A.name)}</th>${mb ? `<th class="n">${esc(B.name)}</th>` : ''}${A.rep.stable ? '<th>믿을 만한가</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>${A.rep.stable ? '<p class="note">"참고"는 흔들리는 값이에요. 3D 값은 카메라 화각을 다르게 가정했을 때, "정면 N장" 값은 정면 사진끼리 비교했을 때 흔들리는 정도예요. ±는 그 흔들림의 절반이에요.</p>' : ''}`;
+}
+
+function compare(){
+  const p = A.rep.photo_2d;
+  if (!p){ $('cmp').innerHTML = '<p class="note">이 결과에는 사진 한 장으로 잰 값이 없어요.</p>'; return; }
+  const keys = Object.keys(p).filter(k => A.rep.measurements[k] != null);
+  if (!B?.rep.photo_2d){
+    $('cmp').innerHTML = `<table><thead><tr><th>항목</th><th class="n">사진 한 장</th><th class="n">3D</th></tr></thead><tbody>${keys.map(k => `<tr><td>${esc(LABELS[k][0])}</td><td class="n">${fmt(p[k], k)} ${LABELS[k][1]}</td><td class="n">${fmt(A.rep.measurements[k], k)} ${LABELS[k][1]}</td></tr>`).join('')}</tbody></table>
+      <p class="note">사진 한 장 값은 홍채 크기로만 mm를 맞추고 깊이를 모르기 때문에 3D 값과 차이가 나요.</p>`;
+    return;
+  }
+  const q = B.rep.photo_2d, ma = A.rep.measurements, mb = B.rep.measurements;
+  let worst2 = 0, worst3 = 0;
+  const rows = keys.filter(k => q[k] != null && mb[k] != null).map(k => {
+    const d2 = diff(p[k], q[k]), d3 = diff(ma[k], mb[k]), u = LABELS[k][1], r = k === 'samjeong_ratio' ? 100 : 1;
+    if (u === 'mm'){ worst2 = Math.max(worst2, d2); worst3 = Math.max(worst3, d3); }
+    return `<tr><td>${esc(LABELS[k][0])}</td><td class="n">${fmt(p[k], k)} → ${fmt(q[k], k)}</td><td class="n d">${(d2*r).toFixed(1)}${k === 'samjeong_ratio' ? '%p' : u}</td><td class="n">${fmt(ma[k], k)} → ${fmt(mb[k], k)}</td><td class="n same">${(d3*r).toFixed(1)}${k === 'samjeong_ratio' ? '%p' : u}</td></tr>`;
+  }).join('');
+  $('cmp').innerHTML = `<table><thead><tr><th>항목</th><th class="n">사진 한 장</th><th class="n">바뀐 정도</th><th class="n">3D</th><th class="n">바뀐 정도</th></tr></thead><tbody>${rows}</tbody></table>
+    ${(A.rep.person ?? A.name) !== (B.rep.person ?? B.name) && !(A.rep.sample && B.rep.sample)
+      ? '<p class="verdict">서로 다른 사람의 결과예요. 위 차이는 얼굴 자체의 차이와 측정 오차가 섞인 값이에요.</p>'
+      : `<p class="verdict">같은 얼굴인데 자세만 달라도 사진 한 장 방식은 최대 ${worst2.toFixed(1)}mm 바뀌었고, 3D 방식은 ${worst3.toFixed(1)}mm 바뀌었어요.</p>`}`;
+}
+
+function fortune(){
+  const m = A.rep.measurements, weak = A.rep.depth_reliable === false;
+  $('ruleNote').textContent = rules.note;
+  const hit = rules.rules.filter(r => {
+    const v = m[r.measure]; if (v == null) return false;
+    if (r.op === 'max_of_three') return v[r.index] === Math.max(...v) && Math.max(...v) - Math.min(...v) >= 0.05;
+    if (r.op === 'spread_below') return Math.max(...v) - Math.min(...v) < r.value;
+    return r.op === 'gte' ? v >= r.value : v < r.value;
+  });
+  $('fortune').innerHTML = hit.length ? hit.map(r => {
+    const v = m[r.measure], [lab, unit] = LABELS[r.measure];
+    const basis = Array.isArray(v) ? `${lab} ${fmt(v, r.measure)}` : `${lab} ${fmt(v, r.measure)}${unit} (기준 ${r.op === 'gte' ? '≥' : '<'} ${r.value}${unit})`;
+    const caveat = (weak && DEPTH.has(r.measure)) || A.rep.stable?.[r.measure] === false ? ' · 흔들리는 값이라 참고만' : '';
+    const hidden = A.rep.brow_hidden && ['brow_ridge_mm', 'forehead_slope_deg'].includes(r.measure) ? ' · 앞머리에 가려져 추측한 값' : '';
+    const fix = r.fix ? `<small class="fix"><b>보완</b> <span class="kind">${esc(r.change)}</span> ${esc(r.fix)}</small>` : '';
+    return `<div><b>${esc(r.part)}</b> · ${esc(r.text)}<small>근거: ${esc(basis)} · 규칙 ${esc(r.id)}${caveat}${hidden}</small>${fix}</div>`;
+  }).join('') + (rules.change_kinds ? `<p class="note">${Object.entries(rules.change_kinds).map(([k, v]) => `<span class="kind">${esc(k)}</span> ${esc(v)}`).join('<br>')}</p>` : '')
+  : '<p class="note">해당하는 규칙이 없어요.</p>';
+  if (A.rep.brow_hidden) $('fortune').insertAdjacentHTML('afterbegin', '<p class="note warn">앞머리가 눈썹·이마를 가린 것 같아요. 가려진 곳의 점은 프로그램이 추측한 위치라, 눈썹뼈·이마·상정 풀이는 머리를 넘기고 다시 찍어야 정확해요.</p>');
+}
+
+// 3D 얼굴: 머리 기준 좌표(mm, x=옆, y=위, z=앞)를 돌려서 그림
+const cv = $('cv'), ctx = cv.getContext('2d');
+function draw(){
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr)){ cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  const W = cv.width, H = cv.height, s = Math.min(W, H) / 230;
+  ctx.fillStyle = '#0d0c0a'; ctx.fillRect(0, 0, W, H);
+  if (!A) return;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const proj = p => { const x = p[0]*cy + p[2]*sy, z0 = -p[0]*sy + p[2]*cy, y = p[1]*cp - z0*sp, z = p[1]*sp + z0*cp; return [W/2 + x*s, H/2 - (y + 20)*s, z]; };
+  const pts = useOld && A.old ? A.old : A.pts;
+  const P = pts.map(p => p ? proj(p) : null);
+  if (surf && MESH && !A.rep.sample){   // 시험용 가짜 머리는 점이 얼굴 그물 순서가 아니라서 점으로만
+    // 얼굴 그물(MediaPipe 삼각형)을 면으로: 먼 면부터 칠하고, 빛을 앞-왼쪽 위에서 비춤
+    const key = useOld && A.old ? 'old' : 'new';
+    if (!A.sides[key]) A.sides[key] = MESH.tris.map(([a, b, c]) => {
+      const pa = pts[a], pb = pts[b], pc = pts[c]; if (!pa || !pb || !pc) return 0;
+      const u = [pb[0]-pa[0], pb[1]-pa[1], pb[2]-pa[2]], v = [pc[0]-pa[0], pc[1]-pa[1], pc[2]-pa[2]];
+      const n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+      const m = [(pa[0]+pb[0]+pc[0])/3, (pa[1]+pb[1]+pc[1])/3 + 10, (pa[2]+pb[2]+pc[2])/3 + 50];
+      return Math.sign(n[0]*m[0] + n[1]*m[1] + n[2]*m[2]) || 1;
+    });
+    const sd = A.sides[key], Lx = -0.35, Ly = 0.45, Lz = 0.82;
+    const R = pts.map(p => p ? (() => { const x = p[0]*cy + p[2]*sy, z0 = -p[0]*sy + p[2]*cy; return [x, p[1]*cp - z0*sp, p[1]*sp + z0*cp]; })() : null);
+    const faces = [];
+    MESH.tris.forEach(([a, b, c], k) => {
+      const ra = R[a], rb = R[b], rc = R[c]; if (!ra || !rb || !rc || !sd[k]) return;
+      const u = [rb[0]-ra[0], rb[1]-ra[1], rb[2]-ra[2]], v = [rc[0]-ra[0], rc[1]-ra[1], rc[2]-ra[2]];
+      let n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]].map(x => x * sd[k]);
+      const len = Math.hypot(...n) || 1; n = n.map(x => x / len);
+      if (n[2] <= 0) return;                                   // 뒤를 보는 면은 안 그림
+      faces.push([(ra[2]+rb[2]+rc[2]) / 3, a, b, c, Math.max(0, n[0]*Lx + n[1]*Ly + n[2]*Lz)]);
+    });
+    faces.sort((p, q) => p[0] - q[0]);
+    ctx.lineWidth = 0.6 * dpr; ctx.lineJoin = 'round';
+    for (const [, a, b, c, l] of faces){
+      const k = 0.22 + 0.78 * l, col = `rgb(${Math.round(222*k)},${Math.round(204*k)},${Math.round(178*k)})`;
+      ctx.fillStyle = col; ctx.strokeStyle = col;
+      ctx.beginPath(); ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); ctx.lineTo(P[c][0], P[c][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  } else {
+    const order = P.map((p, i) => i).filter(i => P.at(i)).sort((i, j) => P.at(i)[2] - P.at(j)[2]);
+    for (const i of order){
+      const [x, y, z] = P.at(i), t = Math.max(0, Math.min(1, (z + 60) / 140));
+      ctx.fillStyle = `rgba(238,231,216,${0.25 + 0.7*t})`;
+      ctx.beginPath(); ctx.arc(x, y, (1.2 + 1.6*t) * dpr, 0, 7); ctx.fill();
+    }
+  }
+  ctx.strokeStyle = '#c8322b'; ctx.fillStyle = '#c8322b'; ctx.lineWidth = 3 * dpr;
+  for (const [a, b] of PTS[pick] || []){
+    const pa = P.at(a), pb = P.at(b); if (!pa || !pb) continue;
+    ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+    for (const q of [pa, pb]){ ctx.beginPath(); ctx.arc(q[0], q[1], 4*dpr, 0, 7); ctx.fill(); }
+  }
+}
+let drag = null;
+$('stage').addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; spin = false; $('spin').textContent = '회전 시작'; $('stage').setPointerCapture(e.pointerId); });
+$('stage').addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) / 150; pitch = Math.max(-1.3, Math.min(1.3, drag[3] + (e.clientY - drag[1]) / 150)); draw(); });
+$('stage').addEventListener('pointerup', () => { drag = null; });
+$('spin').addEventListener('pointerdown', e => e.stopPropagation());
+document.querySelector('.modes').addEventListener('pointerdown', e => e.stopPropagation());
+$('mSurf').addEventListener('click', () => { surf = !surf; $('mSurf').setAttribute('aria-pressed', surf); $('mSurf').textContent = surf ? '면' : '점'; draw(); });
+$('mOld').addEventListener('click', () => { useOld = !useOld; $('mOld').setAttribute('aria-pressed', useOld); methodTag(); draw(); });
+function methodTag(){
+  const m = A?.rep.method;
+  $('methodTag').textContent = useOld && A?.old ? '예전 방식: 점 478개를 하나하나 따로 계산' : m === 'shape_fit' ? '얼굴 모양 제약을 넣어 한꺼번에 맞춤' : m === 'per_point' ? '점마다 따로 계산' : '';
+}
+$('spin').addEventListener('click', () => { spin = !spin; $('spin').textContent = spin ? '회전 멈춤' : '회전 시작'; });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce){ spin = false; $('spin').textContent = '회전 시작'; }
+let last = 0;
+const tick = t => { if (spin && !drag){ yaw += (t - last) / 2500; draw(); } last = t; requestAnimationFrame(tick); };
+new ResizeObserver(draw).observe(cv);
+
+$('table').addEventListener('click', e => { const tr = e.target.closest('tr.m'); if (!tr) return; pick = tr.dataset.k; table(); draw(); });
+$('table').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr.m'); if (tr){ pick = tr.dataset.k; table(); draw(); } } });
+
+function render(){ $('mOld').hidden = !A.old; if (!A.old){ useOld = false; $('mOld').setAttribute('aria-pressed', false); } methodTag(); badges(); table(); compare(); fortune(); draw(); }
+
+async function choose(){
+  try{
+    A = await load($('selA').value);
+    $('toProcess').href = 'process.html?s=' + encodeURIComponent(A.name);
+    B = $('selB').value ? await load($('selB').value) : null;
+    render();
+  }catch(err){
+    $('table').innerHTML = `<p class="err">결과를 읽지 못했어요: ${esc(err.message)}</p>`;
+  }
+}
+
+(async () => {
+  try{
+    rules = await fetch('rules.json', {cache: 'no-store'}).then(r => r.json());
+    MESH = await fetch('mesh.json').then(r => r.json()).catch(() => null);
+    const list = await listScans(), names = list.map(s => s.name);
+    if (!names.length) throw new Error('scans 폴더에 결과가 없어요');
+    $('selA').innerHTML = options(list);
+    $('selB').innerHTML += options(list);
+    const qs = new URLSearchParams(location.search);
+    $('selA').value = qs.get('a') || names.at(0);
+    if (qs.get('b')) $('selB').value = qs.get('b');
+    $('selA').addEventListener('change', choose); $('selB').addEventListener('change', choose);
+    await choose();
+    last = performance.now(); requestAnimationFrame(tick);
+  }catch(err){
+    $('table').innerHTML = `<p class="err">${esc(err.message)} · gwansang-3d 폴더를 로컬 서버로 열었는지 확인해 주세요.</p>`;
+  }
+})();
+}
+</script>
+</body>
+</html>

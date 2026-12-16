@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 관상: 과정 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 프로그램 속을 들여다보는 작업 일지. 사진 한 장마다 무엇을 했고 왜 뺐는지 그대로.
+   IDEA: 공정표 위에 필름 띠를 깔아 놓은 모습. 단계를 누르면 그 단계에서 걸린 사진이 켜짐.
+   PICTURE: 실제 사진 위에 MediaPipe 점, 자세 잡는 점, 3D를 다시 찍은 점이 겹쳐 보임.
+   COLOUR and TYPE: 결과 화면과 같은 먹색·한지색·인주 빨강. 상태 색은 늘 글자 이름과 같이 씀.
+   LAYOUT: 위 단계 흐름, 가운데 고개 각도 그래프와 필름 띠, 아래 사진 확대와 설명, 맨 아래 화각 고르기. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#141310);--ink:light-dark(#1b1a16,#eee7d8);--mut:light-dark(#6b665c,#a39b8a);
+--line:light-dark(#d8d1c2,#34312a);--panel:light-dark(#fffdf8,#1d1b17);--red:#c8322b;--blue:light-dark(#2d5d7b,#7fb0cf);
+--used:light-dark(#2d6f9a,#6fb0dc);--expr:light-dark(#b9771a,#e0a647);--side:light-dark(#7a5ea8,#ad93d8);--pose:#c8322b;--noface:light-dark(#9a9488,#5d5850)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,32px) max(4vw,16px);max-width:1280px;margin:0 auto}
+h1{font:800 clamp(28px,4vw,40px)/1.1 "Nanum Myeongjo",serif;margin:0 0 6px}
+h2{font:700 21px/1.2 "Nanum Myeongjo",serif;margin:0 0 10px}
+.lead{color:var(--mut);margin:0;max-width:72ch}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+label.sel{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+select,button{font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+select:focus-visible,button:focus-visible,.cell:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.stepc{position:relative;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);min-height:112px;display:grid;align-content:start;gap:2px}
+.stepc b{font-size:14px}.stepc .num{font:700 24px/1.1 "Nanum Myeongjo",serif}.stepc small{color:var(--mut);font-size:12px;line-height:1.4}
+.stepc .tool{font-size:11px;color:var(--mut);letter-spacing:.02em}
+.stepc[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px var(--c,var(--ink))}
+.stepc:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:44%;color:var(--mut);font-size:14px;z-index:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:6px 0 8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+svg.yaw{width:100%;height:120px;display:block}
+.strip{display:flex;gap:1px;height:30px;margin-top:4px}
+.cell{flex:1 1 0;border-radius:2px;cursor:pointer;opacity:.9;border:0;padding:0;min-height:0}
+.cell.dim{opacity:.18}.cell.on{outline:2px solid var(--ink);outline-offset:1px;opacity:1}
+.cell.front{box-shadow:inset 0 -6px rgba(255,255,255,.55)}
+.play{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.play input[type=range]{flex:1 1 200px}
+.insp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.pic{position:relative;background:#0d0c0a;border-radius:12px;overflow:hidden}
+.pic canvas{display:block;width:100%;height:auto}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:8px 0 0}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.why{font-weight:700;font-size:18px;margin:0 0 4px}
+.status{display:inline-block;padding:2px 9px;border-radius:6px;color:#fff;font-size:13px;margin-bottom:8px}
+.bars{display:grid;gap:5px;margin-top:8px;font-size:13px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.track{position:relative;height:10px;background:light-dark(#ece6da,#2a2822);border-radius:5px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--mut)}
+.fill.over{background:var(--expr)}
+.lim{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:500}
+tr.pick td{font-weight:700;background:light-dark(#eef4f8,#16222a)}
+.note{font-size:13px;color:var(--mut)}
+.err{padding:16px;border:1px dashed var(--red);border-radius:10px}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.stepc::after{display:none}}
+@media(max-width:800px){.insp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>과정 보기</h1>
+      <p class="lead">영상이 결과가 되기까지 프로그램이 사진마다 무엇을 했는지 보여 줘요. 단계를 누르면 그 단계에 걸린 사진만 켜지고, 띠에서 사진을 고르면 실제 사진 위에 얼굴 점이 겹쳐 보여요.</p>
+    </div>
+    <label class="sel">결과<select id="sel"></select></label>
+  </div>
+
+  <div class="flow" id="flow"></div>
+
+  <div class="card">
+    <h2>사진마다 고개 각도와 처리 결과</h2>
+    <div class="legend" id="legend"></div>
+    <svg class="yaw" id="yaw" role="img" aria-label="사진 순서에 따른 고개 각도 그래프"></svg>
+    <div class="strip" id="strip" role="listbox" aria-label="사진 띠"></div>
+    <div class="play">
+      <button id="playBtn">▶ 재생</button>
+      <input type="range" id="slider" min="0" value="0" aria-label="사진 고르기">
+      <span id="pos" class="note"></span>
+    </div>
+    <p class="note">그래프의 선은 MediaPipe가 짐작한 고개 각도(0° = 정면)예요. 띠 아래쪽이 밝은 칸은 정면 값(폭·삼정·입꼬리·눈 사이)을 잴 때 쓴 정면 사진이에요. 키보드 ←, →로도 넘길 수 있어요.</p>
+  </div>
+
+  <div class="insp">
+    <div>
+      <div class="pic"><canvas id="pic"></canvas></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="tPts" checked> <span class="sw" style="background:#eee7d8"></span>MediaPipe 점 478개</label>
+        <label><input type="checkbox" id="tRigid" checked> <span class="sw" style="background:#7fb0cf"></span>자세 잡는 점</label>
+        <label><input type="checkbox" id="tRe" checked> <span class="sw" style="background:#c8322b"></span>3D를 다시 찍은 점</label>
+        <label><input type="checkbox" id="tMeas"> <span class="sw" style="background:#e0a647"></span>정면 측정선</label>
+      </div>
+    </div>
+    <div class="card" style="margin-top:0" id="side"></div>
+  </div>
+
+  <div class="card">
+    <h2>화각 고르기</h2>
+    <p class="note" id="fovNote"></p>
+    <div id="fov"></div>
+  </div>
+  <p class="note">3D 결과와 관상 풀이는 <a id="toViewer" href="viewer.html">결과 화면</a>에서 봐요.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST = {
+  used:   {name: '사용', c: '--used', say: '자세를 풀어서 3D 합치기에 썼어요.'},
+  expr:   {name: '표정으로 뺌', c: '--expr', say: '웃거나 입을 벌리거나 눈을 감아서 뺐어요. 표정이 있으면 얼굴 점이 움직여 3D가 틀어져요.'},
+  side:   {name: '옆얼굴로 뺌', c: '--side', say: '정면에서 너무 많이 돌아가서 뺐어요. 옆얼굴에서는 MediaPipe가 안 보이는 쪽 점을 짐작으로 찍어요.'},
+  pose:   {name: '자세 실패', c: '--pose', say: '머리 자세를 풀지 못했거나, 다시 찍은 점이 실제 점과 너무 달라서 뺐어요.'},
+  noface: {name: '얼굴 없음', c: '--noface', say: 'MediaPipe가 이 사진에서 얼굴을 찾지 못했어요. 대개 완전한 옆얼굴이거나 손·머리카락이 가렸어요.'},
+};
+const EXPR_KO = {mouthSmileLeft: '왼쪽 미소', mouthSmileRight: '오른쪽 미소', jawOpen: '입 벌림', eyeBlinkLeft: '왼쪽 눈 감음', eyeBlinkRight: '오른쪽 눈 감음', mouthPucker: '입 오므림', browInnerUp: '눈썹 올림'};
+const col = k => getComputedStyle(document.documentElement).getPropertyValue(ST[k].c).trim();
+let D = null, scan = '', cur = 0, filter = null, img = new Image(), timer = null;
+
+async function listScans(){
+  const html = await fetch('scans/').then(r => r.text());
+  const names = [...html.matchAll(/href="([^"?/][^"]*)\/"/g)].map(m => decodeURIComponent(m[1])).sort();
+  const has = await Promise.all(names.map(n => fetch('scans/' + encodeURIComponent(n) + '/', {cache: 'no-store'}).then(r => r.text()).then(t => t.includes('process.json')).catch(() => false)));
+  return names.filter((n, i) => has[i]);
+}
+
+function flow(){
+  const c = D.counts, total = D.frames.length, face = total - (c.noface || 0);
+  const steps = [
+    {k: null, t: '1. 영상 → 사진', n: total, s: 'ffmpeg가 영상을 사진으로 잘라요.', tool: 'ffmpeg'},
+    {k: 'noface', t: '2. 얼굴 점 찍기', n: face, s: `사진마다 점 478개와 표정 점수, 고개 방향을 구해요. 얼굴 없음 ${c.noface || 0}장.`, tool: 'MediaPipe'},
+    {k: 'expr', t: '3. 표정 거르기', n: -(c.expr || 0), s: '웃음·입 벌림·눈 감음 점수가 기준을 넘으면 빼요.', tool: '직접 만든 규칙'},
+    {k: 'side', t: '4. 옆얼굴 거르기', n: -(c.side || 0), s: '정면에서 55° 넘게 돌아간 사진을 빼요.', tool: '직접 만든 규칙'},
+    {k: 'used', t: '5. 자세 + 3D 합치기', n: c.used || 0, s: `사진마다 머리 자세를 풀고 삼각측량으로 3D를 만들어요. 자세 실패 ${c.pose || 0}장.`, tool: 'OpenCV + NumPy'},
+    {k: 'front', t: '6. 재기', n: D.frames.filter(f => f.front).length, s: '정면 사진들로 폭·비율을, 3D로 깊이를 재요. 숫자는 정면 사진 수예요.', tool: '직접 만든 계산'},
+  ];
+  $('flow').innerHTML = steps.map(st => `<button class="stepc" data-k="${st.k ?? ''}" aria-pressed="${filter === st.k && st.k ? 'true' : 'false'}" style="--c:${st.k && ST[st.k] ? col(st.k) : 'var(--ink)'}">
+    <span class="tool">${esc(st.tool)}</span><b>${esc(st.t)}</b><span class="num">${st.n < 0 ? '−' + (-st.n) : st.n}장</span><small>${esc(st.s)}</small></button>`).join('');
+}
+
+function legend(){
+  $('legend').innerHTML = Object.entries(ST).map(([k, v]) => `<span><span class="sw" style="background:${col(k)}"></span>${v.name} ${D.counts[k] || 0}장</span>`).join('');
+}
+
+function match(f){
+  if (!filter) return true;
+  if (filter === 'front') return !!f.front;
+  if (filter === 'used') return f.status === 'used' || f.status === 'pose';
+  return f.status === filter;
+}
+
+function strip(){
+  $('strip').innerHTML = D.frames.map((f, i) => `<button class="cell${match(f) ? '' : ' dim'}${f.front ? ' front' : ''}${i === cur ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === cur}" aria-label="${esc(f.name)} ${ST[f.status].name}" style="background:${col(f.status)}"></button>`).join('');
+  $('slider').max = D.frames.length - 1; $('slider').value = cur;
+}
+
+function yawChart(){
+  const svg = $('yaw'), w = svg.clientWidth || 800, h = 120, n = D.frames.length, pad = 4;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const ys = D.frames.map(f => f.yaw), m = Math.max(60, ...ys.filter(v => v != null).map(Math.abs));
+  const X = i => pad + (i + .5) * (w - 2 * pad) / n, Y = v => h / 2 - v / m * (h / 2 - 12);
+  let path = '', open = false;
+  ys.forEach((v, i) => { if (v == null){ open = false; return; } path += (open ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); open = true; });
+  const dots = ys.map((v, i) => v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.2" fill="${col(D.frames[i].status)}"/>`).join('');
+  const g = [0, 55, -55].map(v => `<line x1="0" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="${v ? '4 4' : ''}"/><text x="4" y="${Y(v) - 3}" font-size="11" fill="var(--mut)">${v > 0 ? '+' : ''}${v}°${v ? ' (넘으면 뺌)' : ' 정면'}</text>`).join('');
+  svg.innerHTML = g + `<path d="${path}" fill="none" stroke="var(--mut)" stroke-width="1.2"/>` + dots + `<line id="cursor" x1="${X(cur)}" x2="${X(cur)}" y1="0" y2="${h}" stroke="var(--ink)" stroke-width="1.5"/>`;
+}
+
+function side(){
+  const f = D.frames[cur], s = ST[f.status];
+  let h = `<span class="status" style="background:${col(f.status)}">${s.name}</span><p class="why">${esc(f.name)}</p><p style="margin:0 0 8px">${esc(s.say)}</p>`;
+  if (f.why) h += `<p class="note" style="margin:0">걸린 표정: ${f.why.map(k => esc(EXPR_KO[k] || k)).join(', ')}</p>`;
+  const facts = [];
+  if (f.yaw != null) facts.push(`고개 각도 ${f.yaw > 0 ? '+' : ''}${f.yaw.toFixed(0)}°`);
+  if (f.err != null) facts.push(`다시 찍은 점과 실제 점의 차이 ${f.err.toFixed(1)}px`);
+  if (f.faces > 1) facts.push(`얼굴 ${f.faces}개 중 하나를 고름`);
+  if (f.front) facts.push('정면 값 재는 데 씀');
+  if (facts.length) h += `<p class="note" style="margin:6px 0 0">${facts.join(' · ')}</p>`;
+  if (f.expr){
+    h += `<div class="bars">${Object.entries(f.expr).map(([k, v]) => {
+      const lim = D.expr_limit[k];
+      return `<div class="bar"><span>${esc(EXPR_KO[k] || k)}</span><span class="track"><span class="fill${v > lim ? ' over' : ''}" style="width:${v * 100}%"></span><span class="lim" style="left:${lim * 100}%" title="기준 ${lim}"></span></span><span class="n">${v.toFixed(2)}</span></div>`;
+    }).join('')}</div><p class="note">MediaPipe가 준 표정 점수예요. 검은 세로선(기준)을 넘으면 그 사진을 빼요. 눈썹 올림은 앞머리에 속기 쉬워서 기준을 높게 뒀어요.</p>`;
+  }
+  if (f.status === 'used') h += `<p class="note">빨간 점은 '완성된 3D 머리를 이 사진의 자세로 돌려 다시 찍은 점'이에요. 하늘색 점(자세 잡는 점)과 잘 겹칠수록 자세와 3D가 맞은 거예요.</p>`;
+  $('side').innerHTML = h;
+  $('pos').textContent = `${cur + 1} / ${D.frames.length}`;
+}
+
+function drawPic(){
+  const cv = $('pic'), ctx = cv.getContext('2d'), f = D.frames[cur];
+  cv.width = D.W; cv.height = D.H;
+  if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, D.W, D.H); else { ctx.fillStyle = '#0d0c0a'; ctx.fillRect(0, 0, D.W, D.H); }
+  if (!f.pts) return;
+  const r = Math.max(1.2, D.W / 700), dot = (p, c, rr) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p[0], p[1], rr, 0, 7); ctx.fill(); };
+  if ($('tPts').checked) for (const p of f.pts) dot(p, 'rgba(238,231,216,.75)', r);
+  if ($('tRigid').checked) for (const i of D.rigid) dot(f.pts[i], '#7fb0cf', r * 2);
+  if ($('tRe').checked && f.reproj) for (const i of D.rigid){ const p = f.reproj[i]; if (!p) continue; ctx.strokeStyle = '#c8322b'; ctx.lineWidth = r; ctx.beginPath(); ctx.arc(p[0], p[1], r * 3, 0, 7); ctx.stroke(); }
+  if ($('tMeas').checked){
+    const P = f.pts, line = (a, b, label) => { ctx.strokeStyle = '#e0a647'; ctx.lineWidth = r * 1.6; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); if (label){ ctx.fillStyle = '#e0a647'; ctx.font = `${Math.round(r * 9)}px "Noto Sans KR"`; ctx.fillText(label, b[0] + r * 4, b[1]); } };
+    line(P[234], P[454], '얼굴 폭');
+    const xl = Math.min(P[234][0], P[454][0]) - r * 10, xr = Math.max(P[234][0], P[454][0]) + r * 10;
+    for (const [i, lab] of [[10, '이마 위'], [168, '눈썹 사이'], [2, '코 밑'], [152, '턱 끝']]) line([xl, P[i][1]], [xr, P[i][1]], lab);
+    line(P[469], P[471], ''); line(P[474], P[476], '홍채 = 11.7mm 자');
+    line(P[133], P[362], ''); line(P[33], P[133], ''); line(P[362], P[263], '');
+  }
+}
+
+function show(i){
+  cur = Math.max(0, Math.min(D.frames.length - 1, i));
+  document.querySelectorAll('.cell').forEach((c, j) => { c.classList.toggle('on', j === cur); c.setAttribute('aria-selected', j === cur); });
+  $('slider').value = cur;
+  const x = document.querySelector('#cursor'); if (x){ const n = D.frames.length, w = $('yaw').clientWidth || 800, X = 4 + (cur + .5) * (w - 8) / n; x.setAttribute('x1', X); x.setAttribute('x2', X); }
+  side();
+  img = new Image(); img.onload = drawPic; img.onerror = drawPic;
+  img.src = 'scans/' + encodeURIComponent(scan) + '/images/' + D.frames[cur].name;
+  drawPic();
+}
+
+function fovTable(){
+  const t = D.fov_tries;
+  $('fovNote').textContent = `카메라 화각(렌즈가 얼마나 넓게 보는지)을 모르면 거리와 크기를 구분할 수 없어요. 그래서 여러 화각으로 3D를 만들어 보고, 3D의 '얼굴 폭 ÷ 홍채'가 정면 사진의 값(${D.ratio2d})과 가장 가까운 화각을 골라요.`;
+  $('fov').innerHTML = `<table><thead><tr><th>화각</th><th class="n">3D 폭÷홍채</th><th class="n">정면 사진과 차이</th><th class="n">맞춤 오차</th><th class="n">자세 푼 사진</th></tr></thead><tbody>${t.map(r => `<tr class="${r.fov === D.fov ? 'pick' : ''}"><td>${r.fov}°${r.fov === D.fov ? ' (고름)' : ''}</td><td class="n">${r.ratio3d.toFixed(2)}</td><td class="n">${Math.abs(r.ratio3d - D.ratio2d).toFixed(2)}</td><td class="n">${r.err.toFixed(2)}px</td><td class="n">${r.n}장</td></tr>`).join('')}</tbody></table>`;
+}
+
+function render(){ flow(); legend(); strip(); yawChart(); fovTable(); show(cur); }
+
+async function load(name){
+  scan = name; cur = 0; filter = null;
+  D = await fetch('scans/' + encodeURIComponent(name) + '/process.json', {cache: 'no-store'}).then(r => r.json());
+  const firstUsed = D.frames.findIndex(f => f.front);
+  cur = firstUsed >= 0 ? firstUsed : 0;
+  $('toViewer').href = 'viewer.html?a=' + encodeURIComponent(name);
+  history.replaceState(null, '', '?s=' + encodeURIComponent(name));
+  render();
+}
+
+$('flow').addEventListener('click', e => {
+  const b = e.target.closest('.stepc'); if (!b) return;
+  const k = b.dataset.k || null; filter = filter === k ? null : k;
+  flow(); strip();
+  const j = D.frames.findIndex(match); if (filter && j >= 0) show(j);
+});
+$('strip').addEventListener('click', e => { const c = e.target.closest('.cell'); if (c) show(+c.dataset.i); });
+$('slider').addEventListener('input', e => show(+e.target.value));
+for (const id of ['tPts', 'tRigid', 'tRe', 'tMeas']) $(id).addEventListener('change', drawPic);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input[type=range],select')) return;
+  if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+});
+$('playBtn').addEventListener('click', () => {
+  if (timer){ clearInterval(timer); timer = null; $('playBtn').textContent = '▶ 재생'; return; }
+  $('playBtn').textContent = '❚❚ 멈춤';
+  timer = setInterval(() => { let j = cur + 1; while (j < D.frames.length && !match(D.frames[j])) j++; if (j >= D.frames.length){ j = D.frames.findIndex(match); } show(j); }, 160);
+});
+addEventListener('resize', () => D && yawChart());
+$('sel').addEventListener('change', e => load(e.target.value));
+
+(async () => {
+  try{
+    const names = await listScans();
+    if (!names.length) throw new Error('과정 기록(process.json)이 있는 결과가 없어요. headscan.py moving 으로 다시 돌려 주세요.');
+    $('sel').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+    const q = new URLSearchParams(location.search).get('s');
+    const first = names.includes(q) ? q : names[0];
+    $('sel').value = first;
+    await load(first);
+  }catch(err){
+    document.querySelector('.band').insertAdjacentHTML('beforeend', `<p class="err">${esc(err.message)}</p>`);
+  }
+})();
+</script>
+</body>
+</html>

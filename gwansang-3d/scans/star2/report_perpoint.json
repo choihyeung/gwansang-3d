@@ -1,0 +1,110 @@
+{
+  "mode": "moving_head",
+  "person": "A",
+  "measurements": {
+    "face_width_mm": 156.81182512207576,
+    "face_length_mm": 197.0172265153773,
+    "samjeong_mm": [
+      56.04544618476344,
+      57.73227695861026,
+      83.2395033720036
+    ],
+    "samjeong_ratio": [
+      0.27487883433023325,
+      0.298312960432694,
+      0.4278731015087285
+    ],
+    "mouth_corner_lift_mm": 2.1092258230194147,
+    "mouth_corner_vs_side_mm": -79.53559459762079,
+    "nose_projection_mm": 26.84480126939087,
+    "nose_bridge_height_mm": 17.66420652980328,
+    "cheek_forward_mm": 47.64134040109803,
+    "brow_ridge_mm": 5.578343145288912,
+    "forehead_slope_deg": -6.573673378934555,
+    "eye_gap_ratio": 1.2976965223193404
+  },
+  "photo_2d": {
+    "face_width_mm": 146.46091626037105,
+    "samjeong_ratio": [
+      0.30033426113776496,
+      0.31470681283214486,
+      0.3849589260300902
+    ],
+    "mouth_corner_lift_mm": 1.0164639800223085,
+    "mouth_corner_vs_side_mm": -52.167282965532365,
+    "eye_gap_ratio": 1.2314937707989033
+  },
+  "fov_deg": 10,
+  "reproj_px": 2.0050978962654944,
+  "head_turn_deg": 108.0774652051266,
+  "frames_used": 137,
+  "frames_dropped_expression": 98,
+  "frames_dropped_side": 14,
+  "depth_reliable": true,
+  "stable": {
+    "face_width_mm": false,
+    "face_length_mm": false,
+    "samjeong_mm": false,
+    "samjeong_ratio": true,
+    "mouth_corner_lift_mm": false,
+    "mouth_corner_vs_side_mm": false,
+    "nose_projection_mm": true,
+    "nose_bridge_height_mm": true,
+    "cheek_forward_mm": false,
+    "brow_ridge_mm": false,
+    "forehead_slope_deg": false,
+    "eye_gap_ratio": false
+  },
+  "spread_over_fov": {
+    "face_width_mm": 15.345856061971233,
+    "face_length_mm": 8.259351320090047,
+    "samjeong_mm": 4.603018504761266,
+    "samjeong_ratio": 0.014280195743298696,
+    "mouth_corner_lift_mm": 3.378410796673137,
+    "mouth_corner_vs_side_mm": 6.588491285665825,
+    "nose_projection_mm": 1.1449864072004914,
+    "nose_bridge_height_mm": 1.8263479689584017,
+    "cheek_forward_mm": 5.016893849146292,
+    "brow_ridge_mm": 14.328442041234396,
+    "forehead_slope_deg": 12.811874486106822,
+    "eye_gap_ratio": 0.11495728580948072
+  },
+  "width_iris_ratio_2d": 13.402720095903911,
+  "source": {
+    "face_width_mm": "front19",
+    "face_length_mm": "3d",
+    "samjeong_mm": "3d",
+    "samjeong_ratio": "front19",
+    "mouth_corner_lift_mm": "front19",
+    "mouth_corner_vs_side_mm": "3d",
+    "nose_projection_mm": "3d",
+    "nose_bridge_height_mm": "3d",
+    "cheek_forward_mm": "3d",
+    "brow_ridge_mm": "3d",
+    "forehead_slope_deg": "3d",
+    "eye_gap_ratio": "front19"
+  },
+  "measurements_3d": {
+    "face_width_mm": 169.7049092338753,
+    "face_length_mm": 197.0172265153773,
+    "samjeong_mm": [
+      56.04544618476344,
+      57.73227695861026,
+      83.2395033720036
+    ],
+    "samjeong_ratio": [
+      0.2844697754406215,
+      0.29303161951731277,
+      0.4224986050420658
+    ],
+    "mouth_corner_lift_mm": 2.6575032837778565,
+    "mouth_corner_vs_side_mm": -79.53559459762079,
+    "nose_projection_mm": 26.84480126939087,
+    "nose_bridge_height_mm": 17.66420652980328,
+    "cheek_forward_mm": 47.64134040109803,
+    "brow_ridge_mm": 5.578343145288912,
+    "forehead_slope_deg": -6.573673378934555,
+    "eye_gap_ratio": 1.2201746373410338
+  },
+  "brow_hidden": false
+}

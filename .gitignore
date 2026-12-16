@@ -1,0 +1,14 @@
+# 실행 환경, 캐시
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+
+# GitHub 100MB 제한을 넘는 프로그램 (tools/dl/brush.sha256 참고)
+gwansang-3d/tools/brush/
+
+# 관상 프로젝트만 올리기
+fit-tryon/
+splat-head/
+video2play/
