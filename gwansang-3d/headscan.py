@@ -22,6 +22,24 @@ BRUSH = HERE / 'tools/brush/brush-app-aarch64-apple-darwin/brush_app'
 MODEL = HERE / 'models/face_landmarker.task'
 
 
+def model_options():
+    """MediaPipe 모델 설정. Windows에서 폴더 이름에 한글이 있으면 모델 파일을 못 여는 일이 있어서,
+    파일 내용을 직접 읽어서 넘긴다 (결과는 파일 경로로 여는 것과 같다)."""
+    from mediapipe.tasks.python import BaseOptions
+    return BaseOptions(model_asset_buffer=MODEL.read_bytes())
+
+
+def load_image(path):
+    """사진을 MediaPipe 이미지로 읽기. 경로에 한글 등이 있으면(Windows 대비) OpenCV로 읽는다."""
+    import mediapipe as mp
+    p = str(path)
+    if p.isascii():
+        return mp.Image.create_from_file(p)
+    import cv2
+    bgr = cv2.imdecode(np.fromfile(p, np.uint8), cv2.IMREAD_COLOR)
+    return mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(bgr[:, :, ::-1]))
+
+
 def step(msg):
     print(f'\n== {msg}', flush=True)
 
@@ -85,14 +103,14 @@ def landmarks(out, rec):
     step('사진마다 얼굴 점 478개 찾기 (MediaPipe)')
     if not MODEL.exists():
         sys.exit(f'얼굴 점 모델이 없어요: {MODEL}')
-    opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(MODEL)), num_faces=1)
+    opts = vision.FaceLandmarkerOptions(base_options=model_options(), num_faces=1)
     found = {}
     with vision.FaceLandmarker.create_from_options(opts) as lm:
         for im in rec.images.values():
             if not im.has_pose:
                 continue
             path = Path(out) / 'images' / im.name
-            res = lm.detect(mp.Image.create_from_file(str(path)))
+            res = lm.detect(load_image(path))
             if res.face_landmarks:
                 cam = rec.cameras[im.camera_id]
                 found[im.image_id] = np.array([[p.x * cam.width, p.y * cam.height] for p in res.face_landmarks[0]])
@@ -129,7 +147,7 @@ def measure(out):
     print(f'\n점마다 쓴 사진 수: 중간값 {int(np.median(used))}장, 3장 미만인 점 {(used < 3).sum()}개')
     report = {'measurements': m, 'mm_per_unit': s, 'views_used_median': int(np.median(used)),
               'images_with_face': len(found), 'images_registered': len(rec.images)}
-    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     save_ply(out / 'landmarks_head.ply', H)
     save_json_points(out / 'landmarks_head.json', H)
     print('저장:', out / 'report.json', ',', out / 'landmarks_head.ply')
@@ -149,7 +167,7 @@ def moving_measure(out, fov=None, max_expr=0.35, pick='largest', person=None, ma
     import moving
     out = Path(out)
     step('사진마다 얼굴 점과 표정 찾기 (MediaPipe)')
-    opts = vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=str(MODEL)),
+    opts = vision.FaceLandmarkerOptions(base_options=model_options(),
                                         num_faces=3, output_face_blendshapes=True,
                                         output_facial_transformation_matrixes=True)
     obs, raw3d, frontal, names, dropped = [], [], [], [], 0
@@ -158,7 +176,7 @@ def moving_measure(out, fov=None, max_expr=0.35, pick='largest', person=None, ma
     W = H = None
     with vision.FaceLandmarker.create_from_options(opts) as lm:
         for path in sorted((out / 'images').glob('*.jpg')):
-            img = mp.Image.create_from_file(str(path))
+            img = load_image(path)
             W, H = img.width, img.height
             r = lm.detect(img)
             if not r.face_landmarks:
@@ -288,7 +306,7 @@ def moving_measure(out, fov=None, max_expr=0.35, pick='largest', person=None, ma
               'width_iris_ratio_2d': ratio2d, 'source': source, 'measurements_3d': m3d,
               # 무표정 사진에서도 '눈썹 올림'이 계속 높으면 앞머리가 눈썹을 가린 경우가 많음 (어림 판정)
               'brow_hidden': bool(np.median(brow_all) > 0.5)}
-    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     save_process(out, log, obs_log, best, front_mask=(fr < 0.15) if (fr < 0.15).sum() >= 3 else (fr == fr.min()),
                  W=W, H=H, ratio2d=ratio2d, cands=cands)
     save_ply(out / 'landmarks_head.ply', Hd)
@@ -322,13 +340,13 @@ def save_process(out, log, obs_log, best, front_mask, W, H, ratio2d, cands):
             'expr_limit': {k: EXPR_LIMIT.get(k, 0.35) for k in EXPRESSION},
             'fov_tries': [{'fov': c['fov'], 'ratio3d': round(c['r3'], 2), 'err': round(c['err'], 2), 'n': c['n']} for c in cands],
             'ratio2d': round(ratio2d, 2), 'frames': log}
-    (Path(out) / 'process.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+    (Path(out) / 'process.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
 def save_json_points(path, P):
     """결과 화면용: 점 478개를 번호 그대로 저장 (못 만든 점은 null)."""
     pts = [None if not np.isfinite(p).all() else [round(float(v), 2) for v in p] for p in P]
-    Path(path).write_text(json.dumps(pts))
+    Path(path).write_text(json.dumps(pts), encoding='utf-8')
 
 
 def save_ply(path, P):

@@ -33,7 +33,7 @@ def make(name, pitch, roll, seed):
               'photo_2d': geom.measure_2d(front), 'fov_deg': fov, 'reproj_px': err,
               'head_turn_deg': yaw_range, 'frames_used': len(obs), 'frames_dropped_expression': 0,
               'depth_reliable': yaw_range >= 50, 'capture_pose': {'pitch_deg': pitch, 'roll_deg': roll}}
-    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     save_json_points(out / 'landmarks_head.json', Hd)
     print(name, '저장:', out)
 

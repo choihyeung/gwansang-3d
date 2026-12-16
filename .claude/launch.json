@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gwansang-demo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8790", "--directory", "gwansang-demo"],
+      "port": 8790,
+      "autoPort": false
+    },
+    {
+      "name": "gwansang-3d",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8791", "--directory", "gwansang-3d"],
+      "port": 8791,
+      "autoPort": false
+    }
+  ]
+}

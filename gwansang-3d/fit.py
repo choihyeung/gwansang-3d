@@ -32,14 +32,14 @@ def mesh():
     """MediaPipe 얼굴 그물: 이웃 선(edges)과 삼각형(tris). 한 번 만들어 mesh.json 에 저장해 둔다."""
     path = HERE / 'mesh.json'
     if path.exists():
-        d = json.loads(path.read_text())
+        d = json.loads(path.read_text(encoding='utf-8'))
         return np.array(d['edges']), np.array(d['tris']), d['oval']
     E, oval = _connections()
     nb = defaultdict(set)
     for a, b in E:
         nb[a].add(b); nb[b].add(a)
     tris = sorted({tuple(sorted((a, b, c))) for a, b in E for c in nb[a] & nb[b]})
-    path.write_text(json.dumps({'edges': E, 'tris': tris, 'oval': oval}))
+    path.write_text(json.dumps({'edges': E, 'tris': tris, 'oval': oval}), encoding='utf-8')
     return np.array(E), np.array(tris), oval
 
 

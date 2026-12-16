@@ -1,0 +1,5 @@
+# 3D 관상 프로젝트에 필요한 파이썬 도구 (Python 3.11, macOS·Windows에서 같은 버전)
+mediapipe==1.3.0
+pycolmap==4.2.1
+numpy==2.4.6
+opencv-contrib-python==5.1.0.95

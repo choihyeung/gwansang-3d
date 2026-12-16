@@ -17,11 +17,11 @@ def generic_face():
     import json, mediapipe as mp
     from mediapipe.tasks.python import vision, BaseOptions
     import headscan
-    pr = json.load(open('scans/personC-recent/process.json'))
+    pr = json.load(open('scans/personC-recent/process.json', encoding='utf-8'))
     name = [f for f in pr['frames'] if f.get('front')][0]['name']
     with vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=str(headscan.MODEL)), num_faces=1)) as lm:
-        r = lm.detect(mp.Image.create_from_file(f'scans/personC-recent/images/{name}'))
+            base_options=headscan.model_options(), num_faces=1)) as lm:
+        r = lm.detect(headscan.load_image(f'scans/personC-recent/images/{name}'))
     Q = np.array([[p.x * pr['W'], -p.y * pr['H'], -p.z * pr['W']] for p in r.face_landmarks[0]])
     Q = (Q - Q[[234, 454]].mean(0)) * geom.iris_scale(Q)
     return Q
