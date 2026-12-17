@@ -867,6 +867,9 @@ function bookReport(){
     ${badN.length ? `<p>책이 어렵다고 보는 10년은 ${badN.map(({o}) => `${o.part}이 맡은 ${o.ages[0]}~${o.ages[1]}세`).join(', ')}로, 이 기관이 맡은 시기에는 일이 막히거나 고생이 따른다고 봐요.</p>` : ''}${top ? `<p>얼굴 전체의 인상을 짐승에 빗대는 641권으로 보면 ${esc(koName(top.a.name))}에 가장 가까워요. ${esc(top.a.reading)}</p>` : ''}`;
   const sections = SECT.map(sc => {
     const its = hits.filter(({r, x}) => (x.topics || r.topics || []).some(t => sc.topics.includes(t))).sort((p, q) => p.cond - q.cond);
+    // 입 모양 가이드에 가까우면, 그 입에 대한 다른 책의 풀이도 넣어요
+    if (A.mg?.is_close) for (const y of (C.mouth_more?.[A.mg.closest] || [])) if (y.topics.some(t => sc.topics.includes(t)))
+      its.push({r: {id: 'mouth:' + A.mg.closest, part: '입', text: koName(A.mg.guides[A.mg.closest].name) + ' 모양에 가까워요.', lean: A.mg.closest === 'boksun' ? 'bad' : 'good'}, x: y, cond: false});
     const seen = new Set(), uniq = its.filter(({x}) => !seen.has(x.text) && seen.add(x.text)).slice(0, 7);
     const rs = [...new Map(uniq.filter(x => !x.cond).map(({r}) => [r.id, r])).values()], l = leanOf(rs);
     const fx = [...new Set(rs.filter(r => r.lean !== 'good' && r.fix).map(r => r.fix))].slice(0, 1);
