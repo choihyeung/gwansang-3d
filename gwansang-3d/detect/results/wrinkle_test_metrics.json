@@ -1,0 +1,212 @@
+{
+ "checkpoint": "/content/drive/MyDrive/gwansang-detect/runs/wrinkle_r34_e100/best.pt",
+ "threshold": 0.5,
+ "test": {
+  "jsi_set": 0.4958228178103842,
+  "f1_set": 0.6629432468962864,
+  "jsi_image_mean": 0.4852877405188081,
+  "f1_image_mean": 0.6468986349178171,
+  "precision_set": 0.6636501977114412,
+  "recall_set": 0.6622378006316769,
+  "precision_tol2px": 0.8297683496632897,
+  "recall_tol2px": 0.7916766600301102,
+  "f1_tol2px": 0.8102750715972107,
+  "n_images": 100
+ },
+ "paper_unet_rgb_no_pretrain": {
+  "jsi": 0.4638,
+  "f1": 0.6278,
+  "note": "논문 Table 3·4, 학습 800장"
+ },
+ "by_region_tol2px": {
+  "淚堂·臥蠶": {
+   "label_px": 154097,
+   "pred_px": 172713,
+   "precision": 0.834,
+   "recall": 0.861,
+   "f1": 0.847
+  },
+  "法令": {
+   "label_px": 141477,
+   "pred_px": 147170,
+   "precision": 0.878,
+   "recall": 0.854,
+   "f1": 0.866
+  },
+  "魚尾·奸門": {
+   "label_px": 81241,
+   "pred_px": 88332,
+   "precision": 0.823,
+   "recall": 0.859,
+   "f1": 0.841
+  },
+  "眉": {
+   "label_px": 35479,
+   "pred_px": 31298,
+   "precision": 0.806,
+   "recall": 0.713,
+   "f1": 0.757
+  },
+  "日角": {
+   "label_px": 32026,
+   "pred_px": 30241,
+   "precision": 0.84,
+   "recall": 0.807,
+   "f1": 0.823
+  },
+  "天庭": {
+   "label_px": 29760,
+   "pred_px": 29302,
+   "precision": 0.878,
+   "recall": 0.851,
+   "f1": 0.864
+  },
+  "顴": {
+   "label_px": 29691,
+   "pred_px": 27447,
+   "precision": 0.813,
+   "recall": 0.78,
+   "f1": 0.796
+  },
+  "月角": {
+   "label_px": 26867,
+   "pred_px": 31090,
+   "precision": 0.789,
+   "recall": 0.86,
+   "f1": 0.823
+  },
+  "司空": {
+   "label_px": 20722,
+   "pred_px": 22555,
+   "precision": 0.89,
+   "recall": 0.908,
+   "f1": 0.899
+  },
+  "地庫": {
+   "label_px": 17864,
+   "pred_px": 13611,
+   "precision": 0.719,
+   "recall": 0.526,
+   "f1": 0.608
+  },
+  "(볼 아래)": {
+   "label_px": 17779,
+   "pred_px": 14797,
+   "precision": 0.763,
+   "recall": 0.638,
+   "f1": 0.695
+  },
+  "기타": {
+   "label_px": 16757,
+   "pred_px": 16332,
+   "precision": 0.836,
+   "recall": 0.788,
+   "f1": 0.812
+  },
+  "目": {
+   "label_px": 15823,
+   "pred_px": 5660,
+   "precision": 0.644,
+   "recall": 0.242,
+   "f1": 0.352
+  },
+  "中正": {
+   "label_px": 14902,
+   "pred_px": 13035,
+   "precision": 0.825,
+   "recall": 0.733,
+   "f1": 0.776
+  },
+  "印堂": {
+   "label_px": 9786,
+   "pred_px": 10323,
+   "precision": 0.8,
+   "recall": 0.823,
+   "f1": 0.811
+  },
+  "水星(口)": {
+   "label_px": 9060,
+   "pred_px": 5328,
+   "precision": 0.699,
+   "recall": 0.394,
+   "f1": 0.504
+  },
+  "蘭臺": {
+   "label_px": 6847,
+   "pred_px": 5429,
+   "precision": 0.826,
+   "recall": 0.653,
+   "f1": 0.73
+  },
+  "承漿": {
+   "label_px": 4698,
+   "pred_px": 5678,
+   "precision": 0.598,
+   "recall": 0.638,
+   "f1": 0.617
+  },
+  "廷尉": {
+   "label_px": 3987,
+   "pred_px": 3851,
+   "precision": 0.822,
+   "recall": 0.734,
+   "f1": 0.776
+  },
+  "山根": {
+   "label_px": 2992,
+   "pred_px": 3454,
+   "precision": 0.65,
+   "recall": 0.827,
+   "f1": 0.728
+  },
+  "口角": {
+   "label_px": 2823,
+   "pred_px": 2329,
+   "precision": 0.948,
+   "recall": 0.733,
+   "f1": 0.827
+  },
+  "年上·壽上": {
+   "label_px": 2442,
+   "pred_px": 969,
+   "precision": 0.424,
+   "recall": 0.202,
+   "f1": 0.274
+  },
+  "天中": {
+   "label_px": 2037,
+   "pred_px": 2024,
+   "precision": 0.765,
+   "recall": 0.745,
+   "f1": 0.755
+  },
+  "人中": {
+   "label_px": 987,
+   "pred_px": 21,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "地閣": {
+   "label_px": 533,
+   "pred_px": 464,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "天倉": {
+   "label_px": 84,
+   "pred_px": 11,
+   "precision": 1.0,
+   "recall": 0.393,
+   "f1": 0.564
+  },
+  "準頭": {
+   "label_px": 16,
+   "pred_px": 10,
+   "precision": 0.5,
+   "recall": 0.5,
+   "f1": 0.5
+  }
+ }
+}
