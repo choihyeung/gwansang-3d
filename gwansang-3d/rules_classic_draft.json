@@ -143,6 +143,16 @@
      "topics": [
       "직업·명예"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "上停丰满福禄天来",
+     "text": "상정이 풍만하면 복과 녹이 하늘에서 내려온다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물",
+      "초년·중년·말년"
+     ]
     }
    ],
    "change": "가려짐",
@@ -195,6 +205,16 @@
      "text": "뜻이 분명하지 않아요. 풀이하지 않고 원문만 보여 드려요.",
      "confidence": "낮음",
      "topics": []
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "中停隆盛富贵自享",
+     "text": "중정이 솟고 성하면 부귀를 스스로 누린다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물",
+      "직업·명예"
+     ]
     }
    ],
    "change": "꾸밈",
@@ -328,6 +348,37 @@
      "topics": [
       "전체운"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相鼻秘訣",
+     "quote": "丰而有肉，得颧而富贵可期",
+     "text": "코가 도톰하고 광대가 받쳐 주면 부귀를 기대할 수 있다고 봐요.",
+     "confidence": "높음",
+     "when_rule": "cheek-high",
+     "when": "광대도 솟았을 때",
+     "topics": [
+      "재물",
+      "직업·명예"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相鼻秘訣",
+     "quote": "耸而孤高，无颧而寒贫愈逼",
+     "text": "반대로 코만 홀로 높고 광대가 받쳐 주지 않으면 오히려 가난이 다가온다고 봐요.",
+     "confidence": "높음",
+     "hide_if_rule": "cheek-high",
+     "topics": [
+      "재물"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相妻財子祿秘訣",
+     "quote": "鼻梁丰起山根齐",
+     "text": "콧대가 도톰하게 솟고 콧대 뿌리가 가지런하면 어진 배우자를 얻는다고 봐요 (「何知此人得贤妻」).",
+     "confidence": "보통: 광대·입술도 함께 말해요",
+     "topics": [
+      "연애·가족"
+     ]
     }
    ],
    "cautions": [
@@ -368,6 +419,15 @@
      "topics": [
       "재물",
       "수명"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相鼻秘訣",
+     "quote": "低塌而无梁柱，仓库空虚",
+     "text": "콧대가 낮게 주저앉아 기둥이 없으면 재물 창고가 비었다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물"
      ]
     }
    ],
@@ -523,6 +583,15 @@
      "topics": [
       "수명",
       "전체운"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相顴秘訣",
+     "quote": "颧高则作事有权",
+     "text": "광대가 높으면 일을 할 때 권한을 쥔다고 봐요. 반대로 광대가 낮으면 일이 갈팡질팡한다고 해요 (「颧低则作事游移」).",
+     "confidence": "높음",
+     "topics": [
+      "직업·명예"
      ]
     }
    ],
@@ -708,6 +777,16 @@
       "성격",
       "재물"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相額秘訣",
+     "quote": "忌低、忌陷、忌冲破",
+     "text": "이마는 낮거나 꺼지거나 주름·흉으로 깨지는 것을 꺼린다고 봐요. 이마 운(15~30세)이 막힌다는 뜻이에요.",
+     "confidence": "높음",
+     "topics": [
+      "초년·중년·말년",
+      "전체운"
+     ]
     }
    ],
    "cautions": [
@@ -793,6 +872,39 @@
      "topics": [
       "직업·명예"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眼秘訣",
+     "quote": "眼长秀而有神，富贵福寿",
+     "text": "눈이 길고 빼어나며 눈빛이 살아 있으면 부귀와 복과 수명을 다 누린다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "직업·명예",
+      "재물",
+      "수명"
+     ],
+     "when": "눈빛이 살아 있을 때 (눈빛은 잴 수 없어요)"
+    },
+    {
+     "source": "『神相鐵關刀』 相安逸勞碌聰敏伎巧秘訣",
+     "quote": "鼻长面长眼睛长",
+     "text": "코와 얼굴과 눈이 길면 재주가 많은 사람이라고 봐요 (「何知此人多技艺」).",
+     "confidence": "보통: 코·얼굴 길이도 함께 말해요",
+     "topics": [
+      "성격",
+      "직업·명예"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相妻財子祿秘訣",
+     "quote": "双眉盖目眼长缝",
+     "text": "눈썹이 눈을 덮고 눈이 길게 찢어지면 큰 재물을 얻는다고 봐요 (「何知此人得大财」).",
+     "confidence": "높음",
+     "topics": [
+      "재물"
+     ],
+     "when_rule": "brow-long",
+     "when": "눈썹도 길 때"
     }
    ],
    "change": "꾸밈",
@@ -895,6 +1007,16 @@
      "topics": [
       "성격"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眼秘訣",
+     "quote": "转眼突露无情，人多凶悍",
+     "text": "눈이 튀어나와 정이 없어 보이면 사납다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격",
+      "사람운"
+     ]
     }
    ],
    "cautions": [
@@ -972,6 +1094,36 @@
      "topics": [
       "연애·가족"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眼秘訣",
+     "quote": "眼深之人欠财",
+     "text": "눈이 깊은 사람은 재물이 모자란다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相田宅宮法",
+     "quote": "眼凹深色，独自创业有限",
+     "text": "눈이 오목하면 집안 재산 없이 혼자 일어서야 하고, 그 규모도 크지 않다고 봐요.",
+     "confidence": "보통: 色(빛깔)도 함께 말해요",
+     "topics": [
+      "재물",
+      "직업·명예"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相局量寬窄刻薄善良秘訣",
+     "quote": "眼深颧超山根伏",
+     "text": "눈이 깊고 광대가 튀어나오고 콧대 뿌리가 꺼지면 각박하다고 봐요 (「何知此人多刻酷」).",
+     "confidence": "높음",
+     "topics": [
+      "성격"
+     ],
+     "when_rule": "cheek-high",
+     "when": "광대도 솟았을 때"
     }
    ],
    "left_out": [
@@ -1030,6 +1182,17 @@
      "topics": [
       "성격"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "眼竖颧高，假仁义沽名望",
+     "text": "눈꼬리가 서고 광대가 높으면 의로운 척 이름을 얻으려 한다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격"
+     ],
+     "when_rule": "cheek-high",
+     "when": "광대도 솟았을 때"
     }
    ],
    "change": "꾸밈",
@@ -1076,6 +1239,37 @@
      "when": "눈이 흐릴 때 (잴 수 없어요)",
      "topics": [
       "재물"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眼秘訣",
+     "quote": "眼黑大而光明，多才多艺",
+     "text": "눈이 검고 크고 밝으면 재주가 많다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격",
+      "직업·명예"
+     ],
+     "when": "눈이 밝을 때 (눈빛은 잴 수 없어요)"
+    },
+    {
+     "source": "『神相鐵關刀』 相眼秘訣",
+     "quote": "眼圆大而晴突，勇悍难驯",
+     "text": "눈이 둥글고 크면서 튀어나오면 용맹하지만 길들이기 어렵다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격"
+     ],
+     "when_rule": "eye-protrude",
+     "when": "눈도 튀어나왔을 때"
+    },
+    {
+     "source": "『神相鐵關刀』 相安逸勞碌聰敏伎巧秘訣",
+     "quote": "眉寒眼大颈又缩",
+     "text": "눈썹이 성기고 눈이 크고 목이 움츠러들면 고생이 많다고 봐요 (「何知此人多劳碌」).",
+     "confidence": "보통: 눈썹·목도 함께 말해요",
+     "topics": [
+      "초년·중년·말년"
      ]
     }
    ],
@@ -1153,6 +1347,15 @@
      ],
      "when": "눈썹 꼬리가 관자놀이까지 갈 때",
      "note": "5단계에서 찾음"
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "眉长于目，兄弟五六",
+     "text": "눈썹이 눈보다 길면 형제가 대여섯이라고, 형제 복이 많다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "연애·가족"
+     ]
     }
    ],
    "cautions": [
@@ -1205,6 +1408,25 @@
      "when": "눈썹이 굵을 때",
      "topics": [
       "연애·가족"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "短不及目，兄弟不足",
+     "text": "눈썹이 눈에 못 미치면 형제 인연이 모자란다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "연애·가족"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "眉短不盖目，富贵难言",
+     "text": "눈썹이 짧아 눈을 덮지 못하면 부귀를 말하기 어렵다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물",
+      "직업·명예"
      ]
     }
    ],
@@ -1282,6 +1504,25 @@
      "topics": [
       "성격"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "两眉高居额中，胸怀轩爽",
+     "text": "두 눈썹이 이마 높이 있으면 마음이 시원하고 너그럽다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相田宅宮法",
+     "quote": "眉高则创业阻",
+     "text": "다만 눈썹이 높으면 새로 일을 일으키는 데는 막힘이 있다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "직업·명예",
+      "재물"
+     ]
     }
    ],
    "cautions": [
@@ -1334,6 +1575,15 @@
      "confidence": "보통: 여러 특징을 늘어놓은 목록",
      "topics": [
       "재물"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "粗浓低压者，宜改之",
+     "text": "굵고 진한 눈썹이 낮게 눈을 누르면, 책은 고치라(눈썹을 다듬으라)고 해요. 눈과 어울려야 운이 열린다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "전체운"
      ]
     }
    ],
@@ -1389,6 +1639,15 @@
      "topics": [
       "직업·명예"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "两眉连锁命宫者，命必夭而刑克多",
+     "text": "두 눈썹이 미간을 잠그듯 붙으면 가족과 부딪힘이 많다고 봐요. 원문은 수명까지 말해서 훨씬 강해요.",
+     "confidence": "높음 (번역), 표현은 누그러뜨림",
+     "topics": [
+      "연애·가족"
+     ]
     }
    ],
    "cautions": [
@@ -1431,6 +1690,36 @@
      "topics": [
       "전체운"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "两眉退避命宫者，运必早而富贵遂",
+     "text": "두 눈썹이 미간(명궁)에서 물러나 있으면 운이 일찍 트여 부귀를 이룬다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "직업·명예",
+      "재물",
+      "초년·중년·말년"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相局量寬窄刻薄善良秘訣",
+     "quote": "印广额阔鼻孔宽",
+     "text": "미간이 넓고 이마가 트였으면 성품이 너그럽다고 봐요 (「何知此人性宽大」).",
+     "confidence": "보통: 이마·콧구멍도 함께 말해요",
+     "topics": [
+      "성격"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相安逸勞碌聰敏伎巧秘訣",
+     "quote": "目秀神清脑骨成",
+     "text": "눈이 빼어나고 미간이 넓으면 가장 총명하다고 봐요 (「何知此人最聪明」 … 「印堂宽阔辅弼应」).",
+     "confidence": "보통: 여러 특징을 함께 말해요",
+     "topics": [
+      "성격",
+      "직업·명예"
+     ]
     }
    ],
    "change": "꾸밈",
@@ -1455,6 +1744,17 @@
      "text": "외롭다고 봐요.",
      "confidence": "높음",
      "topics": [
+      "사람운"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "两眉下垂",
+     "text": "두 눈썹 꼬리가 처지면 성격이 여리고, 소인 때문에 재물이 샌다고 봐요 (「兼主性懦人愚，且招小人破财」).",
+     "confidence": "높음",
+     "topics": [
+      "성격",
+      "재물",
       "사람운"
      ]
     }
@@ -1717,6 +2017,15 @@
      "topics": [
       "직업·명예"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相眉秘訣",
+     "quote": "眉骨起则性傲",
+     "text": "눈썹뼈가 솟으면 성품이 오만하다고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "성격"
+     ]
     }
    ],
    "cautions": [
@@ -1831,6 +2140,25 @@
      "confidence": "높음",
      "topics": [
       "재물"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相奴僕宮法",
+     "quote": "颏圆颔丰",
+     "text": "턱이 둥글고 턱뼈가 도톰하면 아랫사람 복이 있다고 봐요 (「圆颇丰颐，侍立多而心腹」).",
+     "confidence": "높음",
+     "topics": [
+      "사람운"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相田宅宮法",
+     "quote": "地阁隆起特朝，终身丰足",
+     "text": "턱이 솟아 앞으로 받치면 평생 넉넉하다고 봐요.",
+     "confidence": "보통: 朝(앞으로 받침)는 아직 못 재요",
+     "topics": [
+      "재물",
+      "초년·중년·말년"
      ]
     }
    ],
@@ -2074,6 +2402,15 @@
      "topics": [
       "초년·중년·말년"
      ]
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "腮骨大起，豪吞之辈",
+     "text": "턱모서리 뼈가 크게 솟으면 호탕하게 남의 것까지 삼키는 사람이라고 봐요.",
+     "confidence": "보통: 豪吞의 뜻",
+     "topics": [
+      "성격"
+     ]
     }
    ],
    "cautions": [
@@ -2106,6 +2443,15 @@
      "confidence": "보통: 주석이 이 구절에 붙는다고 읽었어요",
      "topics": [
       "전체운"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相面秘訣",
+     "quote": "腮骨不起，贫乏之流",
+     "text": "턱모서리 뼈가 서지 않으면 살림이 모자란 무리라고 봐요.",
+     "confidence": "높음",
+     "topics": [
+      "재물"
      ]
     }
    ],
@@ -2146,6 +2492,15 @@
      "quote": "地閣傾斜，招下人之訕謗",
      "text": "아랫사람에게 말을 듣는 일이 생긴다고 봐요.",
      "confidence": "보통: 傾斜가 옆으로 치우침인지 뒤로 기욺인지 갈려요",
+     "topics": [
+      "사람운"
+     ]
+    },
+    {
+     "source": "『神相鐵關刀』 相奴僕宮法",
+     "quote": "地阁歪斜狡猾迟",
+     "text": "턱이 비뚤면 아랫사람이 교활하다고 봐요.",
+     "confidence": "높음",
      "topics": [
       "사람운"
      ]
@@ -2608,11 +2963,287 @@
     "chin_forward_ratio": -0.1433,
     "forehead_slope_dense_deg": -9.6,
     "labiomental_depth_dense_mm": 0.1151
+   },
+   {
+    "person": "인물 D",
+    "scans": [
+     "ref-D"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1123,
+    "nose_projection_mm": 0.1739,
+    "cheek_forward_mm": 0.3158,
+    "forehead_height": 0.3192,
+    "eye_length_ratio": 0.218,
+    "brow_ridge_mm": 0.0449,
+    "eye_tail_tilt_deg": 10.2913,
+    "eye_open_ratio": 0.3293,
+    "brow_length_ratio": 1.5537,
+    "brow_height_ratio": 0.4622,
+    "brow_gap_ratio": 1.105,
+    "brow_tail_tilt_deg": 2.4626,
+    "brow_arch_ratio": 0.1198,
+    "brow_thick_ratio": 0.1983,
+    "chin_angle_deg": 136.048,
+    "jaw_width_ratio": 0.7815,
+    "forehead_slope_dense_deg": -20.7,
+    "labiomental_depth_dense_mm": 0.1468
+   },
+   {
+    "person": "인물 E",
+    "scans": [
+     "ref-E"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.0959,
+    "nose_projection_mm": 0.1719,
+    "cheek_forward_mm": 0.2964,
+    "forehead_height": 0.2952,
+    "eye_length_ratio": 0.2034,
+    "brow_ridge_mm": 0.0474,
+    "eye_tail_tilt_deg": 7.3785,
+    "eye_open_ratio": 0.2878,
+    "brow_length_ratio": 1.5843,
+    "brow_height_ratio": 0.6186,
+    "brow_gap_ratio": 1.0795,
+    "brow_tail_tilt_deg": 1.0121,
+    "brow_arch_ratio": 0.1393,
+    "brow_thick_ratio": 0.2031,
+    "chin_angle_deg": 140.7122,
+    "jaw_width_ratio": 0.7923,
+    "forehead_slope_dense_deg": -17.0,
+    "labiomental_depth_dense_mm": 0.1002
+   },
+   {
+    "person": "인물 F",
+    "scans": [
+     "ref-F"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1348,
+    "nose_projection_mm": 0.1812,
+    "cheek_forward_mm": 0.3019,
+    "forehead_height": 0.2323,
+    "eye_length_ratio": 0.1921,
+    "brow_ridge_mm": 0.0522,
+    "eye_tail_tilt_deg": 8.5621,
+    "eye_open_ratio": 0.2797,
+    "brow_length_ratio": 1.6364,
+    "brow_height_ratio": 0.4553,
+    "brow_gap_ratio": 1.0646,
+    "brow_tail_tilt_deg": 3.6659,
+    "brow_arch_ratio": 0.1073,
+    "brow_thick_ratio": 0.2291,
+    "chin_angle_deg": 134.2921,
+    "jaw_width_ratio": 0.7864,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": 0.1368
+   },
+   {
+    "person": "인물 G",
+    "scans": [
+     "ref-G"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1364,
+    "nose_projection_mm": 0.1952,
+    "cheek_forward_mm": 0.3029,
+    "forehead_height": 0.2967,
+    "eye_length_ratio": 0.2098,
+    "brow_ridge_mm": 0.0627,
+    "eye_tail_tilt_deg": 10.4432,
+    "eye_open_ratio": 0.3626,
+    "brow_length_ratio": 1.4924,
+    "brow_height_ratio": 0.441,
+    "brow_gap_ratio": 0.9988,
+    "brow_tail_tilt_deg": 1.7768,
+    "brow_arch_ratio": 0.127,
+    "brow_thick_ratio": 0.1844,
+    "chin_angle_deg": 142.3952,
+    "jaw_width_ratio": 0.803,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": 0.1427
+   },
+   {
+    "person": "인물 H",
+    "scans": [
+     "ref-H"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1151,
+    "nose_projection_mm": 0.1915,
+    "cheek_forward_mm": 0.3204,
+    "forehead_height": 0.1739,
+    "eye_length_ratio": 0.2161,
+    "brow_ridge_mm": 0.0304,
+    "eye_tail_tilt_deg": 9.9228,
+    "eye_open_ratio": 0.2428,
+    "brow_length_ratio": 1.5353,
+    "brow_height_ratio": 0.6263,
+    "brow_gap_ratio": 1.1268,
+    "brow_tail_tilt_deg": 2.2403,
+    "brow_arch_ratio": 0.1256,
+    "brow_thick_ratio": 0.211,
+    "chin_angle_deg": 138.439,
+    "jaw_width_ratio": 0.7887,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": 0.1476
+   },
+   {
+    "person": "인물 I",
+    "scans": [
+     "ref-I"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1159,
+    "nose_projection_mm": 0.2003,
+    "cheek_forward_mm": 0.3261,
+    "forehead_height": 0.3082,
+    "eye_length_ratio": 0.2003,
+    "brow_ridge_mm": 0.0344,
+    "eye_tail_tilt_deg": 8.2208,
+    "eye_open_ratio": 0.276,
+    "brow_length_ratio": 1.6168,
+    "brow_height_ratio": 0.598,
+    "brow_gap_ratio": 1.0846,
+    "brow_tail_tilt_deg": -0.1897,
+    "brow_arch_ratio": 0.1244,
+    "brow_thick_ratio": 0.2107,
+    "chin_angle_deg": 138.8107,
+    "jaw_width_ratio": 0.7632,
+    "forehead_slope_dense_deg": -14.3,
+    "labiomental_depth_dense_mm": 0.1276
+   },
+   {
+    "person": "인물 J",
+    "scans": [
+     "ref-J"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1122,
+    "nose_projection_mm": 0.187,
+    "cheek_forward_mm": 0.314,
+    "forehead_height": 0.2722,
+    "eye_length_ratio": 0.1949,
+    "brow_ridge_mm": 0.0515,
+    "eye_tail_tilt_deg": 6.4291,
+    "eye_open_ratio": 0.2479,
+    "brow_length_ratio": 1.6233,
+    "brow_height_ratio": 0.549,
+    "brow_gap_ratio": 1.049,
+    "brow_tail_tilt_deg": 1.9296,
+    "brow_arch_ratio": 0.1194,
+    "brow_thick_ratio": 0.2169,
+    "chin_angle_deg": 143.5337,
+    "jaw_width_ratio": 0.7703,
+    "forehead_slope_dense_deg": -8.2,
+    "labiomental_depth_dense_mm": 0.1593
+   },
+   {
+    "person": "인물 K",
+    "scans": [
+     "ref-K"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": null,
+    "nose_projection_mm": null,
+    "cheek_forward_mm": null,
+    "forehead_height": 0.2109,
+    "eye_length_ratio": 0.1935,
+    "brow_ridge_mm": null,
+    "eye_tail_tilt_deg": 6.5124,
+    "eye_open_ratio": 0.2869,
+    "brow_length_ratio": 1.5737,
+    "brow_height_ratio": 0.6787,
+    "brow_gap_ratio": 1.1034,
+    "brow_tail_tilt_deg": -1.4611,
+    "brow_arch_ratio": 0.1426,
+    "brow_thick_ratio": 0.2471,
+    "chin_angle_deg": 129.2546,
+    "jaw_width_ratio": 0.78,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": null
+   },
+   {
+    "person": "인물 L",
+    "scans": [
+     "ref-L"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.123,
+    "nose_projection_mm": 0.162,
+    "cheek_forward_mm": 0.2721,
+    "forehead_height": 0.2753,
+    "eye_length_ratio": 0.2068,
+    "brow_ridge_mm": 0.066,
+    "eye_tail_tilt_deg": 10.3963,
+    "eye_open_ratio": 0.326,
+    "brow_length_ratio": 1.4976,
+    "brow_height_ratio": 0.4572,
+    "brow_gap_ratio": 1.0841,
+    "brow_tail_tilt_deg": 3.6716,
+    "brow_arch_ratio": 0.1241,
+    "brow_thick_ratio": 0.2182,
+    "chin_angle_deg": 132.8424,
+    "jaw_width_ratio": 0.7775,
+    "forehead_slope_dense_deg": -9.2,
+    "labiomental_depth_dense_mm": 0.1966
+   },
+   {
+    "person": "인물 M",
+    "scans": [
+     "ref-M"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.1197,
+    "nose_projection_mm": 0.1792,
+    "cheek_forward_mm": 0.2988,
+    "forehead_height": 0.1827,
+    "eye_length_ratio": 0.196,
+    "brow_ridge_mm": 0.0571,
+    "eye_tail_tilt_deg": 9.7586,
+    "eye_open_ratio": 0.3213,
+    "brow_length_ratio": 1.5938,
+    "brow_height_ratio": 0.4078,
+    "brow_gap_ratio": 1.1051,
+    "brow_tail_tilt_deg": 2.7968,
+    "brow_arch_ratio": 0.1043,
+    "brow_thick_ratio": 0.1973,
+    "chin_angle_deg": 135.7744,
+    "jaw_width_ratio": 0.7864,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": 0.1318
+   },
+   {
+    "person": "인물 N",
+    "scans": [
+     "ref-N"
+    ],
+    "source": "공개 배우 지망생 자기소개 영상 (사용자가 가져옴)",
+    "nose_bridge_height_mm": 0.0952,
+    "nose_projection_mm": 0.1515,
+    "cheek_forward_mm": 0.2858,
+    "forehead_height": 0.2236,
+    "eye_length_ratio": 0.1971,
+    "brow_ridge_mm": 0.0395,
+    "eye_tail_tilt_deg": 10.5931,
+    "eye_open_ratio": 0.3207,
+    "brow_length_ratio": 1.5738,
+    "brow_height_ratio": 0.5038,
+    "brow_gap_ratio": 1.1604,
+    "brow_tail_tilt_deg": 2.922,
+    "brow_arch_ratio": 0.1144,
+    "brow_thick_ratio": 0.1869,
+    "chin_angle_deg": 140.1175,
+    "jaw_width_ratio": 0.7844,
+    "forehead_slope_dense_deg": null,
+    "labiomental_depth_dense_mm": 0.1357
    }
   ],
   "new_ops": "이 방식에는 결과 화면에 없는 판정 방식 두 개(pct_gte, pct_lte)와 per(나눌 값) 필드가 필요해요. 사용자가 상대값을 고른 데 따른 것이고, 결과 화면에는 아직 연결하지 않았어요.",
   "forehead_note": "이마 높이(forehead_height)는 상정 비율(머리카락 경계→눈썹이 얼굴 전체에서 차지하는 몫)이라 이미 비율이에요. 얼굴 폭으로 나누지 않아요.",
-  "reference_plan": "2026-12-17 사용자 결정: 기준 인원 10명은 사용자가 연예인·배우 지망생 공개 영상을 가져와 채워요."
+  "reference_plan": "2026-12-17 사용자 결정: 기준 인원 10명은 사용자가 연예인·배우 지망생 공개 영상을 가져와 채워요.",
+  "reference_note": "2026-12-17: 기준 인원 14명 (인물 A·B·C + 공개 영상 11명 D~N). 고개를 50°보다 덜 돌린 영상(인물 K)은 깊이 값을, 머리카락 경계가 앞머리로 가려졌거나 이마 구간이 25mm보다 짧게 잡힌 영상은 촘촘한 3D 이마 기울기를 순위에서 빼요(빈 값)."
  },
  "excluded_readings": [
   {
@@ -4516,7 +5147,75 @@
    "quote": "有相無心，相從心滅；有心無相，相從心生",
    "text": "좋은 상이 있어도 마음이 없으면 사라지고, 상이 없어도 마음이 있으면 생긴다고 해요. 책 스스로 얼굴보다 마음을 먼저 보라고 말해요.",
    "source": "631권 十觀 (九、取聲音與心田)"
+  },
+  "gaeun": {
+   "quote": "而人之须眉鬓发，闭寒生气独不可改去乎，故亦宜改之也",
+   "source": "『神相鐵關刀』 改額改鬢秘訣",
+   "text": "책도 보완을 말해요. 사람의 얼굴은 풍수와 같고, 눈썹·수염·귀밑머리·머리카락은 산의 나무와 같아서, 나무가 기운을 막으면 베어 내듯 얼굴의 털도 기운을 막으면 고치라고 해요. 특히 눈썹이 굵게 눈을 누르거나, 머리카락이 이마로 뾰족하게 내려와 미간을 찌르면 고치라고 해요.",
+   "note": "원문 글자 그대로 閉寒(막혀 차가움)이에요. 閉塞(막힘)의 잘못일 수 있어요."
   }
  },
- "lean_note": "rules[].lean: 그 규칙의 원문 풀이가 대체로 좋게 보는지(good), 좋지 않게 보는지(bad), 출처마다 갈리는지(mixed). 채팅 상담의 첫마디·결론 말투를 고르는 데만 써요. 원문의 판단을 제가 한 단어로 줄인 것이라 풀이 자체를 바꾸지는 않아요."
+ "lean_note": "rules[].lean: 그 규칙의 원문 풀이가 대체로 좋게 보는지(good), 좋지 않게 보는지(bad), 출처마다 갈리는지(mixed). 채팅 상담의 첫마디·결론 말투를 고르는 데만 써요. 원문의 판단을 제가 한 단어로 줄인 것이라 풀이 자체를 바꾸지는 않아요.",
+ "sources": {
+  "tieguandao": {
+   "title": "神相鐵關刀",
+   "note": "청나라 雲谷山人이 엮은 관상서. 위키문고 본문(간체자)을 classics/tieguandao/에 받아 뒀어요. 저작권이 끝난 글이에요.",
+   "url": "https://zh.wikisource.org/wiki/神相鐵關刀"
+  }
+ },
+ "mouth_more": {
+  "yangwol": [
+   {
+    "source": "『神相鐵關刀』 相口秘訣",
+    "quote": "直朝上为有气",
+    "text": "입꼬리가 곧게 위로 향하면 기운이 있다고 봐요. 이마·코와 맞아 「朝元则为水火相得，子孙盛丽福泽昌」, 자손이 번성하고 복이 넘친다고 해요.",
+    "confidence": "높음",
+    "topics": [
+     "연애·가족",
+     "재물"
+    ]
+   },
+   {
+    "source": "『神相鐵關刀』 相口秘訣",
+    "quote": "上朝有棱，得乎水之正局",
+    "text": "입이 위로 향하고 테두리가 또렷하면 입(水星)이 바르게 갖춰졌다고 봐요.",
+    "confidence": "높음",
+    "topics": [
+     "전체운"
+    ]
+   }
+  ],
+  "saja": [
+   {
+    "source": "『神相鐵關刀』 相口秘訣",
+    "quote": "合小开大，得乎水之正星",
+    "text": "다물면 작고 벌리면 크면 입이 바르게 갖춰졌다고 봐요.",
+    "confidence": "보통: 열고 닫는 크기는 못 재요",
+    "topics": [
+     "전체운"
+    ]
+   }
+  ],
+  "boksun": [
+   {
+    "source": "『神相鐵關刀』 相口秘訣",
+    "quote": "反下则为水土相克；家道衰而时运败",
+    "text": "입꼬리가 아래로 엎어지면 집안이 기울고 운이 무너진다고 봐요.",
+    "confidence": "높음",
+    "topics": [
+     "재물",
+     "초년·중년·말년"
+    ]
+   },
+   {
+    "source": "『神相鐵關刀』 相口秘訣",
+    "quote": "小则为弱，晚运必贫，反则为逆，晚运必败",
+    "text": "입이 작거나 엎어지면 말년이 어렵다고 봐요.",
+    "confidence": "높음",
+    "topics": [
+     "초년·중년·말년"
+    ]
+   }
+  ]
+ }
 }

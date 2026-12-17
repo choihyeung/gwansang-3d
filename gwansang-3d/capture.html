@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 관상: 얼굴 찍기</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#141310);--ink:light-dark(#1b1a16,#eee7d8);--mut:light-dark(#6b665c,#a39b8a);--line:light-dark(#d8d1c2,#34312a);--panel:light-dark(#fffdf8,#1d1b17);--red:#c8322b;--blue:light-dark(#2d5d7b,#7fb0cf)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px}.lead{color:var(--mut);margin:0 0 18px}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.guide{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.oval{width:34%;aspect-ratio:3/4;border:3px dashed rgba(255,255,255,.75);border-radius:50%}
+.say{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:22px;font-weight:700;text-shadow:0 1px 6px #000}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:var(--red);width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button,select{font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button:disabled{opacity:.5}
+.note{font-size:13px;color:var(--mut)}
+.prog{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin-top:14px}
+.prog .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}.prog .track i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+a.result{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue)}
+ol{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>3D 관상</h1>
+  <p class="lead">카메라 앞에서 고개를 천천히 좌우로 돌리면, 그 영상으로 얼굴을 3D로 재고 『신상전편』 원문으로 관상을 풀어 드려요. 영상은 이 컴퓨터에서만 분석하고 바깥으로 보내지 않아요.</p>
+  <div class="stage"><video id="v" playsinline muted autoplay></video><div class="guide"><div class="oval"></div></div><div class="say" id="say">카메라를 켜 주세요</div><div class="bar" id="bar"></div></div>
+  <div class="row">
+    <label class="note">카메라 <select id="cams"></select></label>
+    <button id="on">카메라 켜기</button>
+    <button id="rec" class="go" disabled>찍기 시작 (20초)</button>
+    <label class="note"><input type="checkbox" id="dense"> 자세히 (촘촘한 3D, 약 7분 더)</label>
+  </div>
+  <p class="note" id="info">찍는 법: <b>무표정</b>으로, 얼굴이 동그라미를 채우게 가까이(30~40cm), 앞에서 고르게 밝은 곳에서 찍어요.</p>
+  <ol class="note"><li>정면을 3초 봐요</li><li>천천히 왼쪽 끝까지 돌렸다가</li><li>천천히 오른쪽 끝까지</li><li>다시 정면</li></ol>
+  <div class="prog" id="prog" hidden><b id="step">보내는 중</b><div class="track"><i id="pbar"></i></div><span class="note" id="detail"></span><div id="link"></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let stream = null, rec = null, chunks = [], best = null;
+// 카메라마다 가장 높은 해상도를 물어보고, 가장 큰 카메라를 기본으로 골라요
+async function listCams(){
+  const tmp = await navigator.mediaDevices.getUserMedia({video: true}); tmp.getTracks().forEach(t => t.stop());
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+  const caps = [];
+  for (const d of devs){
+    let w = 0, h = 0;
+    try { const s = await navigator.mediaDevices.getUserMedia({video: {deviceId: {exact: d.deviceId}}}); const c = s.getVideoTracks()[0].getCapabilities?.() || {}; w = c.width?.max || 0; h = c.height?.max || 0; s.getTracks().forEach(t => t.stop()); } catch (e) {}
+    caps.push({d, w, h});
+  }
+  caps.sort((a, b) => b.w * b.h - a.w * a.h);
+  $('cams').innerHTML = caps.map(({d, w, h}, i) => `<option value="${d.deviceId}">${d.label || '카메라 ' + (i + 1)}${w ? ` (최대 ${w}×${h})` : ''}</option>`).join('');
+  best = caps[0];
+}
+async function start(){
+  stream?.getTracks().forEach(t => t.stop());
+  const id = $('cams').value, c = best && best.d.deviceId === id ? best : null;
+  stream = await navigator.mediaDevices.getUserMedia({audio: false, video: {deviceId: id ? {exact: id} : undefined,
+    width: {ideal: c?.w || 3840}, height: {ideal: c?.h || 2160}, frameRate: {ideal: 30}}});
+  $('v').srcObject = stream;
+  const s = stream.getVideoTracks()[0].getSettings();
+  $('info').innerHTML = `지금 카메라: <b>${s.width}×${s.height}</b> · ${Math.round(s.frameRate || 0)}fps (이 카메라에서 고를 수 있는 가장 큰 화질). 무표정으로, 얼굴이 동그라미를 채우게 가까이 찍어요.`;
+  $('say').textContent = '준비되면 "찍기 시작"을 눌러요'; $('rec').disabled = false;
+}
+$('on').onclick = async () => { try { if (!best) await listCams(); await start(); } catch (e) { $('say').textContent = '카메라를 켤 수 없어요: ' + e.message; } };
+$('cams').onchange = () => start();
+$('rec').onclick = () => {
+  const mime = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 16e6});   // 압축을 약하게 해서 가는 주름도 남게
+  chunks = []; rec.ondataavailable = e => chunks.push(e.data); rec.onstop = upload; rec.start(1000);
+  $('rec').disabled = true; $('on').disabled = true;
+  const T = 20, plan = [[0, '정면을 봐요'], [3, '천천히 왼쪽으로…'], [8, '천천히 오른쪽으로…'], [16, '다시 정면'], [19, '끝!']];
+  const t0 = performance.now();
+  const tick = () => { const t = (performance.now() - t0) / 1000; $('bar').style.width = Math.min(t / T * 100, 100) + '%';
+    $('say').textContent = [...plan].reverse().find(([s]) => t >= s)[1]; if (t < T) requestAnimationFrame(tick); else rec.stop(); };
+  tick();
+};
+async function upload(){
+  const blob = new Blob(chunks, {type: rec.mimeType}), s = stream.getVideoTracks()[0].getSettings();
+  stream.getTracks().forEach(t => t.stop());
+  $('prog').hidden = false; $('step').textContent = '분석할 영상을 보내는 중'; $('detail').textContent = `${(blob.size / 1e6).toFixed(1)}MB`;
+  const r = await fetch(`/upload?dense=${$('dense').checked ? 1 : 0}&res=${s.width}x${s.height}&cam=${encodeURIComponent($('cams').selectedOptions[0]?.text || '')}`,
+    {method: 'POST', headers: {'Content-Type': rec.mimeType}, body: blob}).then(r => r.json());
+  poll(r.id);
+}
+async function poll(id){
+  const s = await fetch('/status?id=' + id).then(r => r.json());
+  $('step').textContent = s.step; $('pbar').style.width = (s.pct || 0) + '%';
+  $('detail').textContent = s.error ? '문제: ' + s.error : `작업 ${id}`;
+  if (s.viewer) $('link').innerHTML = `<a class="result" href="${s.viewer}">결과 보기 →</a>${s.done ? '' : ' <span class="note">(촘촘한 3D는 계속 만드는 중이에요)</span>'}`;
+  if (s.viewer && !s.done && !$('dense').checked) location.href = s.viewer;
+  if (!s.done) setTimeout(() => poll(id), 2000); else if (s.viewer && !$('dense').checked) location.href = s.viewer;
+}
+</script>
+</body>
+</html>

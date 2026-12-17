@@ -57,6 +57,26 @@ td.ok{color:var(--blue);font-size:13px;white-space:nowrap}td.ref{color:var(--mut
 .fortune small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
 .note{font-size:13px;color:var(--mut)}
 figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.bk{max-width:780px;font-family:"Noto Serif KR","Nanum Myeongjo",serif;line-height:1.85}
+.bk h3{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mut);letter-spacing:.04em;margin:28px 0 4px;font-weight:500}
+.bk h4{font-size:21px;margin:0 0 10px;line-height:1.4}
+.bk p{margin:0 0 12px}
+.bk .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;font-family:"Noto Sans KR",sans-serif;line-height:1.45;margin:8px 0}
+.bk .cards div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.bk .cards div b{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.bk .cards div.good{border-left:4px solid var(--blue)}.bk .cards div.bad{border-left:4px solid var(--red)}
+.bk .lane{position:relative;height:30px;border-radius:6px;background:light-dark(#ece6d9,#26231d);margin:6px 0 2px;font-family:"Noto Sans KR",sans-serif}
+.bk .lane span{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:12px;border-radius:6px;color:#fff;overflow:hidden;white-space:nowrap}
+.bk .lane span.ok{background:var(--blue)}.bk .lane span.bad{background:var(--red)}.bk .lane span.mix{background:#b0862f}.bk .lane span.none{background:light-dark(#b9b2a2,#4a463d)}
+.bk .lane i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bk .lanelab{font:12px "Noto Sans KR",sans-serif;color:var(--mut);display:flex;justify-content:space-between}
+.bk .luck{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:"Noto Sans KR",sans-serif;line-height:1.55}.bk .luck h4{font-size:16px;margin:0 0 4px}.bk .luck>div:first-child h4{color:var(--blue)}.bk .luck>div:last-child h4{color:var(--red)}.bk .luck ul{padding-left:18px;margin:0}.bk .luck li{margin:6px 0;font-size:14px}
+@media (max-width:640px){.bk .luck{grid-template-columns:1fr}}
+.bk .preview{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:14px 0}
+.bk .yr{border-top:1px solid var(--line);padding:12px 0}.bk .yr.now{background:light-dark(#fbf3ef,#251a17);padding:12px}
+.bk .yr b.age{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mut);display:block}
+.bk details.src{font:13px "Noto Sans KR",sans-serif;color:var(--mut);margin:-4px 0 10px}
+.bk .ageset{font-family:"Noto Sans KR",sans-serif;display:flex;gap:8px;align-items:center;margin:8px 0}.bk .ageset input{width:90px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;font:15px sans-serif}
 .chat{max-width:760px;display:grid;gap:14px;margin-top:12px}
 .msg{display:grid;gap:6px;max-width:92%}
 .msg.me{justify-self:end}.msg.me .bub{background:var(--blue);color:#fff;border-color:var(--blue);border-radius:14px 14px 4px 14px}
@@ -67,6 +87,7 @@ figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:
 .bub .hook{font-weight:700}
 .bub ul{margin:4px 0 8px;padding-left:18px}.bub li{margin:4px 0}
 .bub li.cond{opacity:.62}
+.bub details.src{margin-top:8px;font-size:13px;color:var(--mut)}.bub details.src summary{cursor:pointer}.bub details.src li{margin:2px 0}
 .bub small{display:block;color:var(--mut);font-size:12.5px}
 .memo{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:light-dark(#f4efe4,#22201b)}
 .memo b{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-bottom:2px}
@@ -174,6 +195,12 @@ figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:
   <h2>사진 한 장 vs 3D</h2>
   <p class="lead">사진 앱처럼 정면 사진 한 장에서 잰 값과, 3D로 머리를 바로 세워 잰 값을 비교해요. 비교할 결과를 고르면 같은 얼굴을 다른 자세로 찍었을 때 각각 얼마나 바뀌는지 보여요.</p>
   <div class="cmp" id="cmp"></div>
+</div>
+
+<div class="band">
+  <h2>관상 해설</h2>
+  <p class="lead">책을 읽듯이 한 번에 읽는 해설이에요. 맨 위에 이 얼굴의 큰 특징과 나이 지도를 먼저 보여 주고, 아래에 분야별 해설이 이어져요. 문장은 AI 없이 『신상전편』 원문 풀이와 3D 측정값으로 만들어요. 풀이 기준은 classics/풀이기준.md에 적어 뒀어요.</p>
+  <div class="bk" id="book"></div>
 </div>
 
 <div class="band">
@@ -359,7 +386,10 @@ function pctInfo(r){
   const refs = rt.reference.map(p => ({who: p.person, v: p[r.ref_key || r.measure], mine: p.scans.includes(A.name)}));
   let mine = refs.find(x => x.mine);
   if (!mine){ mine = {who: '이 결과', v: r.per ? m[r.measure] / m[r.per] : r.index != null ? m[r.measure][r.index] : m[r.measure], mine: true}; refs.push(mine); }
-  const n = refs.length, rank = n > 1 ? refs.filter(x => x.v < mine.v).length / (n - 1) : null;
+  // 믿기 어려워 빈 값으로 둔 사람(앞머리로 가린 이마, 고개를 덜 돌린 영상의 깊이 값)은 순위에서 빼요
+  const ok = refs.filter(x => x.v != null && Number.isFinite(x.v));
+  if (mine.v == null || !Number.isFinite(mine.v)) return {v: null, n: ok.length, rank: null, ready: false, skip: true, min: rt.min_people};
+  const n = ok.length, rank = n > 1 ? ok.filter(x => x.v < mine.v).length / (n - 1) : null;
   return {v: mine.v, n, rank, ready: n >= (TEST ? 2 : rt.min_people), min: rt.min_people};
 }
 function classicHit(r){
@@ -371,6 +401,7 @@ function classicHit(r){
     const x = r.per ? null : r.index != null ? A.rep.measurements[r.measure][r.index] : A.rep.measurements[r.measure];
     const xv = x ?? (r.per ? null : A.rep.measurements[r.measure]);
     const floor = (r.also_gte == null || xv == null || xv >= r.also_gte) && (r.also_lt == null || xv == null || xv < r.also_lt);
+    if (p.skip) return {hit: false, p};
     return {hit: p.ready && floor && (r.op === 'pct_gte' ? p.rank >= r.value : p.rank <= r.value), wait: !p.ready, p};
   }
   if (r.op === 'gte' || r.op === 'lt'){
@@ -596,6 +627,13 @@ const CHAT_FEEL = {
   '연애·가족': '가까운 사람과의 인연은 얼굴보다 마음이 크다지만, 그래도 궁금한 건 궁금한 거죠.',
   '사람운': '사람 때문에 웃고 사람 때문에 지치는 게 보통이에요.',
 };
+const CHAT_INTRO = {
+  '성격': '책은 성격을 주로 눈썹(형제·마음 씀), 눈(마음의 창), 이마 높이로 봐요.',
+  '직업·명예': '책은 일과 이름을 주로 이마 가운데(벼슬 자리), 광대(권세), 긴 눈과 높은 눈썹으로 봐요.',
+  '재물': '책은 재물을 주로 코(재물 창고), 턱(땅과 집), 그리고 세 구역(삼정)이 고른지로 봐요.',
+  '연애·가족': '책은 가족을 주로 눈썹(형제), 눈꼬리(부부), 눈 밑(자식) 자리로 봐요.',
+  '사람운': '책은 사람과의 인연을 주로 눈과 입, 턱(아랫사람 자리)으로 봐요.',
+};
 let CHAT = [];   // 물은 질문 기록. 측정·시험 판정이 바뀌면 같은 질문으로 답을 다시 만들어요.
 const who = () => { const p = A.rep.person || A.name; return /^[A-Z]$/.test(p) ? `인물 ${p}님` : `${p}님`; };
 function chatHits(topic){
@@ -613,7 +651,7 @@ function memoOf(rs){
   return out;
 }
 const memoHtml = (title, items) => items.length ? `<div class="memo"><b>관상 선비 메모 · ${esc(who())} · ${esc(title)}</b>${items.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
-const evidLi = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}">${esc(x.text)} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) + (/못 재|잴 수 없/.test(x.when) ? '' : ' (아직 못 재요)') : ''}</small></li>`;
+const evidLi = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}"><b>${esc(r.part)}</b>: ${esc(r.text.split('.')[0])}. 책은 이걸 이렇게 봐요. ${esc(x.text)}${cond ? ` (단, ${esc(x.when.replace(/\s*\(.*\)\s*$/, ''))}의 이야기라 아직 확인 못 했어요)` : ''} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) + (/못 재|잴 수 없/.test(x.when) ? '' : ' (아직 못 재요)') : ''}</small></li>`;
 function tally(items, mgx){
   // 조건이 아직 확인 안 된 풀이(흐리게 보이는 줄)는 세지 않아요
   const rs = [...new Map(items.map(({r}) => [r.id, r])).values()];
@@ -680,9 +718,9 @@ function answer(qid, text){
     const okN = offs.filter(x => x.v.k === 'ok').length, badN = offs.filter(x => x.v.k === 'bad').length;
     const t = {g: [...offs, ...fus].filter(x => x.v.k === 'ok').length, b: [...offs, ...fus].filter(x => x.v.k === 'bad').length, m: 0};
     const vline = ({o, v}) => `<li><b>${esc(o.part || o.name)}</b> ${o.ages ? `${o.ages[0]}~${o.ages[1]}세` : esc(o.period)}: ${esc(v.label)}${v.g.length || v.b.length ? ` <small>${esc([...v.g.map(([, x]) => '✓ ' + x), ...v.b.map(([, x]) => '✕ ' + x)].join(', '))}</small>` : ''}</li>`;
-    const memo = [...offs.map(({o, v}) => `${o.part} ${v.label}`), ...fus.map(({f, v}) => `${f.name} ${v.label}`)];
+    const memo = [...offs.map(({o, v}) => `${o.part} ${v.label}`), ...fus.map(({f, v}) => `${f.period}(${f.part}) ${v.label}`)];
     if (qid === 'all'){
-      const ph = patternHits().filter(x => x.full), good = ph.filter(x => x.pt.kind === '복').map(x => x.pt.name.split(' ')[0]), sal = ph.filter(x => x.pt.kind !== '복').map(x => x.pt.name.split(' ')[0]);
+      const ph = patternHits().filter(x => x.full), good = ph.filter(x => x.pt.kind === '복').map(x => koName(x.pt.name)), sal = ph.filter(x => x.pt.kind !== '복').map(x => koName(x.pt.name));
       const mixN = offs.filter(x => x.v.k === 'mix').length;
       const top = animalTop()[0];
       return H('전체', memoHtml('책의 틀', memo) + `<p class="hook">${esc(hookFor(t))}</p>
@@ -704,12 +742,13 @@ function answer(qid, text){
   const t = tally(items, mgx);
   if (!items.length && !mgx) return H(qid, `<p class="hook">${esc(CHAT_FEEL[qid] || '')}</p><p>그런데 이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.</p>${waitNote()}`);
   const fx = fixesOf(t.rs);
-  return H(qid, memoHtml(qid, [...memoOf(t.rs), ...(mgx ? [`입 ${mgx.name.split(' ')[0]} ${mgx.score_pct[1]}%`] : [])]) + `<p class="hook">${esc(hookFor(t))}</p>
-    <p>${esc(CHAT_FEEL[qid] || '')}</p>
-    <p>${esc(conclusionFor(t, qid))}</p>
+  return H(qid, memoHtml(qid, [...memoOf(t.rs), ...(mgx ? [`입 모양 ${koName(mgx.name)} ${mgx.score_pct[1]}%`] : [])]) + `<p class="hook">${esc(hookFor(t))}</p>
+    <p>${esc(CHAT_FEEL[qid] || '')} ${esc(CHAT_INTRO[qid] || '')}</p>
+    <p>${esc(conclusionFor(t, qid))} 하나씩 풀어 볼게요.</p>
     <ul>${items.slice(0, 5).map(evidLi).join('')}${mgx ? `<li>${esc(mgx.reading)} <small>입: ${esc(mgx.name)}에 ${mgx.score_pct[1]}% 가까움 · <span class="q">「${esc(mgx.quote)}」</span> ${esc(mgx.source)}</small></li>` : ''}</ul>
     ${items.length > 5 ? `<small>원문 풀이가 ${items.length - 5}개 더 있어요. 아래 "분야별로 모아 보기"에서 다 볼 수 있어요.</small>` : ''}
-    ${fx.length ? `<p>지금 해 볼 만한 것: ${esc(fx.join(' / '))} <small>원문이 아니라 꾸밈 조언이에요.</small></p>` : ''}`);
+    <p>${esc(t.g >= t.b ? '정리하면, 이 분야는 타고난 바탕이 괜찮은 편이에요. 다만 책도 얼굴은 바탕일 뿐이고 결국 마음 씀과 노력이 운을 만든다고 말해요.' : '정리하면, 책이 조심하라는 특징이 조금 더 보여요. 그래도 이건 옛 책이 얼굴을 읽는 방식일 뿐이라, 정해진 운명이라기보다 "이런 점을 챙기면 좋다"는 힌트로 받아 주세요.')}</p>
+    ${fx.length ? `<p>지금 해 볼 만한 것도 있어요. ${esc(fx.join(' 그리고 '))} <small>원문이 아니라 꾸밈 조언이에요.</small></p>` : ''}`);
 }
 function patternHits(){
   const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
@@ -745,13 +784,123 @@ function chatRender(){
     return `<div class="msg me"><div class="bub">${esc(text)}</div></div>
       <div class="msg bot"><div class="who"><span class="av">相</span>관상 선비</div><div class="bub">${a.body}${ask}</div>${i === CHAT.length - 1 ? chips(next) : ''}</div>`;
   }).join('');
+  box.querySelectorAll('.msg.bot .bub').forEach(plainBubble);
   box.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => chatAsk(b.dataset.q, CHAT_Q.find(q => q.id === b.dataset.q).label)));
+}
+const HAN = /[㐀-鿿豈-﫿]/;
+const koName = n => (n.match(/\(([^)]*[가-힣][^)]*)\)/) || [, n])[1];   // '中富格 (중부격)' → '중부격'
+function plainText(t){
+  return t.replace(/[㐀-鿿豈-﫿]+\s*\(([^)]*[가-힣][^)]*)\)/g, '$1')      // 仰月口 (앙월구) → 앙월구
+          .replace(/\(([^)]*)\)/g, (m, x) => HAN.test(x) && !/[가-힣]/.test(x) ? '' : m)   // (萬頃規模) 같은 한자 괄호는 빼요
+          .replace(/「[^」]*」/g, '').replace(/[㐀-鿿豈-﫿]+/g, '')
+          .replace(/\(\s*\)/g, '').replace(/,\s*\)/g, ')').replace(/\s+\)/g, ')').replace(/\s{2,}/g, ' ').replace(/\s+([.,])/g, '$1');
+}
+function plainBubble(bub){
+  const notes = [];
+  bub.querySelectorAll('span.q, small').forEach(el => { if (!el.closest('.memo')) { const t = el.textContent.trim(); if (t) notes.push(t); el.remove(); } });
+  const w = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue);
+  if (notes.length) bub.insertAdjacentHTML('beforeend', `<details class="src"><summary>원문 근거 보기</summary><ul>${notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`);
 }
 function chatAsk(qid, text){
   CHAT.push({qid, text}); chatRender();
   const last = [...$('chat').querySelectorAll('.msg.bot')].pop(); last?.scrollIntoView({block: 'nearest', behavior: reduceChat ? 'auto' : 'smooth'});
 }
 const reduceChat = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── 관상 해설 (책처럼 읽는 해설) ── 기준: classics/풀이기준.md
+let BOOK_AGE = null;
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };   // 받침에 맞춰 은/는, 을/를
+const SECT = [
+  {icon: '🧠', head: '나의 내면과 멘탈', topics: ['성격'], intro: '책은 마음을 주로 눈썹(마음 씀), 눈(마음의 창), 이마(하늘 자리)로 읽어요.',
+   title: {good: '흔들려도 다시 서는 단단한 바탕', bad: '생각이 많아 지치기 쉬운 결, 대신 깊어요', mix: '겉과 속의 결이 다른 사람', none: '아직 말을 아끼는 얼굴'}},
+  {icon: '💞', head: '인간관계와 로맨스', topics: ['사람운', '연애·가족'], intro: '책은 사람과의 인연을 눈썹(형제), 눈꼬리(부부), 턱(아랫사람) 자리로 읽어요.',
+   title: {good: '사람이 모이는 얼굴', bad: '넓게보다 깊게, 좁게 지키는 타입', mix: '가까운 사람에게 한 번 더 마음 쓰면 좋은 얼굴', none: '인연은 얼굴보다 마음이 먼저인 얼굴'}},
+  {icon: '💰', head: '현실의 무게: 돈과 커리어', topics: ['재물', '직업·명예'], intro: '책은 재물을 코(재물 창고)와 턱(땅과 집)으로, 일과 이름을 이마 가운데와 광대(권세)로 읽어요.',
+   title: {good: '재물 창고가 든든한 얼굴', bad: '버는 힘보다 지키는 힘을 길러야 할 얼굴', mix: '벌 줄은 아는데, 새는 곳을 막으면 더 좋은 얼굴', none: '아직 판이 열리지 않은 얼굴'}},
+];
+const leanOf = rs => { const g = rs.filter(r => r.lean === 'good').length, b = rs.filter(r => r.lean === 'bad').length; return g && !b ? 'good' : b && !g ? 'bad' : g || b ? 'mix' : 'none'; };
+const featureOf = r => r.text.split('.')[0].replace(/\s*\([^)]*\)/g, '').replace('一자', '일자');
+const spotName = sp => plainText(sp.spot).replace(/\s+/g, ' ').replace(/·{2,}/g, '·').replace(/(^[·\s]+|[·\s]+$)/g, '').replace(/\(\s*·\s*/g, '(');
+function readSentence({r, x, cond}){
+  return `<p>${esc(r.part)} 쪽을 보면, ${esc(featureOf(r))}. 책은 이런 얼굴을 두고 ${esc(x.text)}${cond ? ` 다만 이건 ${esc(x.when.replace(/\s*\(.*\)\s*$/, ''))}의 이야기라 아직 확인하지 못했어요.` : ''} <span class="q">「${esc(x.quote || '')}」</span><small>${esc(x.source || '')}</small></p>`;
+}
+function bookReport(){
+  const box = $('book'); if (!C || !A){ box.innerHTML = ''; return; }
+  const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const hits = hitReadings(), sure = hits.filter(x => !x.cond);
+  const rules = [...new Map(sure.map(({r}) => [r.id, r])).values()];
+  const waiting = C.rules.filter(r => classicHit(r).wait).length;
+  const bf = C.book_frame, offs = bf.officials.map(o => ({o, v: verdict(o, ans)})), fus = bf.fu.map(f => ({f, v: verdict(f, ans)}));
+  const top = animalTop()[0], age = BOOK_AGE;
+  // 1. 내 얼굴 한눈에
+  const cards = rules.map(r => `<div class="${r.lean === 'good' ? 'good' : r.lean === 'bad' ? 'bad' : ''}"><b>${esc(r.part)}</b>${esc(featureOf(r))}</div>`).join('')
+    + (A.mg?.is_close ? `<div class="${A.mg.closest === 'boksun' ? 'bad' : 'good'}"><b>입</b>${esc(koName(A.mg.guides[A.mg.closest].name))} 모양에 ${A.mg.guides[A.mg.closest].score_pct[1]}% 가까워요</div>` : '')
+    + (top ? `<div><b>닮은 동물상</b>${esc(koName(top.a.name))}</div>` : '');
+  // 2. 얼굴 나이 지도
+  const W = 80, pct = a => `${Math.min(a, W) / W * 100}%`;
+  const lane = (items, lab) => `<div class="lane" role="img" aria-label="${esc(lab)}">${items.map(({a0, a1, k, t}) => `<span class="${k}" style="left:${pct(a0)};width:calc(${pct(a1 - a0 + 1)} - 2px)" title="${esc(t)}">${esc(t)}</span>`).join('')}${age ? `<i style="left:${pct(age)}" title="지금 ${age}세"></i>` : ''}</div>`;
+  const organLane = lane(offs.filter(({o}) => o.part !== '눈').map(({o, v}) => ({a0: o.ages[0], a1: o.ages[1], k: ['ok', 'bad', 'mix'].includes(v.k) ? v.k : 'none', t: `${o.part} ${o.ages[0]}~${o.ages[1]}`})), '다섯 기관이 맡은 10년');
+  const spots = C.age_map.spans.filter(sp => sp.ages[0] < W);
+  const inSpot = (sp, r) => sp.rules.includes(r.id) || (sp.parts || []).includes(r.part);   // 그 나이 자리의 부위 규칙도 함께
+  const spotK = sp => { const hs = hits.filter(({r, cond}) => !cond && inSpot(sp, r)).map(({r}) => r); const l = leanOf([...new Map(hs.map(r => [r.id, r])).values()]); return l === 'good' ? 'ok' : l === 'bad' ? 'bad' : l === 'mix' ? 'mix' : 'none'; };
+  const spotLane = lane(spots.map(sp => ({a0: sp.ages[0], a1: Math.min(sp.ages[1], W), k: spotK(sp), t: spotName(sp).split(/[·(]/)[0].trim() || sp.parts.join('')})), '나이마다 보는 얼굴 자리');
+  // 2.5 강한 운·약한 운: 분야마다 좋게 보는 풀이와 조심하라는 풀이를 세요 (원문 풀이만, 조건이 확인 안 된 풀이는 빼요)
+  const luck = C.topics.order.map(t => {
+    const its = sure.filter(({r, x}) => (x.topics || r.topics || []).includes(t));
+    const g = its.filter(({r}) => r.lean === 'good'), b = its.filter(({r}) => r.lean === 'bad');
+    return {t, g, b};
+  }).filter(x => x.g.length || x.b.length);
+  const strong = luck.filter(x => x.g.length > x.b.length).sort((p, q) => (q.g.length - q.b.length) - (p.g.length - p.b.length));
+  const weak = luck.filter(x => x.b.length >= x.g.length && x.b.length).sort((p, q) => (q.b.length - q.g.length) - (p.b.length - p.g.length));
+  const luckLi = (x, side) => { const it = (side === 'g' ? x.g : x.b)[0]; return `<li><b>${esc(x.t)}</b> <small class="note">좋게 봄 ${x.g.length} · 조심 ${x.b.length}</small><br>${esc(it.r.part)}: ${esc(featureOf(it.r))}. 책은 ${esc(it.x.text)}</li>`; };
+  const luckBox = luck.length ? `<h3>강한 운 · 약한 운</h3><div class="luck"><div><h4>강한 운</h4><ul>${strong.map(x => luckLi(x, 'g')).join('') || '<li>뚜렷하게 강한 분야는 없어요</li>'}</ul></div><div><h4>약한 운</h4><ul>${weak.map(x => luckLi(x, 'b')).join('') || `<li>책이 조심하라고 한 분야는 없어요.${C.topics.order.filter(t => !luck.some(x => x.t === t)).length ? ` 다만 ${C.topics.order.filter(t => !luck.some(x => x.t === t)).join('·')}은 책이 따로 말하는 특징이 없어서, 이 얼굴로는 평범한 편이에요.` : ''}</li>`}</ul></div></div>` : '';
+  // 3. 미리보기
+  const g0 = rules.find(r => r.lean === 'good'), b0 = rules.find(r => r.lean === 'bad');
+  const head = strong[0] && weak[0] ? `${josa(strong[0].t, '은', '는')} 든든, ${josa(weak[0].t, '은', '는')} 약한 얼굴` : weak[0] ? `${josa(weak[0].t, '을', '를')} 조심해야 할 얼굴` : g0 && b0 ? `장점은 ${g0.part}, 챙길 점은 ${b0.part}` : g0 ? `장점은 ${g0.part}, 책이 좋게 보는 얼굴` : b0 ? `챙길 점은 ${b0.part}, 다듬으면 좋아질 얼굴` : '아직 판정할 특징이 적은 얼굴';
+  const nowSpot = age ? spots.find(sp => age >= sp.ages[0] && age <= sp.ages[1]) : null;
+  // 4. 상세 해설
+  const okN = offs.filter(x => x.v.k === 'ok'), badN = offs.filter(x => x.v.k === 'bad');
+  const chapter = `<h3>📖 이 얼굴의 큰 줄기</h3><h4>${esc(okN.length > badN.length ? '갖춘 기관이 더 많은, 뒤로 갈수록 힘이 붙는 얼굴' : badN.length > okN.length ? '먼저 다져야 할 자리가 보이는 얼굴' : '좋은 자리와 챙길 자리가 반반인 얼굴')}</h4>
+    <p>${esc(who())}의 얼굴을 『신상전편』의 방식대로 읽으면, 눈썹·눈·귀·코·입 다섯 기관이 각각 갖춰졌는지를 먼저 봐요. 기관 하나가 갖춰지면 그 기관이 맡은 10년이 좋고, 갖춰지지 않으면 그 10년이 어렵다고 해요.</p>
+    <p>${offs.filter(({v}) => ['ok', 'bad', 'mix'].includes(v.k)).map(({o, v}) => `${esc(o.part)} 기관(${o.ages[0]}~${o.ages[1]}세)은 ${v.k === 'ok' ? '갖춰졌어요' : v.k === 'bad' ? '아직 갖춰지지 않았어요' : '좋은 점과 아쉬운 점이 함께 있어요'}`).join(', ') || '아직 판정된 기관이 없어요'}. 세 시기로 보면 ${fus.map(({f, v}) => `${esc(f.period)} 시기(${esc(f.part.replace(/\s*\(.*\)/, ''))})는 ${esc(v.k === 'ok' ? '갖춤' : v.k === 'bad' ? '못 갖춤' : '뚜렷하지 않음')}`).join(', ')}이에요.</p>
+    ${badN.length ? `<p>책이 어렵다고 보는 10년은 ${badN.map(({o}) => `${o.part}이 맡은 ${o.ages[0]}~${o.ages[1]}세`).join(', ')}로, 이 기관이 맡은 시기에는 일이 막히거나 고생이 따른다고 봐요.</p>` : ''}${top ? `<p>얼굴 전체의 인상을 짐승에 빗대는 641권으로 보면 ${esc(koName(top.a.name))}에 가장 가까워요. ${esc(top.a.reading)}</p>` : ''}`;
+  const sections = SECT.map(sc => {
+    const its = hits.filter(({r, x}) => (x.topics || r.topics || []).some(t => sc.topics.includes(t))).sort((p, q) => p.cond - q.cond);
+    // 입 모양 가이드에 가까우면, 그 입에 대한 다른 책의 풀이도 넣어요
+    if (A.mg?.is_close) for (const y of (C.mouth_more?.[A.mg.closest] || [])) if (y.topics.some(t => sc.topics.includes(t)))
+      its.push({r: {id: 'mouth:' + A.mg.closest, part: '입', text: koName(A.mg.guides[A.mg.closest].name) + ' 모양에 가까워요.', lean: A.mg.closest === 'boksun' ? 'bad' : 'good'}, x: y, cond: false});
+    const seen = new Set(), uniq = its.filter(({x}) => !seen.has(x.text) && seen.add(x.text)).slice(0, 7);
+    const rs = [...new Map(uniq.filter(x => !x.cond).map(({r}) => [r.id, r])).values()], l = leanOf(rs);
+    const fx = [...new Set(rs.filter(r => r.lean !== 'good' && r.fix).map(r => r.fix))].slice(0, 1);
+    return `<h3>${sc.icon} ${esc(sc.head)}</h3><h4>${esc(sc.title[l])}</h4><p>${esc(sc.intro)}</p>${uniq.map(readSentence).join('')}
+      <p>${esc(l === 'good' ? '정리하면, 이 분야는 바탕이 좋은 편이에요. 책도 바탕은 쓰기 나름이라고 말하니, 지금의 장점을 그대로 살리면 돼요.' : l === 'bad' ? `정리하면, 이 분야는 책이 조심하라는 쪽이 더 많아요. 약한 고리는 ${rs.filter(r => r.lean === 'bad').map(r => r.part + '(' + featureOf(r).replace(/(이에요|예요|어요|아요|해요)$/, '') + ')').join(', ')}이에요.` : l === 'mix' ? `정리하면, 좋은 바탕과 약한 고리가 함께 있어요. 약한 고리는 ${rs.filter(r => r.lean === 'bad').map(r => r.part + '(' + featureOf(r).replace(/(이에요|예요|어요|아요|해요)$/, '') + ')').join(', ') || '뚜렷하지 않아요'}이에요.` : waiting ? '이 분야는 아직 판정이 보류된 규칙이 많아서 말할 게 적어요. "시험 판정"을 켜면 더 많이 볼 수 있어요.' : '이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.')}${fx.length ? ' 하나 해 볼 만한 것은 이거예요. ' + esc(fx[0]) : ''}</p>`;
+  }).join('');
+  const fixes = [...new Map(rules.filter(r => r.fix).sort((p, q) => (p.lean === 'bad' ? 0 : 1) - (q.lean === 'bad' ? 0 : 1)).map(r => [r.fix, r])).values()].slice(0, 4);
+  const gaeun = `<h3>🧭 관상을 내 편으로 만드는 보완법</h3><h4>뼈대는 그대로, 보이는 얼굴은 바꿀 수 있어요</h4>
+    ${bf.gaeun ? `<p>${esc(bf.gaeun.text)} <span class="q">「${esc(bf.gaeun.quote)}」</span><small>${esc(bf.gaeun.source)}</small></p>` : ''}
+    <p>사주는 태어난 시간을 바꿀 수 없지만, 관상은 지금 보이는 얼굴을 다듬을 수 있어요. 3D로 잰 뼈대는 화장이나 머리로 바뀌지 않지만, 사람이 보는 인상은 머리 모양, 눈썹, 화장으로 달라져요.</p>
+    ${fixes.length ? fixes.map(r => `<p>${esc(r.part)}: ${esc(featureOf(r))}. ${esc(r.fix)}</p>`).join('') : '<p>지금 판정된 특징 중에는 꾸밈으로 덜어 낼 것이 없어요.</p>'}
+    <p>이 해설은 옛 책이 얼굴을 읽는 방식을 그대로 옮긴 것이라, 약한 운도 정해진 운명이 아니라 "이 시기, 이 분야를 챙기라"는 신호로 읽어 주세요. 그리고 책은 마지막에 이렇게 말해요. 좋은 상이 있어도 마음이 없으면 사라지고, 상이 없어도 마음이 있으면 생긴다고요. <span class="q">「${esc(bf.heart.quote)}」</span><small>${esc(bf.heart.source)} · 보완 문장은 원문이 아니라 꾸밈 조언이에요</small></p>`;
+  // 5. 나이별 얼굴 자리
+  const years = spots.map(sp => {
+    const its = hits.filter(({r, cond}) => !cond && inSpot(sp, r));
+    const seen = new Set(), uniq = its.filter(({x}) => !seen.has(x.text) && seen.add(x.text)).slice(0, 2);
+    const isNow = age && age >= sp.ages[0] && age <= sp.ages[1];
+    return `<div class="yr${isNow ? ' now' : ''}"><b class="age">${sp.ages[0]}~${Math.min(sp.ages[1], 100)}세${isNow ? ' · 지금' : ''}</b><b>${esc(spotName(sp))}</b><p>${uniq.length ? uniq.map(({r, x}) => `${esc(featureOf(r))}. 책은 ${esc(x.text)}`).join(' ') : '이 자리에 판정된 특징은 아직 없어요.'} <span class="q">「${esc(sp.quote)}」</span></p></div>`;
+  }).join('');
+  box.innerHTML = `<h3>내 얼굴 한눈에</h3><div class="cards">${cards || '<div>아직 판정된 특징이 없어요</div>'}</div>
+    ${waiting && !TEST ? `<p class="note">순위로 보는 규칙 ${waiting}개는 기준 인원이 모일 때까지 보류예요. 위의 "시험 판정"을 켜면 지금 사람들로 판정해 볼 수 있어요.</p>` : ''}
+    <h3>얼굴 나이 지도</h3><div class="ageset"><label for="bookAge">지금 나이</label><input id="bookAge" type="number" min="1" max="100" inputmode="numeric" value="${age || ''}"><span class="note">넣으면 지도에 "지금"이 표시돼요</span></div>
+    <div class="lanelab"><span>다섯 기관이 맡은 10년</span><span>0 · 20 · 40 · 60 · 80세</span></div>${organLane}
+    <div class="lanelab"><span>나이마다 보는 얼굴 자리</span><span>파랑 좋게 봄 · 빨강 조심 · 노랑 갈림</span></div>${spotLane}
+    <div class="preview"><h4>${esc(head)}</h4><p>${esc(who())}의 얼굴에서 가장 먼저 눈에 띄는 특징은 ${esc(g0 ? g0.part : b0 ? b0.part : '얼굴')} 쪽이에요. ${esc(g0 ? featureOf(g0) + '.' : b0 ? featureOf(b0) + '.' : '')} ${nowSpot ? `지금 ${age}세는 책에서 얼굴의 ${esc(spotName(nowSpot))} 자리를 보는 나이예요.` : '나이를 넣으면 지금 보는 얼굴 자리도 알려 드려요.'} ${weak[0] ? `다만 책이 가장 조심하라고 하는 건 ${esc(weak[0].t)} 쪽이에요. ${esc(weak[0].b[0].r.part)}의 생김 때문이에요.` : ''} 이 얼굴이 어떤 이야기를 품고 있는지, 책의 순서대로 풀어 볼게요.</p></div>${luckBox}
+    ${chapter}${sections}${gaeun}<h3>📅 나이별 얼굴 자리 해설</h3>${years}`;
+  box.querySelectorAll('h4, p, li, .yr, .preview, .cards div').forEach(el => { const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = t.nextNode());) if (!n.parentElement.closest('.q, small') && HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue); });
+  box.querySelectorAll('p').forEach(pp => { const qs = [...pp.querySelectorAll('span.q, small')]; if (!qs.length) return; const t = qs.map(q => q.textContent.trim()).filter(Boolean).join(' '); qs.forEach(q => q.remove()); pp.insertAdjacentHTML('afterend', `<details class="src"><summary>원문 근거 보기</summary>${esc(t)}</details>`); });
+  box.querySelectorAll('.yr p').forEach(pp => {});
+  $('bookAge').addEventListener('change', e => { BOOK_AGE = parseInt(e.target.value, 10) || null; bookReport(); });
+}
 
 function mouthGuide(){
   const g = A.mg, box = $('mouthGuide');
@@ -846,7 +995,7 @@ new ResizeObserver(draw).observe(cv);
 $('table').addEventListener('click', e => { const tr = e.target.closest('tr.m'); if (!tr) return; pick = tr.dataset.k; table(); draw(); });
 $('table').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr.m'); if (tr){ pick = tr.dataset.k; table(); draw(); } } });
 
-function render(){ $('mOld').hidden = !A.old; if (!A.old){ useOld = false; $('mOld').setAttribute('aria-pressed', false); } methodTag(); badges(); table(); compare(); fortune(); classic(); selfReport(); mouthGuide(); topicReport(); chatRender(); draw(); }
+function render(){ $('mOld').hidden = !A.old; if (!A.old){ useOld = false; $('mOld').setAttribute('aria-pressed', false); } methodTag(); badges(); table(); compare(); fortune(); classic(); selfReport(); mouthGuide(); topicReport(); chatRender(); bookReport(); draw(); }
 
 async function choose(){
   try{
@@ -873,7 +1022,7 @@ async function choose(){
     $('selA').value = qs.get('a') || names.at(0);
     if (qs.get('b')) $('selB').value = qs.get('b');
     $('selA').addEventListener('change', choose); $('selB').addEventListener('change', choose);
-    $('testMode').addEventListener('change', e => { TEST = e.target.checked; $('testWarn').hidden = !TEST; classic(); selfReport(); topicReport(); chatRender(); });
+    $('testMode').addEventListener('change', e => { TEST = e.target.checked; $('testWarn').hidden = !TEST; classic(); selfReport(); topicReport(); chatRender(); bookReport(); });
     $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('chatIn').value.trim(); if (!t) return; $('chatIn').value = ''; chatAsk(pickQ(t), t); });
     $('ageIn').addEventListener('input', ageReport);
     await choose();
