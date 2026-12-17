@@ -875,6 +875,7 @@ function bookReport(){
   }).join('');
   const fixes = [...new Map(rules.filter(r => r.fix).sort((p, q) => (p.lean === 'bad' ? 0 : 1) - (q.lean === 'bad' ? 0 : 1)).map(r => [r.fix, r])).values()].slice(0, 4);
   const gaeun = `<h3>🧭 관상을 내 편으로 만드는 보완법</h3><h4>뼈대는 그대로, 보이는 얼굴은 바꿀 수 있어요</h4>
+    ${bf.gaeun ? `<p>${esc(bf.gaeun.text)} <span class="q">「${esc(bf.gaeun.quote)}」</span><small>${esc(bf.gaeun.source)}</small></p>` : ''}
     <p>사주는 태어난 시간을 바꿀 수 없지만, 관상은 지금 보이는 얼굴을 다듬을 수 있어요. 3D로 잰 뼈대는 화장이나 머리로 바뀌지 않지만, 사람이 보는 인상은 머리 모양, 눈썹, 화장으로 달라져요.</p>
     ${fixes.length ? fixes.map(r => `<p>${esc(r.part)}: ${esc(featureOf(r))}. ${esc(r.fix)}</p>`).join('') : '<p>지금 판정된 특징 중에는 꾸밈으로 덜어 낼 것이 없어요.</p>'}
     <p>이 해설은 옛 책이 얼굴을 읽는 방식을 그대로 옮긴 것이라, 약한 운도 정해진 운명이 아니라 "이 시기, 이 분야를 챙기라"는 신호로 읽어 주세요. 그리고 책은 마지막에 이렇게 말해요. 좋은 상이 있어도 마음이 없으면 사라지고, 상이 없어도 마음이 있으면 생긴다고요. <span class="q">「${esc(bf.heart.quote)}」</span><small>${esc(bf.heart.source)} · 보완 문장은 원문이 아니라 꾸밈 조언이에요</small></p>`;
