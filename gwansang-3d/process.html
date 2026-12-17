@@ -211,7 +211,12 @@ function drawPic(){
     const P = f.pts, line = (a, b, label) => { ctx.strokeStyle = '#e0a647'; ctx.lineWidth = r * 1.6; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); if (label){ ctx.fillStyle = '#e0a647'; ctx.font = `${Math.round(r * 9)}px "Noto Sans KR"`; ctx.fillText(label, b[0] + r * 4, b[1]); } };
     line(P[234], P[454], '얼굴 폭');
     const xl = Math.min(P[234][0], P[454][0]) - r * 10, xr = Math.max(P[234][0], P[454][0]) + r * 10;
-    for (const [i, lab] of [[10, '이마 위'], [168, '눈썹 사이'], [2, '코 밑'], [152, '턱 끝']]) line([xl, P[i][1]], [xr, P[i][1]], lab);
+    // 삼정 경계: 이마 위 / 눈썹 높이(양쪽 눈썹 20점 평균) / 코 밑 / 턱 끝 (『신상전편』 632권 「自髮際至眉為上停，眉至準頭為中停」)
+    const BROW = [70,63,105,66,107,46,53,52,65,55,300,293,334,296,336,276,283,282,295,285];
+    const browY = BROW.reduce((a, i) => a + P[i][1], 0) / BROW.length;
+    // 상정 위 끝: 머리카락 경계(髮際)를 찾았으면 그 선, 못 찾았으면 얼굴 점 맨 위(10번)
+    const top = f.hair_y != null ? [f.hair_y, f.hair_hidden ? '앞머리 끝 (가려짐)' : '머리카락 경계'] : [P[10][1], '이마 위 (10번)'];
+    for (const [y, lab] of [top, [browY, '눈썹 높이'], [P[2][1], '코 밑'], [P[152][1], '턱 끝']]) line([xl, y], [xr, y], lab);
     line(P[469], P[471], ''); line(P[474], P[476], '홍채 = 11.7mm 자');
     line(P[133], P[362], ''); line(P[33], P[133], ''); line(P[362], P[263], '');
   }

@@ -12,3 +12,12 @@ gwansang-3d/tools/brush/
 fit-tryon/
 splat-head/
 video2play/
+
+# 촘촘한 3D: 잘라 낸 사진은 dense.py로 다시 만들 수 있어서 올리지 않아요 (결과 .ply, 옆선 그림·값은 올려요)
+gwansang-3d/scans/*/dense/images/
+gwansang-3d/scans/*/dense/brush.log
+
+# 기준 인원 영상의 원래 파일 이름(실명) 대응표: 로컬 전용
+gwansang-3d/scans/_ref_sources.local.tsv
+gwansang-3d/scans/ref-*.log
+gwansang-3d/target/

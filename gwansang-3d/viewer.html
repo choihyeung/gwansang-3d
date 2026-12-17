@@ -56,9 +56,80 @@ td.ok{color:var(--blue);font-size:13px;white-space:nowrap}td.ref{color:var(--mut
 .fortune div{padding:12px 14px;border-left:3px solid var(--red);background:light-dark(#fbf3ef,#251a17)}
 .fortune small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
 .note{font-size:13px;color:var(--mut)}
+figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.chat{max-width:760px;display:grid;gap:14px;margin-top:12px}
+.msg{display:grid;gap:6px;max-width:92%}
+.msg.me{justify-self:end}.msg.me .bub{background:var(--blue);color:#fff;border-color:var(--blue);border-radius:14px 14px 4px 14px}
+.msg.bot .who{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.msg.bot .who .av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.bub{background:var(--panel);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:12px 14px}
+.bub p{margin:0 0 8px}.bub p:last-child{margin:0}
+.bub .hook{font-weight:700}
+.bub ul{margin:4px 0 8px;padding-left:18px}.bub li{margin:4px 0}
+.bub li.cond{opacity:.62}
+.bub small{display:block;color:var(--mut);font-size:12.5px}
+.memo{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:light-dark(#f4efe4,#22201b)}
+.memo b{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.memo span{display:inline-block;margin:2px 12px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:38px;border-radius:19px;font-size:14px}
+.chatin{display:flex;gap:8px;max-width:760px;margin-top:4px}.chatin input{flex:1;font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .note.warn{color:var(--red)}
 .fortune small.fix{color:inherit;border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
 .kind{display:inline-block;font-size:12px;padding:0 6px;border:1px solid var(--line);border-radius:4px;margin-right:4px}
+.mg{display:grid;gap:12px;margin-top:6px}
+.mg .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.mg .name{font-weight:700}
+.mg .bar{position:relative;height:14px;border-radius:7px;background:light-dark(#ece6da,#2a2722)}
+.mg .rng{position:absolute;top:0;bottom:0;border-radius:7px;background:light-dark(#e4b9ad,#5a3a33)}
+.mg .med{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--red)}
+.mg .pct{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.mg .pct small{color:var(--mut)}
+.mg .best{padding:12px 14px;border-left:3px solid var(--red);background:light-dark(#fbf3ef,#251a17)}
+.mg .best.none{border-left-color:var(--line)}
+.mg .best small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.cl{display:grid;gap:18px;margin-top:6px}
+.cl h3{margin:0 0 6px;font-size:17px}
+.cl .card{padding:12px 14px;border-left:3px solid var(--red);background:light-dark(#fbf3ef,#251a17);margin-top:8px}
+.cl .card.wait{border-left-color:var(--line);background:none;padding:6px 14px}
+.cl .rd{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.cl .rd li{font-size:15px}
+.cl .rd li.cond{color:var(--mut)}
+.cl .q{font-family:serif}
+.cl small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.cl .pn{font-size:13px;color:var(--mut);margin:2px 0 0}
+.cl small.fix{color:inherit;border-left:3px solid var(--line);padding-left:8px;margin-top:6px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;margin-right:4px;border:1px solid var(--line)}
+.tag.self{border-color:var(--blue);color:var(--blue)}
+.sr{display:grid;gap:14px;margin-top:6px}
+.sr fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0}
+.sr legend{font-weight:700;padding:0 4px}
+.sr label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+.sr .out{margin-top:6px}
+.sr small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.sr .out .card{padding:10px 12px;border-left:3px solid var(--blue);background:light-dark(#eef3f8,#172029)}
+.testbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.testbar label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.testbar .warn{color:var(--red);font-size:13px}
+.tp{display:grid;gap:14px;margin-top:6px}
+.tp h3{margin:0 0 4px;font-size:17px}
+.tp ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.tp li{padding:8px 12px;border-left:3px solid var(--red);background:light-dark(#fbf3ef,#251a17);font-size:15px}
+.tp li.cond{border-left-color:var(--line);background:none;color:var(--mut)}
+.tp li.self{border-left-color:var(--blue)}
+.tp small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.age{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.age input{width:5em;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit}
+.bf table{font-size:15px}
+.bf td .v{display:inline-block;font-size:13px;padding:1px 8px;border-radius:5px;border:1px solid var(--line);white-space:nowrap}
+.bf .v.ok{background:var(--blue);border-color:var(--blue);color:#fff}.bf .v.bad{background:var(--red);border-color:var(--red);color:#fff}
+.bf .v.mix{border-color:#b07a1e;color:#b07a1e}
+.tl{position:relative;height:46px;margin:12px 0 26px;border-radius:6px;background:light-dark(#ece6da,#2a2722)}
+.tl .seg{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap;border:1px solid var(--bg)}
+.tl .seg.ok{background:var(--blue)}.tl .seg.bad{background:var(--red)}.tl .seg.mix{background:#b07a1e}.tl .seg.none{background:light-dark(#b9b2a3,#5a554b)}
+.tl .tick{position:absolute;top:48px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.cmpnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0 4px}
+.cmpnote div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
 .err{padding:16px;border:1px dashed var(--red);border-radius:10px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{max-height:520px}}
 @media(max-width:600px){table{font-size:13px}}
@@ -71,7 +142,7 @@ td.ok{color:var(--blue);font-size:13px;white-space:nowrap}td.ref{color:var(--mut
     <div>
       <h1>3D로 잰 얼굴과 관상</h1>
       <p class="lead">영상에서 얼굴 점 478개를 3D로 합치고, 머리를 표준 자세로 바로 세운 뒤 mm로 쟀어요. 찍을 때 고개를 숙이거나 기울여도 같은 기준으로 재져요.</p>
-      <p class="lead"><a id="toProcess" href="process.html" style="color:var(--blue)">과정 보기 →</a> 사진마다 MediaPipe 점, 뺀 이유, 고개 각도, 3D 맞춤을 볼 수 있어요.</p>
+      <p class="lead"><a href="classics.html" style="color:var(--blue)">원문 서재 →</a> 『신상전편』 원문과 해석을 볼 수 있어요. <p class="lead"><a id="toProcess" href="process.html" style="color:var(--blue)">과정 보기 →</a> 사진마다 MediaPipe 점, 뺀 이유, 고개 각도, 3D 맞춤을 볼 수 있어요.</p>
       <div id="badges"></div>
     </div>
     <div class="ctl">
@@ -106,9 +177,48 @@ td.ok{color:var(--blue);font-size:13px;white-space:nowrap}td.ref{color:var(--mut
 </div>
 
 <div class="band">
+  <h2>관상 상담 (채팅)</h2>
+  <p class="lead">궁금한 걸 고르거나 적으면, 3D로 잰 값과 『신상전편』 원문 풀이로 상담하듯 답해요. 답은 AI가 지어내는 게 아니라 아래 칸들의 원문 풀이를 모아 정해진 순서로 보여 주는 거예요: 쓴 측정값 → 결론 → 원문 근거 → 해 볼 만한 보완 → 다음 질문. 재미로 보는 풀이이고, 건강이나 앞날을 진단하지 않아요.</p>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="chatin" id="chatForm"><input id="chatIn" type="text" placeholder="예: 재물운은? / 50살엔 어때? / 보완하려면?" aria-label="상담 질문"><button type="submit">묻기</button></form>
+</div>
+
+<div class="band">
   <h2>재미로 보는 풀이</h2>
   <p class="lead" id="ruleNote"></p>
   <div class="fortune" id="fortune"></div>
+</div>
+
+<div class="band">
+  <h2>『신상전편』 원문 근거 풀이 (초안)</h2>
+  <p class="lead">삼정·코·광대·이마·눈·눈썹을 『신상전편』(古今圖書集成 藝術典 631~644권) 원문 구절에 근거해 풀어요. 원문마다 풀이가 다르면 출처별로 나란히 보여 줘요. 기준값은 원문에 없는 임시 값이에요.</p>
+  <div class="testbar"><label><input type="checkbox" id="testMode"> 시험 판정: 지금 잰 사람들만으로 순위를 매겨 판정해 보기</label><span class="warn" id="testWarn" hidden>시험 판정이에요. 잰 사람이 적어서 순위가 쉽게 바뀌어요. 원래는 10명이 모여야 판정해요.</span></div>
+  <div class="cl" id="classic"></div>
+</div>
+
+<div class="band bf">
+  <h2>책의 틀로 보기 (五官·三府)</h2>
+  <div class="cmpnote"><div><b>책의 틀</b> (이 칸): 책이 정한 단위로 판정해요. 눈썹·눈·귀·코·입 다섯 기관이 <b>갖춰졌는지(成)</b> 보고, 그 기관이 맡은 <b>나이 10년</b>의 운을 말해요. 책의 순서와 말을 그대로 따라요.</div><div><b>분야별</b> (아래 칸): 같은 측정·같은 원문 풀이를 연애·직업·재물처럼 <b>주제</b>로 모았어요. 사주 사이트처럼 읽기 편하게 묶은 거라, 묶는 방식은 우리가 정했어요.</div></div>
+  <div id="bookFrame"></div>
+</div>
+
+<div class="band">
+  <h2>분야별로 모아 보기</h2>
+  <p class="lead">위의 원문 풀이를 사주 풀이처럼 분야별로 모았어요 (성격, 직업·명예, 재물, 연애·가족, 사람운, 시기, 수명). 분야 나누기는 원문이 아니라 풀이 내용을 보고 붙인 거예요. 원문은 얼굴 자리마다 맡은 분야를 나눠요 (십이궁, 예: 이마 中正 = 官祿宮). 흐리게 보이는 줄은 아직 못 재는 조건이 붙은 풀이예요.</p>
+  <div class="age"><label for="ageIn">나이</label><input id="ageIn" type="number" min="15" max="100" inputmode="numeric"><span class="note" id="ageOut">나이를 넣으면 원문 「流年運氣部位歌」가 그 나이에 보는 얼굴 자리와 풀이를 보여 줘요.</span></div>
+  <div class="tp" id="topics"></div>
+</div>
+
+<div class="band">
+  <h2>직접 답하기: 측정이 못 보는 것</h2>
+  <p class="lead">프로그램은 피부 겉면의 점만 재서, 뼈와 살, 뾰족함, 꺼짐 같은 것은 알 수 없어요. 그런 것은 직접 답해 주시면 해당하는 원문 풀이를 <span class="tag self">직접 답함</span> 표시와 함께 보여 줘요. 측정 결과가 아니라 스스로 본 것이라 실제와 다를 수 있어요. 답은 이 컴퓨터의 브라우저에만 남고 어디에도 보내지 않아요.</p>
+  <div class="sr" id="selfReport"></div>
+</div>
+
+<div class="band">
+  <h2>원문 입 모양에 얼마나 가까운가</h2>
+  <p class="lead">기준값으로 '예·아니오'를 가르지 않고, 『신상전편』이 말로 설명한 입 모양(가이드)에 이 얼굴의 입술선이 얼마나 가까운지 점수로 보여 줘요. 막대의 진한 선은 정면 사진들의 중앙값, 옅은 띠는 사진끼리의 범위(25~75%)예요. 입꼬리는 표정과 화장으로 바뀌는 <span class="kind">꾸밈</span> 자리예요.</p>
+  <div class="mg" id="mouthGuide"></div>
 </div>
 
 <script>
@@ -120,29 +230,38 @@ const LABELS = {
   mouth_corner_lift_mm:['입꼬리 높이 (입 가운데 기준)','mm'], mouth_corner_vs_side_mm:['입꼬리 높이 (얼굴 옆선 기준)','mm'],
   nose_projection_mm:['코끝이 나온 정도','mm'], nose_bridge_height_mm:['콧대 높이','mm'],
   cheek_forward_mm:['광대가 앞으로 나온 정도','mm'], brow_ridge_mm:['눈썹뼈 돌출','mm'],
-  forehead_slope_deg:['이마 기울기','°'], eye_gap_ratio:['눈 사이 ÷ 눈 길이','']
+  forehead_slope_deg:['이마 기울기','°'], eye_gap_ratio:['눈 사이 ÷ 눈 길이',''],
+  eye_length_ratio:['눈 길이 ÷ 얼굴 폭',''], eye_tail_tilt_deg:['눈꼬리 기울기 (+면 올라감)','°'], eye_open_ratio:['눈 열린 높이 ÷ 눈 길이',''],
+  brow_length_ratio:['눈썹 길이 ÷ 눈 길이',''], brow_height_ratio:['눈썹 높이 ÷ 눈 길이',''], brow_gap_ratio:['두 눈썹 머리 사이 ÷ 눈 길이',''], brow_tail_tilt_deg:['눈썹 꼬리 기울기 (+면 꼬리가 높음)','°'], brow_arch_ratio:['눈썹 휨',''], brow_thick_ratio:['눈썹 굵기 ÷ 눈 길이',''], brow_lr_height_mm:['왼쪽−오른쪽 눈썹 높이 차','mm'],
+  chin_angle_deg:['턱끝 각도 (작을수록 뾰족)','°'], chin_width_ratio:['턱끝 폭 ÷ 얼굴 폭',''], jaw_width_ratio:['턱모서리 폭 ÷ 얼굴 폭',''], chin_offset_ratio:['턱끝 치우침 ÷ 얼굴 폭',''], chin_forward_ratio:['턱끝 앞 돌출 ÷ 얼굴 폭 (판정 보류)',''],
+  forehead_slope_dense_deg:['이마 기울기 (촘촘한 3D, 눈썹 위~머리카락 난 곳)','°'], labiomental_depth_dense_mm:['승장 깊이 (촘촘한 3D, 아랫입술 아래 오목함)','mm'], chin_forward_dense_ratio:['턱 앞 돌출 ÷ 얼굴 폭 (촘촘한 3D, 판정 보류)','']
 };
-const DEPTH = new Set(['nose_projection_mm','nose_bridge_height_mm','cheek_forward_mm','brow_ridge_mm','forehead_slope_deg']);
+const DEPTH = new Set(['nose_projection_mm','nose_bridge_height_mm','cheek_forward_mm','brow_ridge_mm','forehead_slope_deg','chin_forward_ratio','forehead_slope_dense_deg','labiomental_depth_dense_mm','chin_forward_dense_ratio']);
 const PTS = {
-  face_width_mm:[[234,454]], face_length_mm:[[10,152]], samjeong_ratio:[[10,168],[168,2],[2,152]], samjeong_mm:[[10,168],[168,2],[2,152]],
+  face_width_mm:[[234,454]], face_length_mm:[[10,152]], samjeong_ratio:[[10,9],[9,2],[2,152]], samjeong_mm:[[10,9],[9,2],[2,152]],   /* 9번(미간)은 눈썹 높이와 2mm 안쪽으로 같아서 표시용으로 씀 */
   mouth_corner_lift_mm:[[61,291],[0,17]], mouth_corner_vs_side_mm:[[61,291],[234,454]],
   nose_projection_mm:[[1,129],[1,358]], nose_bridge_height_mm:[[6,133],[6,362]],
   cheek_forward_mm:[[116,234],[345,454]], brow_ridge_mm:[[105,159],[334,386]],
-  forehead_slope_deg:[[10,9]], eye_gap_ratio:[[133,362],[33,133],[362,263]]
+  forehead_slope_deg:[[10,9]], eye_gap_ratio:[[133,362],[33,133],[362,263]],
+  eye_length_ratio:[[33,133],[362,263],[234,454]], eye_tail_tilt_deg:[[133,33],[362,263]], eye_open_ratio:[[159,145],[386,374]],
+  brow_length_ratio:[[107,70],[336,300]], brow_height_ratio:[[105,159],[334,386]], brow_gap_ratio:[[107,336]], brow_tail_tilt_deg:[[107,70],[336,300]], brow_arch_ratio:[[70,105],[105,107],[300,334],[334,336]], brow_thick_ratio:[[105,52],[334,282]], brow_lr_height_mm:[[105,334]],
+  chin_angle_deg:[[152,149],[152,378]], chin_width_ratio:[[149,378]], jaw_width_ratio:[[172,397]], chin_offset_ratio:[[1,152]], chin_forward_ratio:[[17,152]],
+  forehead_slope_dense_deg:[[9,10]], labiomental_depth_dense_mm:[[17,18]], chin_forward_dense_ratio:[[17,152]]
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (v, k) => Array.isArray(v) ? v.map(x => k === 'samjeong_ratio' ? (x*100).toFixed(1) : x.toFixed(1)).join(' : ') : v.toFixed(k.endsWith('ratio') ? 3 : 1);
 const diff = (a, b) => Array.isArray(a) ? Math.max(...a.map((x,i) => Math.abs(x - b[i]))) : Math.abs(a - b);
 
-let A = null, B = null, rules = null, pick = 'mouth_corner_vs_side_mm', yaw = 0.5, pitch = -0.15, spin = true;
+let A = null, B = null, rules = null, C = null, pick = 'mouth_corner_vs_side_mm', yaw = 0.5, pitch = -0.15, spin = true;
 
-let MESH = null, surf = true, useOld = false;
+let MESH = null, surf = true, useOld = false, TEST = false;
 async function load(name){
   const base = 'scans/' + encodeURIComponent(name) + '/';
   const [rep, pts, dir] = await Promise.all([fetch(base + 'report.json', {cache: 'no-store'}).then(r => r.json()), fetch(base + 'landmarks_head.json', {cache: 'no-store'}).then(r => r.json()),
     fetch(base, {cache: 'no-store'}).then(r => r.text()).catch(() => '')]);
   const old = dir.includes('landmarks_head_perpoint.json') ? await fetch(base + 'landmarks_head_perpoint.json', {cache: 'no-store'}).then(r => r.json()).catch(() => null) : null;
-  return {name, rep, pts, old, sides: {}};
+  const mg = dir.includes('mouth_guide.json') ? await fetch(base + 'mouth_guide.json', {cache: 'no-store'}).then(r => r.json()).catch(() => null) : null;
+  return {name, rep, pts, old, mg, sides: {}};
 }
 
 async function listScans(){
@@ -175,10 +294,11 @@ function table(){
     const dep = DEPTH.has(k) && A.rep.depth_reliable === false ? ' *' : '';
     const st = A.rep.stable?.[k];
     const src = A.rep.source?.[k]?.startsWith('front') ? ` <small>정면 ${A.rep.source[k].slice(5)}장</small>` : '';
-    const tag = st == null ? '' : st ? `<td class="ok">믿을 수 있음${src}</td>` : `<td class="ref">참고 ±${(A.rep.spread_over_fov[k] / 2 * (k === 'samjeong_ratio' ? 100 : 1)).toFixed(k === 'eye_gap_ratio' ? 2 : 1)}${src}</td>`;
-    return `<tr class="m${k === pick ? ' on' : ''}" data-k="${k}" tabindex="0"><td>${esc(lab)}${dep}</td><td class="n">${fmt(m[k], k)} ${unit}</td>${mb ? `<td class="n">${fmt(mb[k], k)} ${unit}</td>` : ''}${tag}</tr>`;
+    const tag = st == null ? '' : st ? `<td class="ok">믿을 수 있음${src}</td>` : `<td class="ref">참고 ±${(A.rep.spread_over_fov[k] / 2 * (k === 'samjeong_ratio' ? 100 : 1)).toFixed(k !== 'samjeong_ratio' && k.endsWith('ratio') ? 3 : 1)}${src}</td>`;
+    return `<tr class="m${k === pick ? ' on' : ''}" data-k="${k}" tabindex="0"><td>${esc(lab)}${dep}</td><td class="n">${fmt(m[k], k)} ${unit}</td>${mb ? `<td class="n">${mb[k] != null ? fmt(mb[k], k) + ' ' + unit : '–'}</td>` : ''}${tag}</tr>`;
   }).join('');
-  $('table').innerHTML = `<table><thead><tr><th>항목</th><th class="n">${esc(A.name)}</th>${mb ? `<th class="n">${esc(B.name)}</th>` : ''}${A.rep.stable ? '<th>믿을 만한가</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>${A.rep.stable ? '<p class="note">"참고"는 흔들리는 값이에요. 3D 값은 카메라 화각을 다르게 가정했을 때, "정면 N장" 값은 정면 사진끼리 비교했을 때 흔들리는 정도예요. ±는 그 흔들림의 절반이에요.</p>' : ''}`;
+  $('table').innerHTML = `<table><thead><tr><th>항목</th><th class="n">${esc(A.name)}</th>${mb ? `<th class="n">${esc(B.name)}</th>` : ''}${A.rep.stable ? '<th>믿을 만한가</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>${A.rep.stable ? '<p class="note">"참고"는 흔들리는 값이에요. 3D 값은 카메라 화각을 다르게 가정했을 때, "정면 N장" 값은 정면 사진끼리 비교했을 때 흔들리는 정도예요. ±는 그 흔들림의 절반이에요.</p>' : ''}`
+    + (A.rep.dense ? `<figure class="dense"><img src="scans/${encodeURIComponent(A.name)}/dense/profile.png" alt="${esc(A.name)}의 얼굴 가운데 옆선: 촘촘한 3D(검은 선)와 얼굴 점 478개 방식(빨간 점)" loading="lazy"><figcaption class="note">촘촘한 3D(가우시안 스플래팅, Brush)로 만든 얼굴 가운데 옆선이에요. 검은 선이 촘촘한 3D, 빨간 점이 얼굴 점 478개 방식이에요. 이마 기울기와 승장 깊이는 이 옆선으로 재요. 스플랫 ${A.rep.dense.splats.toLocaleString()}개.</figcaption></figure>` : '');
 }
 
 function compare(){
@@ -206,7 +326,9 @@ function compare(){
 function fortune(){
   const m = A.rep.measurements, weak = A.rep.depth_reliable === false;
   $('ruleNote').textContent = rules.note;
+  const replaced = new Set(C?.replaces_old_rules?.ids || []);
   const hit = rules.rules.filter(r => {
+    if (replaced.has(r.id)) return false;
     const v = m[r.measure]; if (v == null) return false;
     if (r.op === 'max_of_three') return v[r.index] === Math.max(...v) && Math.max(...v) - Math.min(...v) >= 0.05;
     if (r.op === 'spread_below') return Math.max(...v) - Math.min(...v) < r.value;
@@ -216,12 +338,435 @@ function fortune(){
     const v = m[r.measure], [lab, unit] = LABELS[r.measure];
     const basis = Array.isArray(v) ? `${lab} ${fmt(v, r.measure)}` : `${lab} ${fmt(v, r.measure)}${unit} (기준 ${r.op === 'gte' ? '≥' : '<'} ${r.value}${unit})`;
     const caveat = (weak && DEPTH.has(r.measure)) || A.rep.stable?.[r.measure] === false ? ' · 흔들리는 값이라 참고만' : '';
-    const hidden = A.rep.brow_hidden && ['brow_ridge_mm', 'forehead_slope_deg'].includes(r.measure) ? ' · 앞머리에 가려져 추측한 값' : '';
+    const hl = A.rep.hairline || {};
+    const hidden = (A.rep.brow_hidden && ['brow_ridge_mm', 'forehead_slope_deg'].includes(r.measure) ? ' · 앞머리에 가려져 추측한 값' : '')
+      + (r.measure === 'samjeong_ratio' ? (hl.hidden ? ' · 상정 위 끝을 앞머리 끝으로 잼' : hl.found ? '' : ' · 머리카락 경계를 못 찾아 상정이 짧게 재짐') : '');
     const fix = r.fix ? `<small class="fix"><b>보완</b> <span class="kind">${esc(r.change)}</span> ${esc(r.fix)}</small>` : '';
     return `<div><b>${esc(r.part)}</b> · ${esc(r.text)}<small>근거: ${esc(basis)} · 규칙 ${esc(r.id)}${caveat}${hidden}</small>${fix}</div>`;
   }).join('') + (rules.change_kinds ? `<p class="note">${Object.entries(rules.change_kinds).map(([k, v]) => `<span class="kind">${esc(k)}</span> ${esc(v)}`).join('<br>')}</p>` : '')
   : '<p class="note">해당하는 규칙이 없어요.</p>';
+  if (replaced.size) $('fortune').insertAdjacentHTML('afterbegin', '<p class="note">예전 풀이는 모두 아래 『신상전편』 원문 근거 풀이로 옮기거나, 원문 근거가 없어서(눈 사이 등) 숨겼어요.</p>');
   if (A.rep.brow_hidden) $('fortune').insertAdjacentHTML('afterbegin', '<p class="note warn">앞머리가 눈썹·이마를 가린 것 같아요. 가려진 곳의 점은 프로그램이 추측한 위치라, 눈썹뼈·이마·상정 풀이는 머리를 넘기고 다시 찍어야 정확해요.</p>');
+}
+
+const PER_LABEL = {face_width_mm: '얼굴 폭'};
+const REF_LABEL = {forehead_height: '이마 높이 (상정 비율)'};
+const PART_KEY = {'삼정': 'samjeong', '코': 'nose', '광대': 'cheek', '이마': 'forehead', '눈': 'eye', '눈썹': 'brow', '턱': 'chin'};
+const relLabel = r => r.label || REF_LABEL[r.ref_key] || (r.per ? `${LABELS[r.measure][0]} ÷ ${PER_LABEL[r.per]}` : LABELS[r.measure][0]);
+const hairNote = r => r.measure === 'samjeong_ratio' ? (A.rep.hairline?.hidden ? ' · 이마 위 끝을 앞머리 끝으로 잼' : A.rep.hairline?.found ? '' : ' · 머리카락 경계를 못 찾아 이마가 짧게 재짐') : '';
+function pctInfo(r){
+  const rt = C.relative_threshold, m = A.rep.measurements;
+  const refs = rt.reference.map(p => ({who: p.person, v: p[r.ref_key || r.measure], mine: p.scans.includes(A.name)}));
+  let mine = refs.find(x => x.mine);
+  if (!mine){ mine = {who: '이 결과', v: r.per ? m[r.measure] / m[r.per] : r.index != null ? m[r.measure][r.index] : m[r.measure], mine: true}; refs.push(mine); }
+  const n = refs.length, rank = n > 1 ? refs.filter(x => x.v < mine.v).length / (n - 1) : null;
+  return {v: mine.v, n, rank, ready: n >= (TEST ? 2 : rt.min_people), min: rt.min_people};
+}
+function classicHit(r){
+  const v = A.rep.measurements[r.measure]; if (v == null) return {hit: false};
+  if (r.op === 'max_of_three') return {hit: v[r.index] === Math.max(...v) && Math.max(...v) - Math.min(...v) >= 0.05};
+  if (r.op === 'spread_below') return {hit: Math.max(...v) - Math.min(...v) < r.value};
+  if (r.op === 'pct_gte' || r.op === 'pct_lte'){
+    const p = pctInfo(r);
+    const x = r.per ? null : r.index != null ? A.rep.measurements[r.measure][r.index] : A.rep.measurements[r.measure];
+    const xv = x ?? (r.per ? null : A.rep.measurements[r.measure]);
+    const floor = (r.also_gte == null || xv == null || xv >= r.also_gte) && (r.also_lt == null || xv == null || xv < r.also_lt);
+    return {hit: p.ready && floor && (r.op === 'pct_gte' ? p.rank >= r.value : p.rank <= r.value), wait: !p.ready, p};
+  }
+  if (r.op === 'gte' || r.op === 'lt'){
+    const x = r.index != null ? v[r.index] : v;
+    return {hit: r.op === 'gte' ? x >= r.value : x < r.value};
+  }
+  if (r.op === 'abs_gte') return {hit: Math.abs(v) >= r.value};
+  return {hit: false};
+}
+function whenOk(x){
+  if (x.when_rule){ const r = C.rules.find(y => y.id === x.when_rule); const h = r ? classicHit(r) : {wait: true}; return h.wait ? null : h.hit; }
+  const w = x.when_check; if (!w) return null;
+  const v = A.rep.measurements[w.measure]; return Array.isArray(v) && v[w.min_index] === Math.min(...v);
+}
+function readingLi(x){
+  if (x.hide_if_rule){ const r = C.rules.find(y => y.id === x.hide_if_rule); if (r && classicHit(r).hit) return ''; }
+  const ok = whenOk(x);
+  if (x.when && ok === false) return '';
+  const cond = x.when ? (ok ? `<small>조건 맞음: ${esc(x.when)}</small>` : `<small>조건: ${esc(x.when)}</small>`) : '';
+  return `<li class="${x.when && ok === null ? 'cond' : ''}"><b>${esc(x.source)}</b> <span class="q">「${esc(x.quote)}」</span> ${esc(x.text)}${cond}<small>확신도: ${esc(x.confidence || '')}${x.note ? ' · ' + esc(x.note) : ''}</small></li>`;
+}
+function classic(){
+  const box = $('classic');
+  if (!C){ box.innerHTML = '<p class="note">원문 근거 규칙 파일(rules_classic_draft.json)을 읽지 못했어요.</p>'; return; }
+  const m = A.rep.measurements, parts = [...new Set(C.rules.map(r => r.part))];
+  const notesFor = part => C.display_notes.filter(n => n.id.startsWith(PART_KEY[part] + '-'));
+  const pend = C.proposals.filter(x => x.measure === 'forehead_slope_deg');
+  const holds = part => C.proposals.filter(x => x.hold_part === part && x.hold_text).map(x => `<div class="card wait"><small>${esc(x.hold_text)}</small></div>`).join('');
+  box.innerHTML = parts.map(part => {
+    const rs = C.rules.filter(r => r.part === part);
+    const cards = rs.map(r => ({r, h: classicHit(r)})).filter(x => x.h.hit).map(({r}) => {
+      const v = m[r.measure], [lab, unit] = LABELS[r.measure];
+      const basis = r.op.startsWith('pct_') ? relLabel(r) : `${lab} ${fmt(v, r.measure)}${unit}`;
+      const caveat = (A.rep.stable?.[r.measure] === false ? ' · 흔들리는 값이라 참고만' : '') + hairNote(r);
+      const cautions = (r.cautions || []).length ? `<small><b>주의</b></small><ul class="rd">${r.cautions.map(c => `<li class="cond"><b>${esc(c.source)}</b> ${c.quote ? `<span class="q">「${esc(c.quote)}」</span> ` : ''}${esc(c.text)}</li>`).join('')}</ul>` : '';
+      const fix = r.fix ? `<small class="fix"><b>보완</b> <span class="kind">${esc(r.change)}</span> ${esc(r.fix)}</small>` : '';
+      return `<div class="card"><b>${esc(r.text)}</b><ul class="rd">${(r.readings || [{source: r.source, quote: r.quote, text: '', confidence: r.confidence}]).map(readingLi).join('')}</ul>${cautions}<small>근거 측정: ${esc(basis)}${caveat} · 규칙 ${esc(r.id)} · 기준: ${esc(r.threshold_note)}</small>${fix}</div>`;
+    });
+    const waits = [...new Map(rs.filter(r => r.op.startsWith('pct_')).map(r => [(r.ref_key || r.measure) + (r.per || ''), r])).values()].map(r => {
+      const h = classicHit(r); if (!h.wait) return '';
+      const p = h.p;
+      return `<div class="card wait"><small>${esc(relLabel(r))} = ${p.v.toFixed(r.measure.endsWith('_deg') ? 1 : 3)}${r.measure.endsWith('_deg') ? '°' : ''}${esc(hairNote(r))} · 잰 사람 ${p.n}명 중 순위 ${p.rank == null ? '-' : p.rank.toFixed(2)} (0 = 가장 낮음). 사람이 ${p.min}명 모이면 위·아래 25%로 판정해요. 지금은 판정 보류예요.</small></div>`;
+    }).join('');
+    const notes = notesFor(part).map(n => `<p class="pn">${esc(n.text)} <span class="q">「${esc(n.quote)}」</span> (${esc(n.source)})</p>`).join('');
+    const slope = part === '이마' && pend.length ? `<div class="card wait"><small>이마 기울기(곧게 선 이마 「如立壁而直」, 비스듬히 누운 이마 「撇竹」)는 지금 측정이 사람마다 차이를 거의 못 내서, 촘촘한 3D를 만든 뒤 판정해요.</small></div>` : '';
+    const hold = holds(part);
+    const none = !cards.length && !waits && !slope && !hold ? '<p class="note">해당하는 원문 풀이가 없어요.</p>' : '';
+    return `<section><h3>${esc(part)}</h3>${notes}${cards.join('')}${waits}${slope}${hold}${none}</section>`;
+  }).join('') + (C.excluded_readings?.length ? `<p class="note">화면에서 뺀 풀이: ${C.excluded_readings.map(x => esc(x.what)).join(' / ')}. 원문 기록으로만 남겨 뒀어요.</p>` : '');
+}
+function hitReadings(){
+  const out = [];
+  for (const r of C.rules){
+    if (!classicHit(r).hit) continue;
+    const rds = r.readings || [{source: r.source, quote: r.quote, text: r.text, topics: r.topics}];
+    for (const x of rds){
+      if (x.hide_if_rule){ const h = C.rules.find(y => y.id === x.hide_if_rule); if (h && classicHit(h).hit) continue; }
+      const ok = whenOk(x);
+      if (x.when && ok === false) continue;
+      out.push({r, x, cond: !!x.when && ok === null});
+    }
+  }
+  return out;
+}
+function selfHits(){
+  const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const hits = new Set(C.rules.filter(r => classicHit(r).hit).map(r => r.id)), out = [];
+  for (const q of C.self_report?.questions || []){
+    const o = q.options.find(o => o.label === ans[q.id]);
+    if (o?.shows && (!o.shows.needs_rule || hits.has(o.shows.needs_rule))) out.push({q, x: o.shows});
+  }
+  return out;
+}
+const MOUTH_TOPICS = {yangwol: ['직업·명예', '재물'], saja: ['성격', '직업·명예', '재물'], boksun: ['재물']};
+function refState(ref, ans){
+  if (ref.startsWith('mouth:')) return !A.mg ? 'na' : (A.mg.is_close && A.mg.closest === ref.slice(6)) ? 'hit' : 'no';
+  if (ref.startsWith('self:')){ const [q, label] = ref.slice(5).split('='); return !ans[q] ? 'na' : ans[q] === label ? 'hit' : 'no'; }
+  const r = C.rules.find(y => y.id === ref); if (!r) return 'na';
+  const h = classicHit(r); return h.wait ? 'wait' : h.hit ? 'hit' : 'no';
+}
+function verdict(o, ans){
+  const g = o.good.filter(([r]) => refState(r, ans) === 'hit'), b = o.bad.filter(([r]) => refState(r, ans) === 'hit');
+  const wait = [...o.good, ...o.bad].some(([r]) => refState(r, ans) === 'wait');
+  const k = g.length && !b.length ? 'ok' : b.length && !g.length ? 'bad' : g.length && b.length ? 'mix' : !o.good.length && !o.bad.length ? 'na' : wait ? 'wait' : 'none';
+  const label = {ok: '갖춤(成)', bad: '못 갖춤(不成)', mix: '갈림', na: '못 잼', wait: '판정 보류', none: '뚜렷하지 않음'}[k];
+  return {k, label, g, b};
+}
+function bookFrame(){
+  const box = $('bookFrame'), bf = C?.book_frame; if (!bf){ box.innerHTML = ''; return; }
+  const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const why = v => [...v.g.map(([, t]) => '✓ ' + t), ...v.b.map(([, t]) => '✕ ' + t)].join(', ');
+  const offs = bf.officials.map(o => ({o, v: verdict(o, ans)}));
+  const say = (o, v) => v.k === 'ok' ? `${o.ages[0]}~${o.ages[1]}세는 귀함과 녹이 있다고 봐요.` : v.k === 'bad' ? `${o.ages[0]}~${o.ages[1]}세는 어려움이 있다고 봐요.` : v.k === 'mix' ? '좋은 특징과 아쉬운 특징이 함께 있어요.' : v.k === 'wait' ? '순위로 판정하는 규칙이라 지금은 보류예요 (위의 "시험 판정"을 켜 보세요).' : v.k === 'na' ? '' : '갖춤·못 갖춤 어느 쪽 특징도 뚜렷하지 않아요.';
+  const W = 70, ov = (i) => offs.some(({o}, j) => j !== i && o.ages[0] <= offs[i].o.ages[1] && offs[i].o.ages[0] <= o.ages[1]), seg = offs.map(({o, v}, i) => `<div class="seg ${['ok', 'bad', 'mix'].includes(v.k) ? v.k : 'none'}" style="left:${o.ages[0] / W * 100}%;width:${(o.ages[1] - o.ages[0] + 1) / W * 100}%;${ov(i) ? (offs.findIndex(({o: x}, j) => j !== i && x.ages[0] <= o.ages[1] && o.ages[0] <= x.ages[1]) > i ? 'bottom:50%' : 'top:50%') : ''}" title="${esc(o.name)} ${o.ages[0]}~${o.ages[1]}세: ${esc(v.label)}">${esc(o.part)}</div>`).join('');
+  const ticks = [0, 15, 26, 36, 45, 56, 64].map(a => `<span class="tick" style="left:${a / W * 100}%">${a}</span>`).join('');
+  const fus = bf.fu.map(f => ({f, v: verdict(f, ans)}));
+  const ideal = bf.ideal.map(x => { const g = x.good && refState(x.good, ans) === 'hit', b = x.bad && refState(x.bad, ans) === 'hit'; return {x, m: g ? '✓' : b ? '✕' : '–'}; });
+  box.innerHTML = `<p class="lead">${esc(bf.note)}</p>
+  <div class="q" style="border-left:3px solid var(--red);padding:6px 0 6px 12px;margin:10px 0"><span class="q">「${esc(bf.rule_quote)}」</span><br>${esc(bf.rule_text)}</div>
+  <h3>나이별로 맡는 기관 (632권)</h3>
+  <div class="tl" role="img" aria-label="나이별 기관 판정">${seg}${ticks}</div>
+  <table><thead><tr><th>기관</th><th>맡는 나이</th><th>판정</th><th>책의 풀이</th><th>근거</th></tr></thead><tbody>
+  ${offs.map(({o, v}) => `<tr><td><b>${esc(o.part)}</b> <span class="q">${esc(o.name)}</span></td><td>${o.ages[0]}~${o.ages[1]}세<br><small class="note">「${esc(o.age_quote)}」</small></td><td><span class="v ${v.k}">${esc(v.label)}</span></td><td>${esc(say(o, v))}<br><small class="note">갖춤: 「${esc(o.ok_quote)}」 · 못 갖춤: 「${esc(o.bad_quote)}」</small></td><td>${esc(why(v)) || '–'}<br><small class="note">${esc(o.unmeasured)}</small></td></tr>`).join('')}</tbody></table>
+  <h3>세 부 (三府): 초년·중년·말년</h3>
+  <table><thead><tr><th>부</th><th>부위</th><th>시기</th><th>판정</th><th>근거</th></tr></thead><tbody>
+  ${fus.map(({f, v}) => `<tr><td class="q">${esc(f.name)}</td><td>${esc(f.part)}</td><td>${esc(f.period)}</td><td><span class="v ${v.k}">${esc(v.label)}</span>${v.k === 'bad' && f.bad_quote ? `<br><small class="note">「${esc(f.bad_quote)}」</small>` : ''}</td><td>${esc(why(v)) || '–'}<br><small class="note">「${esc(f.quote)}」 · ${esc(f.unmeasured)}</small></td></tr>`).join('')}</tbody></table>
+  <h3>책이 그린 보기 좋은 얼굴과 비교 (633권 人面總論)</h3>
+  <table><tbody>${ideal.map(({x, m}) => `<tr><td style="width:2em;font-weight:700;color:${m === '✓' ? 'var(--blue)' : m === '✕' ? 'var(--red)' : 'var(--mut)'}">${m}</td><td class="q">${esc(x.line)}</td><td><small class="note">${esc(x.note)}</small></td></tr>`).join('')}</tbody></table>
+  <p class="note">✓ 책이 그린 모습에 맞음 · ✕ 반대 · – 판정할 측정이 없거나 보통. <a href="classics.html">책의 풀이 방법 더 보기 →</a></p>
+  <div style="border-left:3px solid var(--red);padding:6px 0 6px 12px;margin:14px 0"><span class="q">「${esc(bf.heart.quote)}」</span><br>${esc(bf.heart.text)} <small class="note">${esc(bf.heart.source)}</small></div>`;
+}
+function topicReport(){
+  bookFrame();
+  const box = $('topics'); if (!C?.topics){ box.innerHTML = ''; return; }
+  const items = hitReadings(), self = selfHits();
+  const li = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}">${esc(x.text)}<small>${esc(r.part)} · ${esc(r.palace || '')} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) : ''}</small></li>`;
+  const mg = A.mg && A.mg.is_close ? A.mg.guides[A.mg.closest] : null;
+  const sections = C.topics.order.map(t => {
+    const rows = items.filter(({r, x}) => (x.topics || r.topics || []).includes(t)).map(li);
+    if (mg && (MOUTH_TOPICS[A.mg.closest] || []).includes(t)) rows.push(`<li>${esc(mg.reading)}<small>입 · ${esc(mg.name)}에 ${mg.score_pct[1]}% 가까움 · <span class="q">「${esc(mg.quote)}」</span> ${esc(mg.source)}</small></li>`);
+    for (const {q, x} of self) if (/권세|힘|權衡/.test(x.text) ? t === '직업·명예' : /외롭/.test(x.text) ? t === '사람운' : /복과 수명/.test(x.text) ? t === '수명' : t === '전체운') rows.push(`<li class="self"><span class="tag self">직접 답함</span> ${esc(x.text)}<small>${esc(q.part)} · <span class="q">「${esc(x.quote)}」</span> ${esc(x.source)}</small></li>`);
+    return rows.length ? `<section><h3>${esc(t)}</h3><ul>${rows.join('')}</ul></section>` : '';
+  }).join('');
+  const waiting = C.rules.filter(r => classicHit(r).wait).length;
+  const pats = patternReport() + animalReport();
+  box.innerHTML = pats + sections || `<p class="note">지금 판정된 풀이가 없어요.${waiting ? ` 순위로 판정하는 규칙 ${waiting}개는 잰 사람이 ${C.relative_threshold.min_people}명 모일 때까지 보류예요. 위의 "시험 판정"을 켜면 지금 잰 사람들만으로 판정해 볼 수 있어요.` : ''}</p>`;
+  if (C.topics.health) box.insertAdjacentHTML('beforeend', `<p class="note">${esc(C.topics.health)}</p>`);
+  ageReport();
+}
+function featureState(f, ans){
+  if (f.rule){ const r = C.rules.find(y => y.id === f.rule); const h = r ? classicHit(r) : {}; return h.wait ? 'wait' : h.hit ? 'hit' : 'no'; }
+  if (f.mouth) return !A.mg ? 'na' : (A.mg.is_close && A.mg.closest === f.mouth) ? 'hit' : 'no';
+  if (f.self) return !ans[f.self[0]] ? 'ask' : ans[f.self[0]] === f.self[1] ? 'hit' : 'no';
+  return 'na';
+}
+function patternReport(){
+  if (!C?.patterns) return '';
+  const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const rows = C.patterns.list.map(pt => {
+    const st = pt.features.map(f => ({f, s: featureState(f, ans)}));
+    const hit = st.filter(x => x.s === 'hit'), meas = st.filter(x => x.s !== 'na');
+    if (!hit.length) return '';
+    const full = pt.mode === 'all' ? hit.length === meas.length : true;
+    const feat = hit.map(({f}) => `<span class="q">「${esc(f.text)}」</span> ${esc(f.means)}${f.self ? ' <span class="tag self">직접 답함</span>' : ''}`).join('<br>');
+    const rest = st.filter(x => x.s === 'na').map(({f}) => f.means || f.text);
+    const head = pt.mode === 'all' ? (full ? '특징을 모두 갖췄어요' : `잴 수 있는 특징 ${meas.length}개 중 ${hit.length}개`) : `해당 특징 ${hit.length}개`;
+    return `<li class="${full ? (pt.kind === '복' ? 'self' : '') : 'cond'}"><b>${esc(pt.name)}</b> · ${esc(pt.kind === '복' ? '복이 있는 격' : '살에 해당하는 격')} · ${esc(head)}<br>${esc(pt.meaning)}<br>${feat}<small>${esc(pt.section)}${rest.length ? ' · 아직 못 재는 특징: ' + esc(rest.join(', ')) : ''}</small></li>`;
+  }).join('');
+  return rows ? `<section><h3>격(格)과 살</h3><ul>${rows}</ul><p class="note">${esc(C.patterns.note)}</p></section>` : '';
+}
+function animalReport(){
+  if (!C?.animals) return '';
+  const rankOf = {};
+  for (const [k, m] of Object.entries(C.animals.measures)){ const p = pctInfo(m); if (p.rank != null) rankOf[k] = p; }
+  const n = Object.values(rankOf)[0]?.n || 0;
+  if (n < 3) return '';
+  const scored = C.animals.list.map(a => {
+    const fs = a.features.filter(f => rankOf[f.key]);
+    if (fs.length < 2) return null;
+    const ag = fs.map(f => ({f, v: f.high ? rankOf[f.key].rank : 1 - rankOf[f.key].rank}));
+    return {a, ag, score: ag.reduce((t, x) => t + x.v, 0) / ag.length};
+  }).filter(Boolean).sort((x, y) => y.score - x.score).slice(0, 3);
+  const li = ({a, ag, score}) => `<li class="${score >= 0.75 ? '' : 'cond'}"><b>${esc(a.name)}</b> · 가까운 정도 ${Math.round(score * 100)}%<br>${esc(a.reading)} <span class="q">「${esc(a.reading_quote)}」</span>${a.tone ? ` <small>${esc(a.tone)}</small>` : ''}<small>원문 특징 「${esc(a.quote)}」 · 잰 특징: ${ag.map(({f, v}) => `${esc(f.high ? C.animals.measures[f.key].label : C.animals.measures[f.key].label_low)}${v >= 0.5 ? ' ○' : ' ✕'}`).join(', ')}</small></li>`;
+  return `<section><h3>닮은 동물상 (禽獸形)</h3><ul>${scored.map(li).join('')}</ul><p class="note">${esc(C.animals.note)} 지금은 잰 사람이 ${n}명뿐이라 점수가 거칠어요 (순위가 0, 0.5, 1 세 가지뿐이에요).</p></section>`;
+}
+function ageReport(){
+  const out = $('ageOut'), age = parseInt($('ageIn').value, 10);
+  if (!C?.age_map || !age){ out.textContent = '나이를 넣으면 원문 「流年運氣部位歌」가 그 나이에 보는 얼굴 자리와 풀이를 보여 줘요.'; return; }
+  const sp = C.age_map.spans.find(x => age >= x.ages[0] && age <= x.ages[1]);
+  if (!sp){ out.textContent = age < 15 ? '1~14세는 귀를 보는데, 귀는 아직 못 재요.' : '해당하는 자리가 없어요.'; return; }
+  const items = hitReadings().filter(({r}) => sp.rules.includes(r.id)).map(({x}) => x.text);
+  if (sp.mouth_guide && A.mg?.is_close) items.push(A.mg.guides[A.mg.closest].reading);
+  const waits = sp.rules.filter(id => { const r = C.rules.find(y => y.id === id); return r && classicHit(r).wait; }).length;
+  out.innerHTML = `<b>${age}세</b>는 ${esc(sp.spot)}를 봐요 <span class="q">「${esc(sp.quote)}」</span>. ` + (items.length ? esc(items.join(' / ')) : waits ? '이 자리의 풀이는 판정 보류예요 (시험 판정을 켜 보세요).' : '이 자리에 해당하는 풀이가 없어요.') + ` <small>(자리 확신도: ${esc(sp.confidence)})</small>`;
+}
+
+function selfReport(){
+  const box = $('selfReport'), qs = C?.self_report?.questions;
+  if (!qs){ box.innerHTML = ''; return; }
+  const key = 'gwansang-self:' + A.name;
+  let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const hits = new Set(C.rules.filter(r => classicHit(r).hit).map(r => r.id));
+  const out = q => {
+    const o = q.options.find(o => o.label === ans[q.id]);
+    if (!o) return '';
+    if (!o.shows) return '<p class="note">해당하는 원문 풀이가 없어요.</p>';
+    if (o.shows.needs_rule && !hits.has(o.shows.needs_rule)) return `<p class="note">원문 조건이 측정과 함께예요: ${esc(o.shows.needs_measure)}. 지금은 측정 판정이 없어서 보여 주지 않아요.</p>`;
+    return `<div class="card"><span class="tag self">직접 답함</span> ${esc(o.shows.text)}<small><b>${esc(o.shows.source)}</b> <span class="q">「${esc(o.shows.quote)}」</span></small></div>`;
+  };
+  box.innerHTML = qs.map(q => `<fieldset data-q="${esc(q.id)}"><legend>${esc(q.part)} · ${esc(q.question)}</legend>
+    ${q.options.map((o, i) => `<label><input type="radio" name="sr-${esc(q.id)}" value="${esc(o.label)}" ${ans[q.id] === o.label ? 'checked' : ''}> ${esc(o.label)}</label>`).join('')}
+    ${q.why ? `<p class="note">${esc(q.why)}</p>` : ''}<div class="out">${out(q)}</div></fieldset>`).join('')
+    + '<button type="button" id="srClear">답 지우기</button>';
+  box.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', () => {
+    ans[el.closest('fieldset').dataset.q] = el.value; localStorage.setItem(key, JSON.stringify(ans)); selfReport(); topicReport();
+    box.querySelector(`input[name="${el.name}"]:checked`)?.focus();
+  }));
+  $('srClear').addEventListener('click', () => { localStorage.removeItem(key); selfReport(); topicReport(); });
+}
+
+
+// ── 관상 상담 (채팅) ─────────────────────────────────────────────
+// 문장은 AI 없이 규칙 결과로 만들어요. 순서: 메모(쓴 측정값) → 첫마디 → 마음 읽기 → 결론 → 원문 근거 → 보완 → 다음 질문
+const CHAT_Q = [
+  {id: 'all', label: '내 얼굴, 전체적으로 어때?', keys: /전체|종합|총평|어때|관상/},
+  {id: '성격', label: '성격은 어떻게 봐?', keys: /성격|성품|마음|기질/},
+  {id: '직업·명예', label: '일·명예운은?', keys: /직업|일운|명예|취업|승진|벼슬|커리어|회사/},
+  {id: '재물', label: '재물운은?', keys: /재물|돈|재산|부자|금전/},
+  {id: '연애·가족', label: '연애·가족은?', keys: /연애|결혼|배우자|가족|형제|자식|부부/},
+  {id: '사람운', label: '사람운은?', keys: /사람|인간관계|친구|대인|아랫사람/},
+  {id: 'period', label: '초년·중년·말년은?', keys: /초년|중년|말년|노년|평생|시기/},
+  {id: 'animal', label: '나는 무슨 상이야? (동물상)', keys: /동물|무슨 상|닮/},
+  {id: 'fix', label: '보완하려면 뭘 바꾸면 돼?', keys: /보완|바꾸|화장|머리|꾸밈|개선/},
+  {id: 'age', label: '몇 살 운이 궁금해', keys: /나이|살|세/},
+];
+const CHAT_SHORT = {all: '전체 총평', '성격': '성격', '직업·명예': '일·명예운', '재물': '재물운', '연애·가족': '연애·가족', '사람운': '사람운', period: '초년·중년·말년', animal: '동물상', fix: '보완 방법', age: '나이별 운'};
+const CHAT_NEXT = {all: ['재물', 'period'], '성격': ['사람운', 'fix'], '직업·명예': ['재물', 'age'], '재물': ['period', 'fix'], '연애·가족': ['성격', 'fix'],
+  '사람운': ['성격', '직업·명예'], period: ['age', '재물'], animal: ['성격', 'all'], fix: ['all', 'period'], age: ['period', 'fix']};
+const CHAT_FEEL = {
+  '성격': '내가 어떤 사람으로 보이는지, 남이 말해 주면 괜히 궁금하잖아요.',
+  '직업·명예': '일 이야기는 늘 마음 한쪽에 걸려 있죠. 지금 하는 게 맞는 길인지요.',
+  '재물': '돈 이야기는 누구나 솔직히 제일 궁금하죠.',
+  '연애·가족': '가까운 사람과의 인연은 얼굴보다 마음이 크다지만, 그래도 궁금한 건 궁금한 거죠.',
+  '사람운': '사람 때문에 웃고 사람 때문에 지치는 게 보통이에요.',
+};
+let CHAT = [];   // 물은 질문 기록. 측정·시험 판정이 바뀌면 같은 질문으로 답을 다시 만들어요.
+const who = () => { const p = A.rep.person || A.name; return /^[A-Z]$/.test(p) ? `인물 ${p}님` : `${p}님`; };
+function chatHits(topic){
+  // 확인된 풀이를 먼저, 아직 못 재는 조건이 붙은 풀이는 뒤로
+  return hitReadings().filter(({r, x}) => (x.topics || r.topics || []).includes(topic)).sort((p, q) => p.cond - q.cond);
+}
+function memoOf(rs){
+  const seen = new Set(), out = [];
+  for (const r of rs){
+    const k = (r.ref_key || r.measure) + (r.per || ''); if (seen.has(k)) continue; seen.add(k);
+    const [lab, unit] = LABELS[r.measure] || [r.measure, ''];
+    if (r.op.startsWith('pct_')){ const p = pctInfo(r); out.push(`${relLabel(r)} ${p.v.toFixed(r.measure.endsWith('_deg') ? 1 : 3)}${r.measure.endsWith('_deg') ? '°' : ''} · ${p.n}명 중 순위 ${p.rank == null ? '-' : p.rank.toFixed(2)}`); }
+    else { const v = A.rep.measurements[r.measure]; out.push(`${lab} ${fmt(r.index != null ? v[r.index] : v, r.measure)}${unit}`); }
+  }
+  return out;
+}
+const memoHtml = (title, items) => items.length ? `<div class="memo"><b>관상 선비 메모 · ${esc(who())} · ${esc(title)}</b>${items.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
+const evidLi = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}">${esc(x.text)} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) + (/못 재|잴 수 없/.test(x.when) ? '' : ' (아직 못 재요)') : ''}</small></li>`;
+function tally(items, mgx){
+  // 조건이 아직 확인 안 된 풀이(흐리게 보이는 줄)는 세지 않아요
+  const rs = [...new Map(items.map(({r}) => [r.id, r])).values()];
+  const sure = [...new Map(items.filter(x => !x.cond).map(({r}) => [r.id, r])).values()];
+  const mg = mgx ? (A.mg.closest === 'boksun' ? 'bad' : 'good') : null;
+  return {rs, g: sure.filter(r => r.lean === 'good').length + (mg === 'good'), b: sure.filter(r => r.lean === 'bad').length + (mg === 'bad'), m: sure.filter(r => r.lean === 'mixed').length};
+}
+function hookFor(t){
+  if (t.g && !t.b) return `${who()}, 이 얼굴로 이걸 물어보시는 건 살짝 자랑 아닌가요?`;
+  if (t.b && !t.g) return '괜찮아요. 책도 끝에 가서는 얼굴보다 마음을 보라고 하거든요.';
+  if (t.g && t.b) return '좋은 패와 아쉬운 패를 같이 쥐고 계시네요. 이런 얼굴이 이야기는 제일 재밌어요.';
+  return '원문이 출처마다 말이 갈리는 자리라, 하나로 잘라 말하긴 어려운 얼굴이에요.';
+}
+function conclusionFor(t, what){
+  if (t.g && !t.b) return `결론부터 말하면, ${what}에서 책이 좋게 보는 특징이 ${t.g}개 보이고 조심하라는 특징은 없어요.`;
+  if (t.b && !t.g) return `결론부터 솔직하게 말하면, ${what}에서는 책이 조심하라고 하는 특징이 ${t.b}개 보여요. 다만 그대로 정해진다는 뜻은 아니에요.`;
+  if (t.g || t.b) return `결론부터 말하면, ${what}에서 책이 좋게 보는 특징 ${t.g}개와 조심하라는 특징 ${t.b}개가 함께 있어요.`;
+  return `결론부터 말하면, ${what}에서는 출처마다 풀이가 갈리는 특징만 보여서 한쪽으로 말하기 어려워요.`;
+}
+function fixesOf(rs){
+  return [...new Set(rs.filter(r => r.lean !== 'good' && r.fix).map(r => r.fix))].slice(0, 2);
+}
+function waitNote(){
+  const n = C.rules.filter(r => classicHit(r).wait).length;
+  return n ? `<p>아직 잰 사람이 ${pctInfo(C.rules.find(r => classicHit(r).wait)).n}명뿐이라, 순위로 보는 규칙 ${n}개는 판정을 미뤄 뒀어요. 위쪽 칸의 "시험 판정"을 켜면 지금 사람들만으로 판정해서 더 많이 말해 드릴 수 있어요.</p>` : '';
+}
+function answer(qid, text){
+  const m = A.rep.measurements, H = (title, body) => ({title, body});
+  if (qid === 'age'){
+    const n = parseInt((text || '').match(/\d+/)?.[0] || '', 10);
+    if (!n) return H('나이', '<p>몇 살 운이 궁금하세요? 아래 칸에 "50살엔 어때?"처럼 숫자를 넣어 물어봐 주세요.</p><small>원문 「流年運氣部位歌」는 나이마다 얼굴의 한 자리를 붙여요.</small>');
+    const sp = C.age_map.spans.find(x => n >= x.ages[0] && n <= x.ages[1]);
+    if (!sp) return H(`${n}세`, n < 15 ? '<p>1~14세는 귀를 보는데, 귀는 아직 못 재요.</p>' : '<p>그 나이에 붙은 자리를 찾지 못했어요.</p>');
+    const items = hitReadings().filter(({r}) => sp.rules.includes(r.id));
+    const mgx = sp.mouth_guide && A.mg?.is_close ? A.mg.guides[A.mg.closest] : null;
+    const t = tally(items, mgx);
+    const body = `<p class="hook">${n}세는 얼굴의 ${esc(sp.spot)} 차례예요.</p>
+      <p>원문 「${esc(sp.quote)}」가 이 나이를 이 자리에 붙여요 (자리 확신도: ${esc(sp.confidence)}).</p>
+      ${items.length || mgx ? `<p>${esc(conclusionFor(t, `${n}세 자리`))}</p><ul>${items.slice(0, 4).map(evidLi).join('')}${mgx ? `<li>${esc(mgx.reading)} <small>입: ${esc(mgx.name)}에 ${mgx.score_pct[1]}% 가까움 · <span class="q">「${esc(mgx.quote)}」</span></small></li>` : ''}</ul>` : `<p>이 자리에 해당하는 원문 풀이는 지금 없어요.</p>${waitNote()}`}`;
+    return H(`${n}세`, memoHtml(`${n}세`, memoOf(items.map(({r}) => r))) + body);
+  }
+  if (qid === 'animal'){
+    const top = animalTop();
+    if (!top.length) return H('동물상', `<p>동물상은 잰 사람이 3명 이상일 때 순위로 비교해요. 지금은 아직 비교할 수 없어요.</p>`);
+    const [a] = top;
+    return H('동물상', `<div class="memo"><b>관상 선비 메모 · ${esc(who())} · 동물상</b>${top.map(x => `<span>${esc(x.a.name)} ${Math.round(x.score * 100)}%</span>`).join('')}</div>
+      <p class="hook">${who()}은 ${esc(a.a.name)} 쪽에 가장 가까워요.</p>
+      <p>641권은 사람을 짐승의 모습에 빗대어 보는데, 잰 특징이 가장 많이 맞은 게 이거예요.</p>
+      <p>${esc(a.a.reading)} <span class="q">「${esc(a.a.reading_quote)}」</span></p>
+      <small>원문 특징 「${esc(a.a.quote)}」 · 2위 ${esc(top[1]?.a.name || '-')}, 3위 ${esc(top[2]?.a.name || '-')} · 잰 사람이 적어서 점수가 거칠어요.</small>`);
+  }
+  if (qid === 'fix'){
+    const order = {bad: 0, mixed: 1, good: 2};
+    const rs = [...new Map(hitReadings().map(({r}) => [r.id, r])).values()].filter(r => r.fix).sort((x, y) => order[x.lean] - order[y.lean]).slice(0, 5);
+    if (!rs.length) return H('보완', `<p>지금 판정된 특징 중에는 꾸밈으로 덜어 볼 만한 게 없어요.</p>${waitNote()}`);
+    return H('보완', memoHtml('보완', memoOf(rs)) + `<p class="hook">뼈대는 못 바꿔도, 보이는 인상은 바꿀 수 있어요.</p>
+      <p>3D로 잰 뼈대 값은 화장이나 머리로 바뀌지 않지만, 사람이 보는 인상은 달라져요. 그래서 판정된 특징마다 이렇게 해 볼 수 있어요.</p>
+      <ul>${rs.map(r => `<li>${esc(r.fix)} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · ${esc(r.change)} 자리</small></li>`).join('')}</ul>
+      <small>보완 문장은 원문이 아니라 흔한 꾸밈 조언이에요.</small>`);
+  }
+  if (qid === 'all' || qid === 'period'){
+    const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    const bf = C.book_frame, offs = bf.officials.map(o => ({o, v: verdict(o, ans)})), fus = bf.fu.map(f => ({f, v: verdict(f, ans)}));
+    const okN = offs.filter(x => x.v.k === 'ok').length, badN = offs.filter(x => x.v.k === 'bad').length;
+    const t = {g: [...offs, ...fus].filter(x => x.v.k === 'ok').length, b: [...offs, ...fus].filter(x => x.v.k === 'bad').length, m: 0};
+    const vline = ({o, v}) => `<li><b>${esc(o.part || o.name)}</b> ${o.ages ? `${o.ages[0]}~${o.ages[1]}세` : esc(o.period)}: ${esc(v.label)}${v.g.length || v.b.length ? ` <small>${esc([...v.g.map(([, x]) => '✓ ' + x), ...v.b.map(([, x]) => '✕ ' + x)].join(', '))}</small>` : ''}</li>`;
+    const memo = [...offs.map(({o, v}) => `${o.part} ${v.label}`), ...fus.map(({f, v}) => `${f.name} ${v.label}`)];
+    if (qid === 'all'){
+      const ph = patternHits().filter(x => x.full), good = ph.filter(x => x.pt.kind === '복').map(x => x.pt.name.split(' ')[0]), sal = ph.filter(x => x.pt.kind !== '복').map(x => x.pt.name.split(' ')[0]);
+      const mixN = offs.filter(x => x.v.k === 'mix').length;
+      const top = animalTop()[0];
+      return H('전체', memoHtml('책의 틀', memo) + `<p class="hook">${esc(hookFor(t))}</p>
+        <p>『신상전편』은 얼굴을 한 번에 점수 매기지 않고, 눈썹·눈·귀·코·입 다섯 기관이 "갖춰졌는지(成)"를 보고 그 기관이 맡은 10년을 말해요.</p>
+        <p>${okN || badN || mixN ? `결론부터 말하면, 다섯 기관 중 갖춘 곳이 ${okN}곳, 못 갖춘 곳이 ${badN}곳${mixN ? `, 좋은 것과 아쉬운 것이 갈린 곳이 ${mixN}곳` : ''}이에요.` : '결론부터 말하면, 다섯 기관 어느 쪽도 아직 뚜렷하게 판정되지 않았어요.'}</p>
+        <ul>${offs.map(vline).join('')}</ul>
+        ${good.length ? `<p>633권의 격(格)으로 보면 복이 있는 격 ${esc(good.join(', '))}에 해당해요.</p>` : ''}${sal.length ? `<p>살(殺)에 해당하는 격도 ${esc(sal.join(', '))}이 보여요. 특징 하나만 맞아도 걸리는 격이 많아서, 자세한 건 아래 "분야별로 모아 보기"에서 어떤 특징 때문인지 확인해 보세요.</p>` : ''}${top ? `<p>닮은 동물상은 ${esc(top.a.name)}이에요.</p>` : ''}${t.g + t.b ? '' : waitNote()}
+        <p>끝으로 책이 스스로 남긴 말이에요. <span class="q">「${esc(bf.heart.quote)}」</span> ${esc(bf.heart.text)}</p>`);
+    }
+    const items = chatHits('초년·중년·말년'), tt = tally(items);
+    return H('초년·중년·말년', memoHtml('세 부(三府)', fus.map(({f, v}) => `${f.name}(${f.period}) ${v.label}`)) + `<p class="hook">${esc(hookFor({g: tt.g + fus.filter(x => x.v.k === 'ok').length, b: tt.b + fus.filter(x => x.v.k === 'bad').length}))}</p>
+      <p>책은 이마 양쪽이 초년, 광대가 중년, 턱이 말년을 맡는다고 봐요 (세 부, 三府).</p>
+      <ul>${fus.map(({f, v}) => `<li><b>${esc(f.period)}</b> (${esc(f.part)}): ${esc(v.label)}${v.k === 'bad' && f.bad_quote ? ` <small>「${esc(f.bad_quote)}」</small>` : ''}${v.g.length || v.b.length ? ` <small>${esc([...v.g.map(([, x]) => '✓ ' + x), ...v.b.map(([, x]) => '✕ ' + x)].join(', '))}</small>` : ''}</li>`).join('')}</ul>
+      ${items.length ? `<p>시기를 직접 말한 원문 풀이도 있어요.</p><ul>${items.slice(0, 4).map(evidLi).join('')}</ul>` : waitNote()}`);
+  }
+  // 분야별 질문
+  const items = chatHits(qid);
+  const mgx = A.mg && A.mg.is_close && (MOUTH_TOPICS[A.mg.closest] || []).includes(qid) ? A.mg.guides[A.mg.closest] : null;
+  const t = tally(items, mgx);
+  if (!items.length && !mgx) return H(qid, `<p class="hook">${esc(CHAT_FEEL[qid] || '')}</p><p>그런데 이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.</p>${waitNote()}`);
+  const fx = fixesOf(t.rs);
+  return H(qid, memoHtml(qid, [...memoOf(t.rs), ...(mgx ? [`입 ${mgx.name.split(' ')[0]} ${mgx.score_pct[1]}%`] : [])]) + `<p class="hook">${esc(hookFor(t))}</p>
+    <p>${esc(CHAT_FEEL[qid] || '')}</p>
+    <p>${esc(conclusionFor(t, qid))}</p>
+    <ul>${items.slice(0, 5).map(evidLi).join('')}${mgx ? `<li>${esc(mgx.reading)} <small>입: ${esc(mgx.name)}에 ${mgx.score_pct[1]}% 가까움 · <span class="q">「${esc(mgx.quote)}」</span> ${esc(mgx.source)}</small></li>` : ''}</ul>
+    ${items.length > 5 ? `<small>원문 풀이가 ${items.length - 5}개 더 있어요. 아래 "분야별로 모아 보기"에서 다 볼 수 있어요.</small>` : ''}
+    ${fx.length ? `<p>지금 해 볼 만한 것: ${esc(fx.join(' / '))} <small>원문이 아니라 꾸밈 조언이에요.</small></p>` : ''}`);
+}
+function patternHits(){
+  const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  return (C.patterns?.list || []).map(pt => {
+    const st = pt.features.map(f => ({f, s: featureState(f, ans)})), hit = st.filter(x => x.s === 'hit'), meas = st.filter(x => x.s !== 'na');
+    return {pt, hit, full: hit.length > 0 && (pt.mode === 'all' ? hit.length === meas.length : true)};
+  }).filter(x => x.hit.length);
+}
+function animalTop(){
+  if (!C?.animals) return [];
+  const rankOf = {};
+  for (const [k, mm] of Object.entries(C.animals.measures)){ const p = pctInfo(mm); if (p.rank != null) rankOf[k] = p; }
+  if ((Object.values(rankOf)[0]?.n || 0) < 3) return [];
+  return C.animals.list.map(a => {
+    const fs = a.features.filter(f => rankOf[f.key]); if (fs.length < 2) return null;
+    const ag = fs.map(f => (f.high ? rankOf[f.key].rank : 1 - rankOf[f.key].rank));
+    return {a, score: ag.reduce((x, y) => x + y, 0) / ag.length};
+  }).filter(Boolean).sort((x, y) => y.score - x.score).slice(0, 3);
+}
+function pickQ(text){
+  if (/\d+\s*(살|세)/.test(text)) return 'age';
+  const q = CHAT_Q.find(q => q.id !== 'all' && q.id !== 'age' && q.keys.test(text)) || (CHAT_Q[0].keys.test(text) ? CHAT_Q[0] : null);
+  return q ? q.id : null;
+}
+function chatRender(){
+  const box = $('chat'); if (!C || !A){ box.innerHTML = ''; return; }
+  const chips = ids => `<div class="chips">${ids.map(id => { const q = CHAT_Q.find(x => x.id === id); return `<button type="button" data-q="${esc(id)}">${esc(q.label)}</button>`; }).join('')}</div>`;
+  const hello = `<div class="msg bot"><div class="who"><span class="av">相</span>관상 선비</div><div class="bub"><p class="hook">${esc(who())}, 얼굴 3D 측정은 다 끝났어요.</p><p>『신상전편』을 펼쳐 놓고 기다리고 있었어요. 무엇이 제일 궁금하세요?</p></div>${chips(CHAT_Q.map(q => q.id))}</div>`;
+  box.innerHTML = hello + CHAT.map(({qid, text}, i) => {
+    const a = qid ? answer(qid, text) : {title: '', body: `<p>음, 그 질문은 책이 얼굴로 말하지 않는 부분이에요. 아래에서 골라 보시겠어요?</p>`};
+    const next = qid ? (CHAT_NEXT[qid] || ['all']) : ['all', '재물'];
+    const ask = qid ? `<p>혹시 다음으로는 ${esc(CHAT_SHORT[next[0]])} 쪽이 궁금하세요, 아니면 ${esc(CHAT_SHORT[next[1]])} 쪽이 궁금하세요?</p>` : '';
+    return `<div class="msg me"><div class="bub">${esc(text)}</div></div>
+      <div class="msg bot"><div class="who"><span class="av">相</span>관상 선비</div><div class="bub">${a.body}${ask}</div>${i === CHAT.length - 1 ? chips(next) : ''}</div>`;
+  }).join('');
+  box.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => chatAsk(b.dataset.q, CHAT_Q.find(q => q.id === b.dataset.q).label)));
+}
+function chatAsk(qid, text){
+  CHAT.push({qid, text}); chatRender();
+  const last = [...$('chat').querySelectorAll('.msg.bot')].pop(); last?.scrollIntoView({block: 'nearest', behavior: reduceChat ? 'auto' : 'smooth'});
+}
+const reduceChat = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function mouthGuide(){
+  const g = A.mg, box = $('mouthGuide');
+  if (!g){ box.innerHTML = '<p class="note">이 결과에는 입 모양 점수가 없어요. 과정 기록(process.json)이 있는 결과만 점수를 낼 수 있어요.</p>'; return; }
+  const rows = Object.values(g.guides).map(v => {
+    const [lo, md, hi] = v.score_pct;
+    return `<div class="row"><span class="name">${esc(v.name.split(' ')[0])}</span>
+      <span class="bar" role="img" aria-label="${esc(v.name)} ${md}%, 범위 ${lo}~${hi}%"><span class="rng" style="left:${lo}%;width:${Math.max(hi - lo, 1)}%"></span><span class="med" style="left:calc(${md}% - 1px)"></span></span>
+      <span class="pct">${md}% <small>(${lo}~${hi})</small></span></div>`;
+  }).join('');
+  const b = g.guides[g.closest];
+  const best = g.is_close
+    ? `<div class="best"><b>${esc(b.name)}에 가까워요.</b> ${esc(b.reading)}<small>근거: 「${esc(b.quote)}」 ${esc(b.source)} · 정면 사진 ${g.photos}장</small><small>가이드 해석: ${esc(b.why)}</small></div>`
+    : `<div class="best none"><b>어느 가이드에도 가깝지 않아요.</b> 가장 높은 ${esc(b.name.split(' ')[0])}도 ${b.score_pct[1]}%예요 (${g.close_at_pct}% 이상일 때만 '가깝다'고 말해요).<small>입이 거의 반듯하거나, 사진마다 입 모양이 달라서 한 모양으로 말하기 어려워요 · 정면 사진 ${g.photos}장</small></div>`;
+  box.innerHTML = rows + best + `<p class="note">가이드 숫자는 원문 설명을 옮긴 임시 해석이에요 (원문 그림을 구하면 바꿀 예정). 입꼬리는 입술이 만나는 선과 비교해요. 위 '측정값'의 입꼬리 높이는 입술 가운데와 비교해서, 반듯한 입도 +로 나와요.</p>`;
 }
 
 // 3D 얼굴: 머리 기준 좌표(mm, x=옆, y=위, z=앞)를 돌려서 그림
@@ -301,10 +846,11 @@ new ResizeObserver(draw).observe(cv);
 $('table').addEventListener('click', e => { const tr = e.target.closest('tr.m'); if (!tr) return; pick = tr.dataset.k; table(); draw(); });
 $('table').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr.m'); if (tr){ pick = tr.dataset.k; table(); draw(); } } });
 
-function render(){ $('mOld').hidden = !A.old; if (!A.old){ useOld = false; $('mOld').setAttribute('aria-pressed', false); } methodTag(); badges(); table(); compare(); fortune(); draw(); }
+function render(){ $('mOld').hidden = !A.old; if (!A.old){ useOld = false; $('mOld').setAttribute('aria-pressed', false); } methodTag(); badges(); table(); compare(); fortune(); classic(); selfReport(); mouthGuide(); topicReport(); chatRender(); draw(); }
 
 async function choose(){
   try{
+    if (!A || A.name !== $('selA').value) CHAT = [];
     A = await load($('selA').value);
     $('toProcess').href = 'process.html?s=' + encodeURIComponent(A.name);
     B = $('selB').value ? await load($('selB').value) : null;
@@ -317,6 +863,7 @@ async function choose(){
 (async () => {
   try{
     rules = await fetch('rules.json', {cache: 'no-store'}).then(r => r.json());
+    C = await fetch('rules_classic_draft.json', {cache: 'no-store'}).then(r => r.json()).catch(() => null);
     MESH = await fetch('mesh.json').then(r => r.json()).catch(() => null);
     const list = await listScans(), names = list.map(s => s.name);
     if (!names.length) throw new Error('scans 폴더에 결과가 없어요');
@@ -326,6 +873,9 @@ async function choose(){
     $('selA').value = qs.get('a') || names.at(0);
     if (qs.get('b')) $('selB').value = qs.get('b');
     $('selA').addEventListener('change', choose); $('selB').addEventListener('change', choose);
+    $('testMode').addEventListener('change', e => { TEST = e.target.checked; $('testWarn').hidden = !TEST; classic(); selfReport(); topicReport(); chatRender(); });
+    $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('chatIn').value.trim(); if (!t) return; $('chatIn').value = ''; chatAsk(pickQ(t), t); });
+    $('ageIn').addEventListener('input', ageReport);
     await choose();
     last = performance.now(); requestAnimationFrame(tick);
   }catch(err){

@@ -20,6 +20,7 @@ import fit
 HERE = Path(__file__).resolve().parent
 BRUSH = HERE / 'tools/brush/brush-app-aarch64-apple-darwin/brush_app'
 MODEL = HERE / 'models/face_landmarker.task'
+HAIR_MODEL = HERE / 'models/hair_segmenter.tflite'   # MediaPipe Hair Segmenter (Apache 2.0)
 
 
 def model_options():
@@ -95,6 +96,52 @@ def splat(out, steps=7000):
                     '--export-every', str(steps), '--export-path', str(out / 'splat'),
                     '--export-name', 'head.ply'], check=True)
     print('결과:', out / 'splat')
+
+
+UPPER_BROW = (70, 63, 105, 66, 107, 300, 293, 334, 296, 336)
+
+
+def find_hairlines(paths, uvs):
+    """정면 사진마다 이마 가운데의 머리카락 경계(髮際) 높이를 찾는다 (MediaPipe Hair Segmenter).
+    방법: 두 눈썹 안쪽 끝 사이의 세로 줄마다, 눈썹 바로 위에서 위로 '머리카락이 아닌 곳(이마 살)'을 따라 올라간다.
+    가는 머리카락 몇 가닥(얼굴 높이의 2% 이하)은 건너뛴다. 앞머리 틈이 있으면 그 틈으로 진짜 이마 끝까지 올라가므로,
+    가장 높이 올라간 줄들(위 20%)의 높이를 경계로 본다.
+    돌려주는 것: 사진마다 (경계 y 픽셀 또는 None, 앞머리가 이마를 일부 덮었는지, 덮은 줄의 비율)"""
+    if not HAIR_MODEL.exists():
+        return [(None, False, 0.0)] * len(paths)
+    from mediapipe.tasks.python import vision, BaseOptions
+    opts = vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_buffer=HAIR_MODEL.read_bytes()),
+                                        output_confidence_masks=True, output_category_mask=False)
+    out = []
+    with vision.ImageSegmenter.create_from_options(opts) as seg:
+        for path, uv in zip(paths, uvs):
+            hair = seg.segment(load_image(path)).confidence_masks[1].numpy_view()[:, :, 0] > 0.5
+            Hh, Ww = hair.shape
+            face_h = float(uv[152][1] - uv[10][1])
+            gap = max(2, int(0.02 * face_h))                       # 건너뛸 수 있는 머리카락 두께
+            start = int(np.min(uv[list(UPPER_BROW), 1])) - 2        # 눈썹 위 끝 바로 위
+            xa, xb = sorted((int(uv[107][0]), int(uv[336][0])))     # 두 눈썹 안쪽 끝 사이
+            tops = []
+            for c in range(max(0, xa), min(Ww, xb + 1)):
+                y, run, top = start, 0, start
+                while y > 0:
+                    y -= 1
+                    if hair[y, c]:
+                        run += 1
+                        if run > gap:
+                            break
+                    else:
+                        run, top = 0, y
+                tops.append(top)
+            if not tops:
+                out.append((None, False, 0.0)); continue
+            tops = np.array(tops, float)
+            hair_y = float(np.percentile(tops, 20))                 # 가장 높이 올라간 줄들
+            # 앞머리 판정: 이마 끝보다 한참 아래에서 멈춘 줄(머리카락에 막힌 줄)의 비율
+            blocked = float(np.mean(tops > hair_y + 0.08 * face_h))
+            ok = hair_y < uv[10][1] + 0.05 * face_h                 # 10번 점보다 아래면 못 찾은 것으로 봄
+            out.append((hair_y if ok else None, bool(blocked > 0.3), blocked))
+    return out
 
 
 def landmarks(out, rec):
@@ -287,7 +334,18 @@ def moving_measure(out, fov=None, max_expr=0.35, pick='largest', person=None, ma
     # 평면 값은 정면 사진 여러 장의 중앙값으로 (3D로 합친 값보다 화각에 덜 흔들림)
     fr = np.array(frontal)
     front_obs = obs[fr < 0.15] if (fr < 0.15).sum() >= 3 else obs[[int(np.argmin(fr))]]
-    per = [geom.measure_2d(u) for u in front_obs]
+    front_idx = np.nonzero(fr < 0.15)[0] if (fr < 0.15).sum() >= 3 else np.array([int(np.argmin(fr))])
+    hair = find_hairlines([out / 'images' / obs_log[i]['name'] for i in front_idx], front_obs)
+    for i, (hy, hid, frac) in zip(front_idx, hair):
+        obs_log[i]['hair_y'] = None if hy is None else round(hy, 1)
+        obs_log[i]['hair_hidden'] = hid
+    per = [geom.measure_2d(u, hair_y=hy) for u, (hy, _, _) in zip(front_obs, hair)]
+    found = [h for h in hair if h[0] is not None]
+    hairline = {'found': len(found), 'photos': len(hair),
+                'hidden': bool(found) and float(np.mean([h[1] for h in found])) > 0.5,
+                'forehead_hair_frac': round(float(np.median([h[2] for h in hair])), 3) if hair else None}
+    print(f"머리카락 경계: 정면 사진 {len(hair)}장 중 {len(found)}장에서 찾음"
+          + (' (앞머리로 가려진 것 같아요: 찾은 건 앞머리 끝이에요)' if hairline['hidden'] else ''))
     m3d, source = dict(m), {k: '3d' for k in m}
     for k in geom.FRONT_KEYS:
         vals = np.array([np.atleast_1d(q[k]) for q in per])
@@ -305,7 +363,9 @@ def moving_measure(out, fov=None, max_expr=0.35, pick='largest', person=None, ma
               'depth_reliable': yaw_range >= 50, 'stable': stable, 'spread_over_fov': spread,
               'width_iris_ratio_2d': ratio2d, 'source': source, 'measurements_3d': m3d,
               # 무표정 사진에서도 '눈썹 올림'이 계속 높으면 앞머리가 눈썹을 가린 경우가 많음 (어림 판정)
-              'brow_hidden': bool(np.median(brow_all) > 0.5)}
+              'brow_hidden': bool(np.median(brow_all) > 0.5),
+              # 상정 위 끝: 머리카락 경계(髮際)를 찾은 사진 수, 앞머리로 가려졌는지
+              'hairline': hairline}
     (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     save_process(out, log, obs_log, best, front_mask=(fr < 0.15) if (fr < 0.15).sum() >= 3 else (fr == fr.min()),
                  W=W, H=H, ratio2d=ratio2d, cands=cands)
@@ -341,6 +401,8 @@ def save_process(out, log, obs_log, best, front_mask, W, H, ratio2d, cands):
             'fov_tries': [{'fov': c['fov'], 'ratio3d': round(c['r3'], 2), 'err': round(c['err'], 2), 'n': c['n']} for c in cands],
             'ratio2d': round(ratio2d, 2), 'frames': log}
     (Path(out) / 'process.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    import mouth_guide                     # 원문 입 모양 가이드 점수 (mouth_guide.json)
+    mouth_guide.write(out)
 
 
 def save_json_points(path, P):
