@@ -1,0 +1,8 @@
+<View>
+  <Header value="점(痣·黑子)마다 네모를 꼭 맞게 그려 주세요. 점이 없으면 아무것도 그리지 말고 Submit."/>
+  <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="false"/>
+  <RectangleLabels name="label" toName="image" strokeWidth="1">
+    <Label value="점" background="#ff2020"/>
+    <Label value="헷갈림" background="#ffaa00"/>
+  </RectangleLabels>
+</View>

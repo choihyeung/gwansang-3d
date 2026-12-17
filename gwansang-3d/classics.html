@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>『신상전편』 원문 서재</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 원문을 펼쳐 놓은 서재. 원문이 주인공이고 번역은 옆에서 돕는다.
+   IDEA: 결과 화면과 같은 먹색·한지색·인주 빨강. 원문은 명조(한자), 풀이는 산세리프.
+   LAYOUT: 위 탭 3개(책의 풀이 방법 / 부위별 해석 / 원문 전체), 아래 내용. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#141310);--ink:light-dark(#1b1a16,#eee7d8);--mut:light-dark(#6b665c,#a39b8a);
+--line:light-dark(#d8d1c2,#34312a);--panel:light-dark(#fffdf8,#1d1b17);--red:#c8322b;--blue:light-dark(#2d5d7b,#7fb0cf);--hl:light-dark(#f6dcc9,#4a2a20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+.band{padding:clamp(18px,3vw,32px) max(4vw,16px);max-width:1100px;margin:0 auto}
+h1{font:800 clamp(28px,4vw,40px)/1.15 "Nanum Myeongjo",serif;margin:0 0 6px}
+h2{font:700 22px/1.25 "Nanum Myeongjo",serif;margin:26px 0 8px}
+h3{font:700 18px/1.3 "Nanum Myeongjo",serif;margin:18px 0 6px}
+.lead{color:var(--mut);margin:0;max-width:72ch}
+a{color:var(--blue)}
+.zh{font-family:"Noto Serif TC","Nanum Myeongjo",serif;font-size:1.08em;letter-spacing:.02em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs button{font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card .zh{font-size:1.18em;display:block;margin-bottom:4px}
+.card .tr{display:block}
+.card small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.q{border-left:3px solid var(--red);padding:6px 0 6px 12px;margin:10px 0}
+.q .zh{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;border:1px solid var(--line);margin-right:4px;white-space:nowrap}
+.tag.yes{border-color:var(--blue);color:var(--blue)}.tag.part{border-color:#b07a1e;color:#b07a1e}.tag.no{color:var(--mut)}
+ol.ten{padding-left:0;list-style:none;counter-reset:t}
+ol.ten li{counter-increment:t;display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.ten li::before{content:counter(t);font:800 22px "Nanum Myeongjo",serif;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td:first-child,td:nth-child(2):not(:last-child){white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.bar input,.bar select{font:15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.bar input{flex:1 1 220px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchips button{min-height:36px;font:14px "Noto Sans KR",sans-serif;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pchips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.fld{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;font-size:15px;margin-top:6px}
+.fld b{color:var(--mut);font-weight:500;font-size:13px;padding-top:2px}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.sec h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}
+.sec .body{white-space:normal;line-height:1.95}
+.sec.other{opacity:.6}
+mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
+.note{font-size:13px;color:var(--mut)}
+.hidden{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin:6px 0 10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>『신상전편(神相全編)』 원문 서재</h1>
+  <p class="lead">결과 화면의 풀이는 모두 이 책(『欽定古今圖書集成』 藝術典 631~644권)에서 왔어요. 책이 어떻게 얼굴을 풀이하는지, 부위마다 어떤 구절을 어떻게 읽었는지, 원문 전체를 여기서 볼 수 있어요. 원문은 저작권이 끝난 공개 문서(위키문고)이고, 번역·정리는 Claude가 했어요. <a href="viewer.html">← 결과 화면으로</a></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="method">책의 풀이 방법</button>
+    <button role="tab" aria-selected="false" data-tab="parts">부위별 해석 (구절 232개)</button>
+    <button role="tab" aria-selected="false" data-tab="full">원문 전체 (14권)</button>
+  </div>
+</div>
+
+<div class="band" id="tab-method" role="tabpanel"></div>
+<div class="band hidden" id="tab-parts" role="tabpanel">
+  <div class="bar"><input id="pq" type="search" placeholder="구절 찾기 (한자나 한국어, 예: 眉, 장수, 코끝)"></div>
+  <div class="pchips" id="pchips"></div>
+  <p class="note" id="pcount"></p>
+  <div id="plist"></div>
+</div>
+<div class="band hidden" id="tab-full" role="tabpanel">
+  <div class="bar"><select id="vsel"></select><input id="fq" type="search" placeholder="원문에서 찾기 (한자, 예: 準頭, 三停, 仰月)"></div>
+  <p class="note" id="fcount"></p>
+  <div class="toc" id="vtoc"></div>
+  <div id="vbody"></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zh = s => esc(s).replace(/「([^」]*)」/g, '「<span class="zh">$1</span>」');
+const ST = {yes: ['지금 잼', 'yes'], part: ['일부 잼', 'part'], no: ['못 잼', 'no']};
+const tag = k => `<span class="tag ${ST[k][1]}">${ST[k][0]}</span>`;
+let M, P, V;
+
+function method(){
+  const o = M.order, t = M.ten, y = M.ten_years, i = M.ideal, h = M.heart, s = M.style;
+  $('tab-method').innerHTML = `
+  <p class="lead">${esc(M.intro)}</p>
+  <h2>1. 무엇을 어떤 순서로 보나</h2>
+  <div class="q"><span class="zh">「${esc(o.quote)}…」</span><small class="note">${esc(o.source)}</small></div>
+  <p>${esc(o.text)}</p>
+  <div class="grid">${o.items.map(([z, k, st]) => `<div class="card" style="margin:0"><span class="zh" style="font-size:1em">${esc(z)}</span> ${esc(k)}<br>${tag(st)}</div>`).join('')}</div>
+  <p class="note">"지금 잼"은 3D 측정으로 판정하는 것, "일부 잼"은 그 안의 일부만 재는 것이에요. 한자는 원문 문장을 줄인 이름표예요.</p>
+  <div class="q"><span class="zh">「${esc(o.close.quote)}」</span>${esc(o.close.text)}</div>
+
+  <h2>2. 열 가지 볼 것 (十觀)</h2>
+  <p class="lead">${esc(t.text)} <span class="note">${esc(t.source)}</span></p>
+  <ol class="ten">${t.items.map(([z, k, d, st]) => `<li><div><b>${esc(k)}</b> <span class="zh">${esc(z)}</span> ${tag(st)}<br>${zh(d)}</div></li>`).join('')}</ol>
+
+  <h2>3. 부위마다 10년씩: 책의 "대운"</h2>
+  <p class="lead">${esc(y.text)} <span class="note">${esc(y.source)}</span></p>
+  ${y.quotes.map(([q, tr]) => `<div class="q"><span class="zh">「${esc(q)}」</span>${esc(tr)}</div>`).join('')}
+  <h3>다섯 기관 (五官): "갖춰지면(成)" 10년이 좋다</h3>
+  <table><thead><tr><th>기관</th><th>부위</th><th>책이 말하는 "갖춰진" 모습</th></tr></thead><tbody>
+  ${y.officials.map(([a, b, c]) => `<tr><td class="zh">${esc(a)}</td><td>${esc(b)}</td><td>${zh(c)}</td></tr>`).join('')}</tbody></table>
+  <h3>세 부 (三府): 초년·중년·말년</h3>
+  <table><thead><tr><th>부</th><th>부위</th><th>맡는 시기</th></tr></thead><tbody>
+  ${y.fu.map(([a, b, c]) => `<tr><td class="zh">${esc(a)}</td><td>${esc(b)}</td><td>${zh(c)}</td></tr>`).join('')}</tbody></table>
+
+  <h2>4. 책이 그린 보기 좋은 얼굴</h2>
+  <p class="lead">${esc(i.text)} <span class="note">${esc(i.source)}</span></p>
+  ${i.lines.map(([z, k]) => `<div class="q"><span class="zh">${esc(z)}</span>${esc(k)}</div>`).join('')}
+
+  <h2>5. 책이 먼저 하는 말: 얼굴보다 마음</h2>
+  ${h.quotes.map(([q, tr]) => `<div class="q"><span class="zh">「${esc(q)}」</span>${esc(tr)}</div>`).join('')}
+  <p>${esc(h.text)} <span class="note">${esc(h.source)}</span></p>
+
+  <h2>6. 책은 이렇게 써요 (서술 방식)</h2>
+  <p class="lead">${esc(s.text)}</p>
+  <table><thead><tr><th>꼴</th><th>설명</th><th>예</th></tr></thead><tbody>
+  ${s.items.map(([a, b, c]) => `<tr><td class="zh">${esc(a)}</td><td>${esc(b)}</td><td class="zh">「${esc(c)}」</td></tr>`).join('')}</tbody></table>`;
+}
+
+let part = '전체';
+const FIELDS = ['출처', '직역', '쉬운 풀이', '분류', '확신도'];
+function parts(){
+  const names = ['전체', ...new Set(P.map(p => p.part))];
+  $('pchips').innerHTML = names.map(n => `<button aria-pressed="${n === part}" data-p="${esc(n)}">${esc(n)} ${n === '전체' ? P.length : P.filter(p => p.part === n).length}</button>`).join('');
+  const q = $('pq').value.trim();
+  const rows = P.filter(p => (part === '전체' || p.part === part) && (!q || Object.values(p).join(' ').includes(q)));
+  $('pcount').textContent = `${rows.length}개 구절 · 원문(한자), 직역, 쉬운 풀이, 분류(A 지금 잼 / B 새 측정 / C 못 잼), 번역 확신도. 근거 파일: classics/step3-*.md`;
+  let lastGroup = '';
+  $('plist').innerHTML = rows.map(p => {
+    const g = `${p.part} · ${p.group}`;
+    const head = g !== lastGroup ? `<h3>${esc(g)}</h3>` : ''; lastGroup = g;
+    const hi = s => q ? esc(s).split(esc(q)).join(`<mark>${esc(q)}</mark>`) : esc(s);
+    return `${head}<div class="card"><span class="zh">${hi(p['원문'])}</span><small>${esc(p.id)}</small>
+      <div class="fld">${FIELDS.filter(f => p[f]).map(f => `<b>${f}</b><span>${hi(p[f]).replace(/\*\*/g, '')}</span>`).join('')}</div></div>`;
+  }).join('') || '<p class="note">찾는 구절이 없어요.</p>';
+  $('pchips').querySelectorAll('button').forEach(b => b.onclick = () => { part = b.dataset.p; parts(); });
+}
+
+function full(){
+  const v = V.find(x => x.vol === +$('vsel').value) || V[0];
+  const q = $('fq').value.trim();
+  const secs = v.sections.map((s, k) => ({s, k})).filter(({s}) => !q || s.text.includes(q) || s.title.includes(q));
+  const hits = q ? v.sections.reduce((t, s) => t + s.text.split(q).length - 1, 0) : 0;
+  const allHits = q ? V.reduce((t, x) => t + x.sections.reduce((u, s) => u + s.text.split(q).length - 1, 0), 0) : 0;
+  $('fcount').textContent = q ? `${v.vol}권에서 "${q}" ${hits}번 (14권 전체 ${allHits}번) · 편 ${secs.length}개` : `${v.vol}권 · 편 ${v.sections.length}개 · 위키문고 원문 그대로 (구두점은 자동으로 찍힌 것이라 틀린 곳이 있어요)`;
+  $('vtoc').innerHTML = secs.map(({s, k}) => `<a href="#s${v.vol}-${k}">${esc(s.title)}</a>`).join('');
+  const hl = t => q ? esc(t).split(esc(q)).join(`<mark>${esc(q)}</mark>`) : esc(t);
+  $('vbody').innerHTML = secs.map(({s, k}) => `<div class="sec ${s.shenxiang ? '' : 'other'}" id="s${v.vol}-${k}"><h3><span class="zh">${esc(s.title)}</span><span class="note">${esc(s.book)}${s.shenxiang ? '' : ' · 『신상전편』이 아닌 다른 책이라 풀이에 쓰지 않아요'}</span></h3><div class="body zh">${hl(s.text) || '<span class="note">(그림 자리)</span>'}</div></div>`).join('');
+}
+
+function tabs(){
+  document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+    ['method', 'parts', 'full'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+    history.replaceState(null, '', '#' + b.dataset.tab);
+  });
+  const h = location.hash.slice(1); if (['parts', 'full'].includes(h)) document.querySelector(`[data-tab=${h}]`).click();
+}
+
+(async () => {
+  [M, P, V] = await Promise.all(['classics/method.json', 'classics/passages.json', 'classics/volumes.json'].map(u => fetch(u, {cache: 'no-store'}).then(r => r.json())));
+  method(); parts();
+  $('vsel').innerHTML = V.map(v => `<option value="${v.vol}">${v.vol}권 (${v.sections[0].book || ''})</option>`).join('');
+  full();
+  $('pq').oninput = parts; $('vsel').onchange = full; $('fq').oninput = full;
+  tabs();
+})().catch(e => { $('tab-method').innerHTML = `<p class="note">자료를 읽지 못했어요: ${esc(e.message)}</p>`; });
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,9 @@
 | `gwansang-3d/headscan.py` | 전체 흐름. 영상 → 사진 → 얼굴 점 → 3D → 측정 |
 | `gwansang-3d/moving.py` | 카메라는 고정, 머리가 도는 영상에서 머리 자세 계산 |
 | `gwansang-3d/fit.py` | 얼굴 모양을 지키면서 3D를 한꺼번에 맞추기 |
+| `gwansang-3d/dense.py` | 촘촘한 3D: 이미 잰 영상의 머리 자세로 배경을 지운 사진을 만들어 Brush(가우시안 스플래팅)로 학습하고, 얼굴 가운데 옆선에서 이마 기울기·승장 깊이를 재요. 실행: `.venv/bin/python dense.py scans/<이름>` (영상 하나에 약 7분, Mac) |
+| `gwansang-3d/classics.html` | 『신상전편』 원문 서재: 책의 풀이 방법, 부위별 해석 구절, 14권 원문 전체와 검색 (`classics/build_classics.py`로 자료를 다시 만들어요) |
+| `gwansang-3d/mouth_guide.py` | 원문 입 모양(仰月口·四字口·覆船口)에 얼마나 가까운지 점수 내기 (결과 화면에 표시) |
 | `gwansang-3d/geom.py` | 삼각측량, 머리 바로 세우기, 측정 |
 | `gwansang-3d/rules.json` | 관상 규칙표 (기준값은 임시) |
 | `gwansang-3d/viewer.html` | 결과 화면 (3D 얼굴, 측정표, 관상 풀이) |
@@ -24,7 +27,9 @@
 | `gwansang-3d/test_*.py` | 가짜 머리로 확인하는 테스트 3개 |
 | `gwansang-3d/scans/` | 측정 결과. `sample-*`는 가짜 머리 |
 | `gwansang-3d/videos/` | 원본 영상 |
-| `gwansang-3d/models/` | MediaPipe 얼굴 점 모델 |
+| `gwansang-3d/models/` | MediaPipe 얼굴 점 모델, 머리카락 모델 |
+| `gwansang-3d/classics/` | 『신상전편』 원문(저작권 만료)과 용어집, 구절별 해석 |
+| `gwansang-3d/rules_classic_draft.json` | 원문에 근거한 규칙 (삼정·코·광대·이마·눈·눈썹), 직접 답하기 질문, 분야·십이궁, 나이별 운(流年), 격(格)·살, 동물상(禽獸形). 결과 화면의 원문 풀이 칸들이 이 파일을 읽어요 |
 | `gwansang-demo/index.html` | 웹캠으로 하는 2D 측정 시연 |
 
 ## Windows에서 처음 설치하기
@@ -80,7 +85,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python test_geom.py
 ```
 
-마지막 줄에 "통과"가 나오면 돼요. 나머지 테스트 2개도 같은 방법으로 돌려요.
+마지막 줄에 "통과"가 나오면 돼요. 나머지 테스트 3개도 같은 방법으로 돌려요.
 
 ```powershell
 .venv\Scripts\python test_moving.py
@@ -88,6 +93,10 @@ py -3.11 -m venv .venv
 
 ```powershell
 .venv\Scripts\python test_fit.py
+```
+
+```powershell
+.venv\Scripts\python test_mouth_guide.py
 ```
 
 ## 결과 화면 보기
@@ -137,6 +146,7 @@ $env:FRAMES=600
 | 오픈소스 | 하는 일 | 라이선스 |
 |---|---|---|
 | MediaPipe Face Landmarker | 얼굴 점 478개, 표정 점수, 머리 방향 | Apache 2.0 |
+| MediaPipe Hair Segmenter | 머리카락 경계(髮際) 찾기: 삼정의 상정 위 끝 | Apache 2.0 |
 | OpenCV | 머리 자세 계산, 사진 읽기 | Apache 2.0 |
 | NumPy | 삼각측량, 3D 맞추기, 측정 | BSD-3-Clause 등 |
 | pycolmap (COLMAP) | 카메라가 머리 주위를 도는 영상의 카메라 위치 계산 | BSD-3-Clause |

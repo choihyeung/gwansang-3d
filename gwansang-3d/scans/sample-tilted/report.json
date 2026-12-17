@@ -3,40 +3,46 @@
   "sample": true,
   "label": "sample-tilted",
   "measurements": {
-    "face_width_mm": 141.49475969762437,
-    "face_length_mm": 156.34761405964736,
+    "face_width_mm": 141.01205728861078,
+    "face_length_mm": 155.5418085677793,
     "samjeong_mm": [
-      42.27856847105291,
-      48.96761007096068,
-      65.10143551763377
+      40.99989236881462,
+      49.805330247754966,
+      64.73658595120972
     ],
     "samjeong_ratio": [
-      0.27041390254234027,
-      0.3131970408725221,
-      0.4163890565851377
+      0.26359403138191234,
+      0.3202054206927372,
+      0.4162005479253505
     ],
-    "mouth_corner_lift_mm": 1.0320853520248932,
-    "mouth_corner_vs_side_mm": -40.726857353576605,
-    "nose_projection_mm": 16.739371158087536,
-    "nose_bridge_height_mm": 17.059411440925643,
-    "cheek_forward_mm": 53.19057547540069,
-    "brow_ridge_mm": 4.645699152171041,
-    "forehead_slope_deg": -28.27440231058625,
-    "eye_gap_ratio": 1.1432116464028514
+    "mouth_corner_lift_mm": 0.9196154911072796,
+    "mouth_corner_vs_side_mm": -40.470141145347014,
+    "nose_projection_mm": 16.55002466349086,
+    "nose_bridge_height_mm": 16.907541202380976,
+    "cheek_forward_mm": 52.61188761048949,
+    "brow_ridge_mm": 4.246896388328381,
+    "forehead_slope_deg": -28.446617207122777,
+    "eye_gap_ratio": 1.1446950483971627
   },
   "photo_2d": {
     "face_width_mm": 130.35783253667606,
+    "samjeong_mm": [
+      42.206422664248294,
+      54.42574171645785,
+      53.014835585531046
+    ],
     "samjeong_ratio": [
-      0.30811566973874704,
-      0.3376183870917136,
+      0.2820398850212216,
+      0.363694171809239,
       0.35426594316953935
     ],
     "mouth_corner_lift_mm": 5.011936009764497,
-    "mouth_corner_vs_side_mm": -61.0078368808976
+    "mouth_corner_vs_side_mm": -61.0078368808976,
+    "eye_gap_ratio": 1.217572497096613
   },
   "fov_deg": 35,
-  "reproj_px": 1.2133257413303173,
-  "head_turn_deg": 69.84461646727976,
+  "reproj_px": 1.1725188510772653,
+  "head_turn_deg": 70.23101121998357,
   "frames_used": 50,
   "frames_dropped_expression": 0,
   "depth_reliable": true,

@@ -19,6 +19,9 @@ def fake_head():
                cheek_l=(-48, -18, 72), cheek_r=(48, -18, 72), ala_l=(-17, -28, 100), ala_r=(17, -28, 100))
     for k, v in pts.items():
         H[L[k]] = v
+    for i, k in enumerate(L['brow_band']):            # 눈썹 띠: 눈썹 높이(20) 둘레에 흩어 둠
+        side = -1 if i < 10 else 1
+        H[k] = (side * (18 + 4 * (i % 5)), 20 + (2 if i % 10 < 5 else -2), 86)
     for c, (a, b) in ((-31, L['iris_l']), (31, L['iris_r'])):
         H[a] = (c - 5.85, 3, 81); H[b] = (c + 5.85, 3, 81)
     return H
@@ -72,12 +75,15 @@ for k in truth:
     for i in range(len(a)):
         print(f"{geom.LABELS[k][:30]:<34}{a[i]:>9.2f}{b[i]:>9.2f}{c[i]:>9.2f}")
 
+ABS_MM = ('mouth_corner_lift_mm', 'brow_ridge_mm', 'brow_lr_height_mm')   # 차이 값이라 % 대신 mm로 비교
+
+
 def check(m):
     """길이는 실제 대비 %, 비율·각도는 그대로 비교."""
     worst = {}
     for k in truth:
         a, b = np.atleast_1d(truth[k]), np.atleast_1d(m[k])
-        if k.endswith('_mm') and k not in ('mouth_corner_lift_mm', 'brow_ridge_mm'):
+        if k.endswith('_mm') and k not in ABS_MM:
             worst[k] = (np.abs(b - a) / np.abs(a)).max() * 100
         else:
             worst[k] = np.abs(b - a).max()
@@ -85,8 +91,8 @@ def check(m):
 
 for name, m in (('똑바로', m1), ('기울여 찍음', m2)):
     w = check(m)
-    big = {k: v for k, v in w.items() if (k.endswith('_mm') and v > 3) or (not k.endswith('_mm') and v > (1.0 if 'deg' in k else 0.05)) or (k in ('mouth_corner_lift_mm', 'brow_ridge_mm') and v > 0.6)}
-    print(f"{name}: 길이 최대 오차 {max(v for k, v in w.items() if k.endswith('_mm') and k not in ('mouth_corner_lift_mm','brow_ridge_mm')):.1f}%, "
+    big = {k: v for k, v in w.items() if (k.endswith('_mm') and v > 3) or (not k.endswith('_mm') and v > (1.0 if 'deg' in k else 0.05)) or (k in ABS_MM and v > 0.6)}
+    print(f"{name}: 길이 최대 오차 {max(v for k, v in w.items() if k.endswith('_mm') and k not in ABS_MM):.1f}%, "
           f"이마 각도 오차 {w['forehead_slope_deg']:.2f}도, 비율 오차 {max(w['samjeong_ratio'], w['eye_gap_ratio']):.3f}")
     assert not big, f'{name} 오차 큼: {big}'
 print('통과: 고개를 숙이고 갸웃해서 찍어도 같은 기준으로 측정됨 (길이 오차는 주로 홍채 자에서 나옴)')
