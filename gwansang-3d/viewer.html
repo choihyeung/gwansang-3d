@@ -896,7 +896,7 @@ function bookReport(){
     <div class="lanelab"><span>나이마다 보는 얼굴 자리</span><span>파랑 좋게 봄 · 빨강 조심 · 노랑 갈림</span></div>${spotLane}
     <div class="preview"><h4>${esc(head)}</h4><p>${esc(who())}의 얼굴에서 가장 먼저 눈에 띄는 특징은 ${esc(g0 ? g0.part : b0 ? b0.part : '얼굴')} 쪽이에요. ${esc(g0 ? featureOf(g0) + '.' : b0 ? featureOf(b0) + '.' : '')} ${nowSpot ? `지금 ${age}세는 책에서 얼굴의 ${esc(spotName(nowSpot))} 자리를 보는 나이예요.` : '나이를 넣으면 지금 보는 얼굴 자리도 알려 드려요.'} ${weak[0] ? `다만 책이 가장 조심하라고 하는 건 ${esc(weak[0].t)} 쪽이에요. ${esc(weak[0].b[0].r.part)}의 생김 때문이에요.` : ''} 이 얼굴이 어떤 이야기를 품고 있는지, 책의 순서대로 풀어 볼게요.</p></div>${luckBox}
     ${chapter}${sections}${gaeun}<h3>📅 나이별 얼굴 자리 해설</h3>${years}`;
-  box.querySelectorAll('h4, p, .yr, .preview').forEach(el => { const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = t.nextNode());) if (!n.parentElement.closest('.q, small') && HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue); });
+  box.querySelectorAll('h4, p, li, .yr, .preview, .cards div').forEach(el => { const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = t.nextNode());) if (!n.parentElement.closest('.q, small') && HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue); });
   box.querySelectorAll('p').forEach(pp => { const qs = [...pp.querySelectorAll('span.q, small')]; if (!qs.length) return; const t = qs.map(q => q.textContent.trim()).filter(Boolean).join(' '); qs.forEach(q => q.remove()); pp.insertAdjacentHTML('afterend', `<details class="src"><summary>원문 근거 보기</summary>${esc(t)}</details>`); });
   box.querySelectorAll('.yr p').forEach(pp => {});
   $('bookAge').addEventListener('change', e => { BOOK_AGE = parseInt(e.target.value, 10) || null; bookReport(); });
