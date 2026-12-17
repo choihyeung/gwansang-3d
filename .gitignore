@@ -22,3 +22,5 @@ gwansang-3d/scans/_ref_sources.local.tsv
 gwansang-3d/scans/ref-*.log
 gwansang-3d/target/
 gwansang-3d/scans/ref-*/images/
+gwansang-3d/uploads/
+gwansang-3d/scans/live-*/
