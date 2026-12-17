@@ -67,6 +67,7 @@ figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:
 .bub .hook{font-weight:700}
 .bub ul{margin:4px 0 8px;padding-left:18px}.bub li{margin:4px 0}
 .bub li.cond{opacity:.62}
+.bub details.src{margin-top:8px;font-size:13px;color:var(--mut)}.bub details.src summary{cursor:pointer}.bub details.src li{margin:2px 0}
 .bub small{display:block;color:var(--mut);font-size:12.5px}
 .memo{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:light-dark(#f4efe4,#22201b)}
 .memo b{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-bottom:2px}
@@ -596,6 +597,13 @@ const CHAT_FEEL = {
   '연애·가족': '가까운 사람과의 인연은 얼굴보다 마음이 크다지만, 그래도 궁금한 건 궁금한 거죠.',
   '사람운': '사람 때문에 웃고 사람 때문에 지치는 게 보통이에요.',
 };
+const CHAT_INTRO = {
+  '성격': '책은 성격을 주로 눈썹(형제·마음 씀), 눈(마음의 창), 이마 높이로 봐요.',
+  '직업·명예': '책은 일과 이름을 주로 이마 가운데(벼슬 자리), 광대(권세), 긴 눈과 높은 눈썹으로 봐요.',
+  '재물': '책은 재물을 주로 코(재물 창고), 턱(땅과 집), 그리고 세 구역(삼정)이 고른지로 봐요.',
+  '연애·가족': '책은 가족을 주로 눈썹(형제), 눈꼬리(부부), 눈 밑(자식) 자리로 봐요.',
+  '사람운': '책은 사람과의 인연을 주로 눈과 입, 턱(아랫사람 자리)으로 봐요.',
+};
 let CHAT = [];   // 물은 질문 기록. 측정·시험 판정이 바뀌면 같은 질문으로 답을 다시 만들어요.
 const who = () => { const p = A.rep.person || A.name; return /^[A-Z]$/.test(p) ? `인물 ${p}님` : `${p}님`; };
 function chatHits(topic){
@@ -613,7 +621,7 @@ function memoOf(rs){
   return out;
 }
 const memoHtml = (title, items) => items.length ? `<div class="memo"><b>관상 선비 메모 · ${esc(who())} · ${esc(title)}</b>${items.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
-const evidLi = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}">${esc(x.text)} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) + (/못 재|잴 수 없/.test(x.when) ? '' : ' (아직 못 재요)') : ''}</small></li>`;
+const evidLi = ({r, x, cond}) => `<li class="${cond ? 'cond' : ''}"><b>${esc(r.part)}</b>: ${esc(r.text.split('.')[0])}. 책은 이걸 이렇게 봐요. ${esc(x.text)}${cond ? ` (단, ${esc(x.when.replace(/\s*\(.*\)\s*$/, ''))}의 이야기라 아직 확인 못 했어요)` : ''} <small>${esc(r.part)}: ${esc(r.text.split('.')[0])} · <span class="q">「${esc(x.quote || '')}」</span> ${esc(x.source || '')}${cond ? ' · 조건: ' + esc(x.when) + (/못 재|잴 수 없/.test(x.when) ? '' : ' (아직 못 재요)') : ''}</small></li>`;
 function tally(items, mgx){
   // 조건이 아직 확인 안 된 풀이(흐리게 보이는 줄)는 세지 않아요
   const rs = [...new Map(items.map(({r}) => [r.id, r])).values()];
@@ -680,9 +688,9 @@ function answer(qid, text){
     const okN = offs.filter(x => x.v.k === 'ok').length, badN = offs.filter(x => x.v.k === 'bad').length;
     const t = {g: [...offs, ...fus].filter(x => x.v.k === 'ok').length, b: [...offs, ...fus].filter(x => x.v.k === 'bad').length, m: 0};
     const vline = ({o, v}) => `<li><b>${esc(o.part || o.name)}</b> ${o.ages ? `${o.ages[0]}~${o.ages[1]}세` : esc(o.period)}: ${esc(v.label)}${v.g.length || v.b.length ? ` <small>${esc([...v.g.map(([, x]) => '✓ ' + x), ...v.b.map(([, x]) => '✕ ' + x)].join(', '))}</small>` : ''}</li>`;
-    const memo = [...offs.map(({o, v}) => `${o.part} ${v.label}`), ...fus.map(({f, v}) => `${f.name} ${v.label}`)];
+    const memo = [...offs.map(({o, v}) => `${o.part} ${v.label}`), ...fus.map(({f, v}) => `${f.period}(${f.part}) ${v.label}`)];
     if (qid === 'all'){
-      const ph = patternHits().filter(x => x.full), good = ph.filter(x => x.pt.kind === '복').map(x => x.pt.name.split(' ')[0]), sal = ph.filter(x => x.pt.kind !== '복').map(x => x.pt.name.split(' ')[0]);
+      const ph = patternHits().filter(x => x.full), good = ph.filter(x => x.pt.kind === '복').map(x => koName(x.pt.name)), sal = ph.filter(x => x.pt.kind !== '복').map(x => koName(x.pt.name));
       const mixN = offs.filter(x => x.v.k === 'mix').length;
       const top = animalTop()[0];
       return H('전체', memoHtml('책의 틀', memo) + `<p class="hook">${esc(hookFor(t))}</p>
@@ -704,12 +712,13 @@ function answer(qid, text){
   const t = tally(items, mgx);
   if (!items.length && !mgx) return H(qid, `<p class="hook">${esc(CHAT_FEEL[qid] || '')}</p><p>그런데 이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.</p>${waitNote()}`);
   const fx = fixesOf(t.rs);
-  return H(qid, memoHtml(qid, [...memoOf(t.rs), ...(mgx ? [`입 ${mgx.name.split(' ')[0]} ${mgx.score_pct[1]}%`] : [])]) + `<p class="hook">${esc(hookFor(t))}</p>
-    <p>${esc(CHAT_FEEL[qid] || '')}</p>
-    <p>${esc(conclusionFor(t, qid))}</p>
+  return H(qid, memoHtml(qid, [...memoOf(t.rs), ...(mgx ? [`입 모양 ${koName(mgx.name)} ${mgx.score_pct[1]}%`] : [])]) + `<p class="hook">${esc(hookFor(t))}</p>
+    <p>${esc(CHAT_FEEL[qid] || '')} ${esc(CHAT_INTRO[qid] || '')}</p>
+    <p>${esc(conclusionFor(t, qid))} 하나씩 풀어 볼게요.</p>
     <ul>${items.slice(0, 5).map(evidLi).join('')}${mgx ? `<li>${esc(mgx.reading)} <small>입: ${esc(mgx.name)}에 ${mgx.score_pct[1]}% 가까움 · <span class="q">「${esc(mgx.quote)}」</span> ${esc(mgx.source)}</small></li>` : ''}</ul>
     ${items.length > 5 ? `<small>원문 풀이가 ${items.length - 5}개 더 있어요. 아래 "분야별로 모아 보기"에서 다 볼 수 있어요.</small>` : ''}
-    ${fx.length ? `<p>지금 해 볼 만한 것: ${esc(fx.join(' / '))} <small>원문이 아니라 꾸밈 조언이에요.</small></p>` : ''}`);
+    <p>${esc(t.g >= t.b ? '정리하면, 이 분야는 타고난 바탕이 괜찮은 편이에요. 다만 책도 얼굴은 바탕일 뿐이고 결국 마음 씀과 노력이 운을 만든다고 말해요.' : '정리하면, 책이 조심하라는 특징이 조금 더 보여요. 그래도 이건 옛 책이 얼굴을 읽는 방식일 뿐이라, 정해진 운명이라기보다 "이런 점을 챙기면 좋다"는 힌트로 받아 주세요.')}</p>
+    ${fx.length ? `<p>지금 해 볼 만한 것도 있어요. ${esc(fx.join(' 그리고 '))} <small>원문이 아니라 꾸밈 조언이에요.</small></p>` : ''}`);
 }
 function patternHits(){
   const key = 'gwansang-self:' + A.name; let ans = {}; try { ans = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
@@ -745,7 +754,23 @@ function chatRender(){
     return `<div class="msg me"><div class="bub">${esc(text)}</div></div>
       <div class="msg bot"><div class="who"><span class="av">相</span>관상 선비</div><div class="bub">${a.body}${ask}</div>${i === CHAT.length - 1 ? chips(next) : ''}</div>`;
   }).join('');
+  box.querySelectorAll('.msg.bot .bub').forEach(plainBubble);
   box.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => chatAsk(b.dataset.q, CHAT_Q.find(q => q.id === b.dataset.q).label)));
+}
+const HAN = /[㐀-鿿豈-﫿]/;
+const koName = n => (n.match(/\(([^)]*[가-힣][^)]*)\)/) || [, n])[1];   // '中富格 (중부격)' → '중부격'
+function plainText(t){
+  return t.replace(/[㐀-鿿豈-﫿]+\s*\(([^)]*[가-힣][^)]*)\)/g, '$1')      // 仰月口 (앙월구) → 앙월구
+          .replace(/\(([^)]*)\)/g, (m, x) => HAN.test(x) && !/[가-힣]/.test(x) ? '' : m)   // (萬頃規模) 같은 한자 괄호는 빼요
+          .replace(/「[^」]*」/g, '').replace(/[㐀-鿿豈-﫿]+/g, '')
+          .replace(/\(\s*\)/g, '').replace(/,\s*\)/g, ')').replace(/\s+\)/g, ')').replace(/\s{2,}/g, ' ').replace(/\s+([.,])/g, '$1');
+}
+function plainBubble(bub){
+  const notes = [];
+  bub.querySelectorAll('span.q, small').forEach(el => { if (!el.closest('.memo')) { const t = el.textContent.trim(); if (t) notes.push(t); el.remove(); } });
+  const w = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue);
+  if (notes.length) bub.insertAdjacentHTML('beforeend', `<details class="src"><summary>원문 근거 보기</summary><ul>${notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`);
 }
 function chatAsk(qid, text){
   CHAT.push({qid, text}); chatRender();
