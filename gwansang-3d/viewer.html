@@ -70,6 +70,8 @@ figure.dense{margin:14px 0 0;max-width:340px}figure.dense img{width:100%;border:
 .bk .lane span.ok{background:var(--blue)}.bk .lane span.bad{background:var(--red)}.bk .lane span.mix{background:#b0862f}.bk .lane span.none{background:light-dark(#b9b2a2,#4a463d)}
 .bk .lane i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 .bk .lanelab{font:12px "Noto Sans KR",sans-serif;color:var(--mut);display:flex;justify-content:space-between}
+.bk .luck{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:"Noto Sans KR",sans-serif;line-height:1.55}.bk .luck h4{font-size:16px;margin:0 0 4px}.bk .luck>div:first-child h4{color:var(--blue)}.bk .luck>div:last-child h4{color:var(--red)}.bk .luck ul{padding-left:18px;margin:0}.bk .luck li{margin:6px 0;font-size:14px}
+@media (max-width:640px){.bk .luck{grid-template-columns:1fr}}
 .bk .preview{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:14px 0}
 .bk .yr{border-top:1px solid var(--line);padding:12px 0}.bk .yr.now{background:light-dark(#fbf3ef,#251a17);padding:12px}
 .bk .yr b.age{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mut);display:block}
@@ -808,6 +810,7 @@ const reduceChat = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── 관상 해설 (책처럼 읽는 해설) ── 기준: classics/풀이기준.md
 let BOOK_AGE = null;
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };   // 받침에 맞춰 은/는, 을/를
 const SECT = [
   {icon: '🧠', head: '나의 내면과 멘탈', topics: ['성격'], intro: '책은 마음을 주로 눈썹(마음 씀), 눈(마음의 창), 이마(하늘 자리)로 읽어요.',
    title: {good: '흔들려도 다시 서는 단단한 바탕', bad: '생각이 많아 지치기 쉬운 결, 대신 깊어요', mix: '겉과 속의 결이 다른 사람', none: '아직 말을 아끼는 얼굴'}},
@@ -842,29 +845,39 @@ function bookReport(){
   const inSpot = (sp, r) => sp.rules.includes(r.id) || (sp.parts || []).includes(r.part);   // 그 나이 자리의 부위 규칙도 함께
   const spotK = sp => { const hs = hits.filter(({r, cond}) => !cond && inSpot(sp, r)).map(({r}) => r); const l = leanOf([...new Map(hs.map(r => [r.id, r])).values()]); return l === 'good' ? 'ok' : l === 'bad' ? 'bad' : l === 'mix' ? 'mix' : 'none'; };
   const spotLane = lane(spots.map(sp => ({a0: sp.ages[0], a1: Math.min(sp.ages[1], W), k: spotK(sp), t: spotName(sp).split(/[·(]/)[0].trim() || sp.parts.join('')})), '나이마다 보는 얼굴 자리');
+  // 2.5 강한 운·약한 운: 분야마다 좋게 보는 풀이와 조심하라는 풀이를 세요 (원문 풀이만, 조건이 확인 안 된 풀이는 빼요)
+  const luck = C.topics.order.map(t => {
+    const its = sure.filter(({r, x}) => (x.topics || r.topics || []).includes(t));
+    const g = its.filter(({r}) => r.lean === 'good'), b = its.filter(({r}) => r.lean === 'bad');
+    return {t, g, b};
+  }).filter(x => x.g.length || x.b.length);
+  const strong = luck.filter(x => x.g.length > x.b.length).sort((p, q) => (q.g.length - q.b.length) - (p.g.length - p.b.length));
+  const weak = luck.filter(x => x.b.length >= x.g.length && x.b.length).sort((p, q) => (q.b.length - q.g.length) - (p.b.length - p.g.length));
+  const luckLi = (x, side) => { const it = (side === 'g' ? x.g : x.b)[0]; return `<li><b>${esc(x.t)}</b> <small class="note">좋게 봄 ${x.g.length} · 조심 ${x.b.length}</small><br>${esc(it.r.part)}: ${esc(featureOf(it.r))}. 책은 ${esc(it.x.text)}</li>`; };
+  const luckBox = luck.length ? `<h3>강한 운 · 약한 운</h3><div class="luck"><div><h4>강한 운</h4><ul>${strong.map(x => luckLi(x, 'g')).join('') || '<li>뚜렷하게 강한 분야는 없어요</li>'}</ul></div><div><h4>약한 운</h4><ul>${weak.map(x => luckLi(x, 'b')).join('') || `<li>책이 조심하라고 한 분야는 없어요.${C.topics.order.filter(t => !luck.some(x => x.t === t)).length ? ` 다만 ${C.topics.order.filter(t => !luck.some(x => x.t === t)).join('·')}은 책이 따로 말하는 특징이 없어서, 이 얼굴로는 평범한 편이에요.` : ''}</li>`}</ul></div></div>` : '';
   // 3. 미리보기
   const g0 = rules.find(r => r.lean === 'good'), b0 = rules.find(r => r.lean === 'bad');
-  const head = g0 && b0 ? `장점은 ${g0.part}, 챙길 점은 ${b0.part}` : g0 ? `장점은 ${g0.part}, 책이 좋게 보는 얼굴` : b0 ? `챙길 점은 ${b0.part}, 다듬으면 좋아질 얼굴` : '아직 판정할 특징이 적은 얼굴';
+  const head = strong[0] && weak[0] ? `${josa(strong[0].t, '은', '는')} 든든, ${josa(weak[0].t, '은', '는')} 약한 얼굴` : weak[0] ? `${josa(weak[0].t, '을', '를')} 조심해야 할 얼굴` : g0 && b0 ? `장점은 ${g0.part}, 챙길 점은 ${b0.part}` : g0 ? `장점은 ${g0.part}, 책이 좋게 보는 얼굴` : b0 ? `챙길 점은 ${b0.part}, 다듬으면 좋아질 얼굴` : '아직 판정할 특징이 적은 얼굴';
   const nowSpot = age ? spots.find(sp => age >= sp.ages[0] && age <= sp.ages[1]) : null;
   // 4. 상세 해설
   const okN = offs.filter(x => x.v.k === 'ok'), badN = offs.filter(x => x.v.k === 'bad');
   const chapter = `<h3>📖 이 얼굴의 큰 줄기</h3><h4>${esc(okN.length > badN.length ? '갖춘 기관이 더 많은, 뒤로 갈수록 힘이 붙는 얼굴' : badN.length > okN.length ? '먼저 다져야 할 자리가 보이는 얼굴' : '좋은 자리와 챙길 자리가 반반인 얼굴')}</h4>
     <p>${esc(who())}의 얼굴을 『신상전편』의 방식대로 읽으면, 눈썹·눈·귀·코·입 다섯 기관이 각각 갖춰졌는지를 먼저 봐요. 기관 하나가 갖춰지면 그 기관이 맡은 10년이 좋고, 갖춰지지 않으면 그 10년이 어렵다고 해요.</p>
     <p>${offs.filter(({v}) => ['ok', 'bad', 'mix'].includes(v.k)).map(({o, v}) => `${esc(o.part)} 기관(${o.ages[0]}~${o.ages[1]}세)은 ${v.k === 'ok' ? '갖춰졌어요' : v.k === 'bad' ? '아직 갖춰지지 않았어요' : '좋은 점과 아쉬운 점이 함께 있어요'}`).join(', ') || '아직 판정된 기관이 없어요'}. 세 시기로 보면 ${fus.map(({f, v}) => `${esc(f.period)} 시기(${esc(f.part.replace(/\s*\(.*\)/, ''))})는 ${esc(v.k === 'ok' ? '갖춤' : v.k === 'bad' ? '못 갖춤' : '뚜렷하지 않음')}`).join(', ')}이에요.</p>
-    ${top ? `<p>얼굴 전체의 인상을 짐승에 빗대는 641권으로 보면 ${esc(koName(top.a.name))}에 가장 가까워요. ${esc(top.a.reading)}</p>` : ''}`;
+    ${badN.length ? `<p>책이 어렵다고 보는 10년은 ${badN.map(({o}) => `${o.part}이 맡은 ${o.ages[0]}~${o.ages[1]}세`).join(', ')}로, 이 기관이 맡은 시기에는 일이 막히거나 고생이 따른다고 봐요.</p>` : ''}${top ? `<p>얼굴 전체의 인상을 짐승에 빗대는 641권으로 보면 ${esc(koName(top.a.name))}에 가장 가까워요. ${esc(top.a.reading)}</p>` : ''}`;
   const sections = SECT.map(sc => {
     const its = hits.filter(({r, x}) => (x.topics || r.topics || []).some(t => sc.topics.includes(t))).sort((p, q) => p.cond - q.cond);
     const seen = new Set(), uniq = its.filter(({x}) => !seen.has(x.text) && seen.add(x.text)).slice(0, 7);
     const rs = [...new Map(uniq.filter(x => !x.cond).map(({r}) => [r.id, r])).values()], l = leanOf(rs);
     const fx = [...new Set(rs.filter(r => r.lean !== 'good' && r.fix).map(r => r.fix))].slice(0, 1);
     return `<h3>${sc.icon} ${esc(sc.head)}</h3><h4>${esc(sc.title[l])}</h4><p>${esc(sc.intro)}</p>${uniq.map(readSentence).join('')}
-      <p>${esc(l === 'good' ? '정리하면, 이 분야는 바탕이 좋은 편이에요. 책도 바탕은 쓰기 나름이라고 말하니, 지금의 장점을 그대로 살리면 돼요.' : l === 'bad' ? '정리하면, 책이 조심하라는 쪽이 더 보여요. 그렇다고 정해진 운명은 아니에요. 옛 책이 "이런 점을 챙기면 좋다"고 알려 주는 힌트로 받아 주세요.' : l === 'mix' ? '정리하면, 좋은 바탕과 챙길 점이 함께 있어요. 좋은 쪽을 앞세우고 아쉬운 쪽은 습관으로 메우면 돼요.' : waiting ? '이 분야는 아직 판정이 보류된 규칙이 많아서 말할 게 적어요. "시험 판정"을 켜면 더 많이 볼 수 있어요.' : '이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.')}${fx.length ? ' 하나 해 볼 만한 것은 이거예요. ' + esc(fx[0]) : ''}</p>`;
+      <p>${esc(l === 'good' ? '정리하면, 이 분야는 바탕이 좋은 편이에요. 책도 바탕은 쓰기 나름이라고 말하니, 지금의 장점을 그대로 살리면 돼요.' : l === 'bad' ? `정리하면, 이 분야는 책이 조심하라는 쪽이 더 많아요. 약한 고리는 ${rs.filter(r => r.lean === 'bad').map(r => r.part + '(' + featureOf(r).replace(/(이에요|예요|어요|아요|해요)$/, '') + ')').join(', ')}이에요.` : l === 'mix' ? `정리하면, 좋은 바탕과 약한 고리가 함께 있어요. 약한 고리는 ${rs.filter(r => r.lean === 'bad').map(r => r.part + '(' + featureOf(r).replace(/(이에요|예요|어요|아요|해요)$/, '') + ')').join(', ') || '뚜렷하지 않아요'}이에요.` : waiting ? '이 분야는 아직 판정이 보류된 규칙이 많아서 말할 게 적어요. "시험 판정"을 켜면 더 많이 볼 수 있어요.' : '이 분야는 지금 잰 것만으로는 책이 따로 말하는 게 없어요.')}${fx.length ? ' 하나 해 볼 만한 것은 이거예요. ' + esc(fx[0]) : ''}</p>`;
   }).join('');
   const fixes = [...new Map(rules.filter(r => r.fix).sort((p, q) => (p.lean === 'bad' ? 0 : 1) - (q.lean === 'bad' ? 0 : 1)).map(r => [r.fix, r])).values()].slice(0, 4);
   const gaeun = `<h3>🧭 관상을 내 편으로 만드는 보완법</h3><h4>뼈대는 그대로, 보이는 얼굴은 바꿀 수 있어요</h4>
     <p>사주는 태어난 시간을 바꿀 수 없지만, 관상은 지금 보이는 얼굴을 다듬을 수 있어요. 3D로 잰 뼈대는 화장이나 머리로 바뀌지 않지만, 사람이 보는 인상은 머리 모양, 눈썹, 화장으로 달라져요.</p>
     ${fixes.length ? fixes.map(r => `<p>${esc(r.part)}: ${esc(featureOf(r))}. ${esc(r.fix)}</p>`).join('') : '<p>지금 판정된 특징 중에는 꾸밈으로 덜어 낼 것이 없어요.</p>'}
-    <p>그리고 책은 마지막에 이렇게 말해요. 좋은 상이 있어도 마음이 없으면 사라지고, 상이 없어도 마음이 있으면 생긴다고요. <span class="q">「${esc(bf.heart.quote)}」</span><small>${esc(bf.heart.source)} · 보완 문장은 원문이 아니라 꾸밈 조언이에요</small></p>`;
+    <p>이 해설은 옛 책이 얼굴을 읽는 방식을 그대로 옮긴 것이라, 약한 운도 정해진 운명이 아니라 "이 시기, 이 분야를 챙기라"는 신호로 읽어 주세요. 그리고 책은 마지막에 이렇게 말해요. 좋은 상이 있어도 마음이 없으면 사라지고, 상이 없어도 마음이 있으면 생긴다고요. <span class="q">「${esc(bf.heart.quote)}」</span><small>${esc(bf.heart.source)} · 보완 문장은 원문이 아니라 꾸밈 조언이에요</small></p>`;
   // 5. 나이별 얼굴 자리
   const years = spots.map(sp => {
     const its = hits.filter(({r, cond}) => !cond && inSpot(sp, r));
@@ -877,7 +890,7 @@ function bookReport(){
     <h3>얼굴 나이 지도</h3><div class="ageset"><label for="bookAge">지금 나이</label><input id="bookAge" type="number" min="1" max="100" inputmode="numeric" value="${age || ''}"><span class="note">넣으면 지도에 "지금"이 표시돼요</span></div>
     <div class="lanelab"><span>다섯 기관이 맡은 10년</span><span>0 · 20 · 40 · 60 · 80세</span></div>${organLane}
     <div class="lanelab"><span>나이마다 보는 얼굴 자리</span><span>파랑 좋게 봄 · 빨강 조심 · 노랑 갈림</span></div>${spotLane}
-    <div class="preview"><h4>${esc(head)}</h4><p>${esc(who())}의 얼굴에서 가장 먼저 눈에 띄는 특징은 ${esc(g0 ? g0.part : b0 ? b0.part : '얼굴')} 쪽이에요. ${esc(g0 ? featureOf(g0) + '.' : b0 ? featureOf(b0) + '.' : '')} ${nowSpot ? `지금 ${age}세는 책에서 얼굴의 ${esc(spotName(nowSpot))} 자리를 보는 나이예요.` : '나이를 넣으면 지금 보는 얼굴 자리도 알려 드려요.'} 이 얼굴이 어떤 이야기를 품고 있는지, 책의 순서대로 풀어 볼게요.</p></div>
+    <div class="preview"><h4>${esc(head)}</h4><p>${esc(who())}의 얼굴에서 가장 먼저 눈에 띄는 특징은 ${esc(g0 ? g0.part : b0 ? b0.part : '얼굴')} 쪽이에요. ${esc(g0 ? featureOf(g0) + '.' : b0 ? featureOf(b0) + '.' : '')} ${nowSpot ? `지금 ${age}세는 책에서 얼굴의 ${esc(spotName(nowSpot))} 자리를 보는 나이예요.` : '나이를 넣으면 지금 보는 얼굴 자리도 알려 드려요.'} ${weak[0] ? `다만 책이 가장 조심하라고 하는 건 ${esc(weak[0].t)} 쪽이에요. ${esc(weak[0].b[0].r.part)}의 생김 때문이에요.` : ''} 이 얼굴이 어떤 이야기를 품고 있는지, 책의 순서대로 풀어 볼게요.</p></div>${luckBox}
     ${chapter}${sections}${gaeun}<h3>📅 나이별 얼굴 자리 해설</h3>${years}`;
   box.querySelectorAll('h4, p, .yr, .preview').forEach(el => { const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = t.nextNode());) if (!n.parentElement.closest('.q, small') && HAN.test(n.nodeValue)) n.nodeValue = plainText(n.nodeValue); });
   box.querySelectorAll('p').forEach(pp => { const qs = [...pp.querySelectorAll('span.q, small')]; if (!qs.length) return; const t = qs.map(q => q.textContent.trim()).filter(Boolean).join(' '); qs.forEach(q => q.remove()); pp.insertAdjacentHTML('afterend', `<details class="src"><summary>원문 근거 보기</summary>${esc(t)}</details>`); });
