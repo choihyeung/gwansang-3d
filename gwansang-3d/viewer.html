@@ -384,7 +384,10 @@ function pctInfo(r){
   const refs = rt.reference.map(p => ({who: p.person, v: p[r.ref_key || r.measure], mine: p.scans.includes(A.name)}));
   let mine = refs.find(x => x.mine);
   if (!mine){ mine = {who: '이 결과', v: r.per ? m[r.measure] / m[r.per] : r.index != null ? m[r.measure][r.index] : m[r.measure], mine: true}; refs.push(mine); }
-  const n = refs.length, rank = n > 1 ? refs.filter(x => x.v < mine.v).length / (n - 1) : null;
+  // 믿기 어려워 빈 값으로 둔 사람(앞머리로 가린 이마, 고개를 덜 돌린 영상의 깊이 값)은 순위에서 빼요
+  const ok = refs.filter(x => x.v != null && Number.isFinite(x.v));
+  if (mine.v == null || !Number.isFinite(mine.v)) return {v: null, n: ok.length, rank: null, ready: false, skip: true, min: rt.min_people};
+  const n = ok.length, rank = n > 1 ? ok.filter(x => x.v < mine.v).length / (n - 1) : null;
   return {v: mine.v, n, rank, ready: n >= (TEST ? 2 : rt.min_people), min: rt.min_people};
 }
 function classicHit(r){
@@ -396,6 +399,7 @@ function classicHit(r){
     const x = r.per ? null : r.index != null ? A.rep.measurements[r.measure][r.index] : A.rep.measurements[r.measure];
     const xv = x ?? (r.per ? null : A.rep.measurements[r.measure]);
     const floor = (r.also_gte == null || xv == null || xv >= r.also_gte) && (r.also_lt == null || xv == null || xv < r.also_lt);
+    if (p.skip) return {hit: false, p};
     return {hit: p.ready && floor && (r.op === 'pct_gte' ? p.rank >= r.value : p.rank <= r.value), wait: !p.ready, p};
   }
   if (r.op === 'gte' || r.op === 'lt'){

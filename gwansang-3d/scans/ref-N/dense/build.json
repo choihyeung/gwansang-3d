@@ -1,0 +1,7 @@
+{
+ "frames": 68,
+ "median_reproj_px": 1.3,
+ "yaw_range": 82.6,
+ "init_points": 3034,
+ "fov": 40.0
+}
