@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PARTS = [('samjeong', '삼정'), ('forehead', '이마'), ('brow', '눈썹'), ('eye', '눈'),
-         ('nose', '코'), ('cheek', '광대'), ('mouth', '입'), ('chin', '턱')]
+         ('nose', '코'), ('cheek', '광대'), ('mouth', '입'), ('chin', '턱'), ('mole', '점'), ('wrinkle', '주름')]
 
 
 def cells(line):
